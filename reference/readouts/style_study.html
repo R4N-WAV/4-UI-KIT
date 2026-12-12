@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>4 readout style study</title>
+<!-- Readout style study (round 14). Values come from format.js (the reference formatter). Private study page. -->
+<script src="../../generated/readouts_tokens.js"></script>
+<style>
+@font-face{font-family:ARN;src:url(../top_bar/fonts/ArchivoNarrow-600.woff2)}
+@font-face{font-family:PLX;src:url(../top_bar/fonts/IBMPlexMono-500.woff2)}
+@font-face{font-family:VT;src:url(../../review/bar_study/fonts/VT323-Regular.ttf)}
+body{margin:0;background:#18181a;font-family:sans-serif;color:#ddd}
+.panel{display:inline-block;vertical-align:top;margin:0 0 0 0;padding:18px 18px 10px;width:560px}
+.title{font:600 13px ARN;letter-spacing:.12em;text-transform:uppercase;margin:0 0 12px;opacity:.85}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 12px}
+.cell{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.lab{font:600 11.5px ARN;letter-spacing:.1em;text-transform:uppercase}
+.ro{position:relative;font:500 13px PLX;font-variant-numeric:tabular-nums;white-space:pre;text-align:right;width:118px;height:26px;display:flex;align-items:center;justify-content:flex-end;padding:0 16px 0 12px;box-sizing:border-box}
+/* cut at 75 degrees, like the bar */
+.cut{clip-path:polygon(0 0,calc(100% - 7px) 0,100% 100%,7px 100%)}
+/* R1 lit window */
+.R1 .ro{color:#ffb347;text-shadow:0 0 4px rgba(255,170,60,.45);background:linear-gradient(170deg,rgba(255,255,255,.07),transparent 45%),#0d0b09;box-shadow:inset 1.5px 1.5px 3px #000}
+.R1 .ro.active{color:#ffd08a;text-shadow:0 0 6px rgba(255,180,70,.85)}
+/* R2 printed in the panel ink */
+.R2 .ro{color:var(--ink);opacity:.72;text-shadow:var(--ts)}
+.R2 .ro.active{opacity:1}
+.R2 .ro.active::after{content:"";position:absolute;left:14px;right:14px;bottom:2px;height:1.5px;background:var(--ink);clip-path:polygon(0 0,calc(100% - .4px) 0,100% 100%,.4px 100%)}
+/* R3 pixel window */
+.R3 .ro{font:400 19px VT;color:#ffb347;text-shadow:0 0 4px rgba(255,170,60,.55);
+  background:linear-gradient(170deg,rgba(255,255,255,.07),transparent 45%),repeating-linear-gradient(0deg,rgba(0,0,0,.3) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.3) 0 1px,transparent 1px 3px),#1a1208;box-shadow:inset 1.5px 1.5px 3px #000}
+.R3 .ro.active{color:#ffd08a;text-shadow:0 0 7px rgba(255,180,70,.9)}
+.note{font:12px sans-serif;opacity:.6;margin-top:10px}
+</style></head><body><div id="root"></div>
+<script src="format.js"></script>
+<script>
+const P = [['red plate (Anbu)', '#7a1c1c', '#ffffff', '0 1px 1px rgba(0,0,0,.35)'], ['blue plate (Cry)', '#3d55c9', '#ffffff', '0 1px 1px rgba(0,0,0,.35)'], ['light plate (Kural)', '#e8edf1', '#000000', '0 1px 0 rgba(255,255,255,.35)']];
+const V = [['Gain', -3, 'dB', { bipolar: true }], ['Freq', 1966, 'Hz'], ['Attack', 2.5, 'ms'], ['Mix', 100, '%'], ['Pitch', 7, 'st'], ['Ratio', 4, 'ratio']];
+const S = [['R1', 'R1  LIT WINDOW: amber digits in a recessed 75° glass window'], ['R2', 'R2  PRINTED: value in the panel ink, brightens + underline when active'], ['R3', 'R3  PIXEL WINDOW: Thudi-style dot-matrix digits in the window']];
+const root = document.getElementById('root');
+for (const [cls, title] of S) {
+  const row = document.createElement('div'); row.className = cls; row.style.cssText = 'white-space:nowrap';
+  const h = document.createElement('div'); h.style.cssText = 'font:bold 15px sans-serif;color:#fff;padding:14px 18px 0'; h.textContent = title; root.appendChild(h);
+  for (const [pn, plate, ink, ts] of P) {
+    const p = document.createElement('div'); p.className = 'panel'; p.style.cssText += `background:${plate};color:${ink};--ink:${ink};--ts:${ts}`;
+    p.innerHTML = `<div class="title" style="text-shadow:${ts}">${pn}</div>`;
+    const g = document.createElement('div'); g.className = 'grid';
+    V.forEach(([l, v, u, o], i) => { const c = document.createElement('div'); c.className = 'cell';
+      c.innerHTML = `<div class="lab" style="text-shadow:${ts}">${l}${i === 0 ? ' · being adjusted' : ''}</div><div class="ro cut${i === 0 ? ' active' : ''}">${fmt4(v, u, o || {})}</div>`; g.appendChild(c); });
+    p.appendChild(g); row.appendChild(p);
+  }
+  root.appendChild(row);
+}
+document.body.dataset.ready = '1';
+</script></body></html>
