@@ -10,15 +10,15 @@ Evidence and the owner's words: `review/DECISION_LOG.md`. Research: `review/rese
 | A1 | The blackletter 4 is the only maker mark. It is never redrawn, and never replaced by a font glyph. "Audio" is never added to the artwork. | confirmed |
 | A2 | The 4 is stamped on **every** plugin face. | confirmed |
 | A3 | The stamp is the **same size and finish** on every face. It has one default position and a short list of allowed alternatives for layouts that need them. | proposed |
-| A4 | The 4 also sits at the far left of the top bar (see B). | proposed |
+| A4 | The 4 sits at the far left of the top bar, in white (colour change only, same artwork and alpha). | confirmed |
 | A5 | Product names have their own space on the face and never merge into the 4. | confirmed |
 
 ## B. Frame: the top bar
 | # | Rule | Status |
 |---|---|---|
-| B1 | Every plugin has the **same top bar**: same height, same order, same type and icons, same behaviour. | proposed (owner noticed the pattern) |
-| B2 | Order: 4 · product name │ ◀ ▶ preset name ▾ · save · revert │ A/B · copy │ … │ settings · menu · BYPASS. | proposed |
-| B3 | The bar is built from the family's own materials and display (see D3), not as a flat app strip. To be chosen in round 4. | proposed — open |
+| B1 | Every plugin has the **same top bar**: "Silkscreen", built exactly to `rules/TOP_BAR_SPEC.md` and `tokens/top_bar.tokens.json`. | confirmed |
+| B2 | The bar has no surface of its own: white ink printed onto the plugin's faceplate, with keys cut at the 4's 75° crossbar angle. | confirmed |
+| B3 | Faces must let the plate reach the top edge and keep the 40 px bar zone clear and dark enough (spec §6). | proposed (follows from B1/B2) |
 | B4 | No preset controls inside the faces (X and Thudi move theirs to the bar; Cry gains one). | proposed |
 
 ## C. Light, scale and materials (how everything is rendered)

@@ -1,0 +1,66 @@
+// GENERATED from tokens/top_bar.tokens.json by tools/gen_top_bar.py. Do not edit.
+// top_bar Silkscreen v1.0.0. Units: logical px at 100% host scale.
+#pragma once
+namespace four::ui::topbar {
+inline constexpr const char* kVersion = "1.0.0";
+inline constexpr float kBarHeight = 40.0f;
+inline constexpr float kPadX = 10.0f;
+inline constexpr float kItemGap = 6.0f;
+inline constexpr float kControlHeight = 26.0f;
+inline constexpr float kControlTop = 7.0f;
+inline constexpr float kCutAngleDeg = 75.0f;
+inline constexpr float kCutOffset = 7.0f;
+inline constexpr float kStroke = 1.0f;
+inline constexpr float kKeyPadX = 11.0f;
+inline constexpr float kKeyMinWidth = 28.0f;
+inline constexpr float kPairGap = 3.0f;
+inline constexpr float kIconSize = 14.0f;
+inline constexpr float kMarkHeight = 26.0f;
+inline constexpr float kMarkGapRight = 2.0f;
+inline constexpr float kNameGapX = 4.0f;
+inline constexpr float kSeparatorBox = 9.0f;
+inline constexpr float kSeparatorStroke = 1.4f;
+inline constexpr float kRuleInsetX = 10.0f;
+inline constexpr float kRuleThickness = 1.0f;
+inline constexpr float kPresetWidthFraction = 0.25f;
+inline constexpr float kPresetMaxWidth = 270.0f;
+inline constexpr float kPresetPadX = 16.0f;
+inline constexpr float kCompactBreakpoint = 760.0f;
+inline constexpr float kCompactPresetFraction = 0.22f;
+inline constexpr float kCompactPresetMinWidth = 120.0f;
+inline constexpr float kLedWidth = 9.0f;
+inline constexpr float kLedHeight = 5.0f;
+inline constexpr float kFocusOffset = 2.0f;
+inline constexpr float kActiveUnderlineInset = 11.0f;
+inline constexpr unsigned kInk = 0xFFFFFFFFu;  // ARGB
+inline constexpr unsigned kLed = 0xFFFFB347u;  // ARGB
+inline constexpr float kLedGlowBlur = 5.0f;
+inline constexpr const char* kLedOff = "rgba(0,0,0,0.45)";
+inline constexpr const char* kPresetFill = "rgba(0,0,0,0.45)";
+inline constexpr const char* kShadeTop = "rgba(0,0,0,0.10)";
+inline constexpr const char* kShadeBottom = "rgba(0,0,0,0)";
+inline constexpr const char* kTextShadow = "0 1px 1px rgba(0,0,0,0.35)";
+inline constexpr float kSeparatorOpacity = 0.35f;
+inline constexpr float kRuleOpacity = 0.45f;
+inline constexpr float kDisabledOpacity = 0.42f;
+inline constexpr float kHoverFillOpacity = 0.12f;
+inline constexpr float kPressedFillOpacity = 0.24f;
+inline constexpr float kFocusOpacity = 0.7f;
+inline constexpr const char* kFontUiFamily = "Archivo Narrow";
+inline constexpr int kFontUiWeight = 600;
+inline constexpr float kFontUiSize = 11.5f;
+inline constexpr float kFontUiTrackingEm = 0.1f;
+inline constexpr const char* kFontNameFamily = "Archivo Narrow";
+inline constexpr int kFontNameWeight = 600;
+inline constexpr float kFontNameSize = 14.0f;
+inline constexpr float kFontNameTrackingEm = 0.18f;
+inline constexpr const char* kFontPresetFamily = "IBM Plex Mono";
+inline constexpr int kFontPresetWeight = 500;
+inline constexpr float kFontPresetSize = 13.0f;
+inline constexpr float kFontPresetTrackingEm = 0.0f;
+inline constexpr float kPlateZoneHeight = 40.0f;
+inline constexpr float kPlateMinContrastWithInk = 4.5f;
+inline constexpr float kPlateCoverage = 0.95f;
+inline constexpr float kPlateMaxLuminance = 0.183f;
+inline constexpr const char* kMarkAssetKey = "brand.mark.4.white";
+}  // namespace four::ui::topbar

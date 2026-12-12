@@ -36,6 +36,9 @@ Status values: confirmed · proposed · rejected · unresolved. Appearance and b
 | 2026-12-12 | Round 6: B1, B4, B6 | "I liked B1, B4 but also B6. Commence more like this." | Keep exploring: quiet amber active state + 75° LEDs (B1), group-level cuts with 75° dividers (B4), cut outlines on flat black (B6). | Family bar | Appearance | confirmed (as direction) | – |
 | 2026-12-12 | Transparent bar | "Try out some transparent designs. So that the backplate of the plugins continue into under the bar." | Study bars that let the faceplate continue underneath. | Family bar | Appearance | proposed (owner's idea, to evaluate) | – |
 
+| 2026-12-12 | Top bar = T2 "Silkscreen" | "I liked T2 the best. That is the winner. Now cement down the rules for how it is supposed to be built, so that it always stays the exact same in every plugin." | T2 is the 4 top bar. Built only from `tokens/top_bar.tokens.json` per `rules/TOP_BAR_SPEC.md`; identical in every plugin. | Family bar | Appearance + behaviour | confirmed | Supersedes the opaque bar studies (V1–V3, A–F, B1–B8, N1–N4, T1, T3, T4) |
+| 2026-12-12 | 4 colour | "The 4 logo can be white, btw, the same colour as the rest of the text." | A white version of the 4 (same artwork and alpha, colour only) is approved for the bar, in the bar's ink colour. Bar ink = white for every plugin. | Brand / bar | Appearance | confirmed | Replaces the "cream PROPOSED" version for the bar |
+
 ## Open after round 3
 - Bar style: in the faces' own language, or a neutral software strip (`round3b_bars.png`).
 - The family knob: Cry's alone, or Cry's body with Anbu's lit arc?

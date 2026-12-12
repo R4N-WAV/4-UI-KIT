@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<title>4 top bar - reference</title>
+<!-- Reference implementation of rules/TOP_BAR_SPEC.md. Every number comes from window.TOPBAR
+     (generated/top_bar_tokens.js). If this page and a plugin differ, the plugin is wrong.
+     Params: w=<px>  name=<PRODUCT>  preset=<text>  edited=1  plate=<css colour>  plateBase=<css colour>  face=<image path>
+             on=a,power  hover=<id>  pressed=<id>  focus=<id>  disabled=paste  -->
+<script src="../../generated/top_bar_tokens.js"></script>
+<style>
+@font-face{font-family:"Archivo Narrow";font-weight:600;src:url(fonts/ArchivoNarrow-600.woff2)}
+@font-face{font-family:"IBM Plex Mono";font-weight:500;src:url(fonts/IBMPlexMono-500.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#111;display:inline-block}
+#wrap{position:relative}
+#plate{display:block}
+#bar{position:absolute;left:0;top:0;right:0;display:flex;align-items:center;white-space:nowrap}
+.item{position:relative;display:flex;align-items:center;justify-content:center;flex:none}
+.item svg.frame{position:absolute;inset:0;overflow:visible;pointer-events:none}
+.item .lab{position:relative;display:flex;align-items:center;gap:7px}
+.spacer{flex:1}
+</style></head>
+<body><div id="wrap"><div id="plate"></div><div id="bar"></div></div>
+<script>
+const T = window.TOPBAR, G = T.geometry, C = T.colour, Y = T.type;
+const q = new URLSearchParams(location.search);
+const W = +(q.get('w') || 1000);
+const compact = W < G.compactBreakpoint;
+const list = s => (q.get(s) || '').split(',').filter(Boolean);
+const on = new Set(list('on').length ? list('on') : ['a', 'power']);
+const hover = q.get('hover'), pressed = q.get('pressed'), focus = q.get('focus');
+const disabled = new Set(list('disabled').length ? list('disabled') : ['paste']);
+const plateBase = q.get('plateBase') || '#202020';
+
+// plate: an image (a product face that reaches the top edge) or a flat colour
+const wrap = document.getElementById('wrap'), plate = document.getElementById('plate');
+wrap.style.width = W + 'px';
+if (q.get('face')) { const i = new Image(); i.src = q.get('face'); i.style.width = W + 'px'; i.style.display = 'block'; plate.appendChild(i); }
+else { plate.style.cssText = `width:${W}px;height:${+(q.get('h') || G.barHeight + 30)}px;background:${q.get('plate') || plateBase}`; }
+
+// bar surface: no surface of its own, only the legibility shade and the bottom rule
+const bar = document.getElementById('bar');
+bar.style.cssText += `height:${G.barHeight}px;padding:0 ${G.padX}px;gap:${G.itemGap}px;color:${C.ink};
+  background:linear-gradient(180deg,${C.shadeTop},${C.shadeBottom});text-shadow:${C.textShadow};
+  font:${Y.ui.weight} ${Y.ui.size}px/1 "${Y.ui.family}";letter-spacing:${Y.ui.trackingEm}em;text-transform:uppercase`;
+const rule = document.createElement('div');
+rule.style.cssText = `position:absolute;left:${G.ruleInsetX}px;right:${G.ruleInsetX}px;bottom:0;height:${G.ruleThickness}px;background:${C.ink};opacity:${C.ruleOpacity}`;
+bar.appendChild(rule);
+
+const ICON = {
+  'chevron-left': '<path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+  'chevron-right': '<path d="m5 2 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+  'disk': '<path d="M2 2h8l2 2v8H2z M4.5 2v3.5h5V2 M4 12V8.5h6V12" fill="none" stroke="currentColor" stroke-width="1.3"/>',
+  'revert': '<path d="M3.5 4.5A4.5 4.5 0 1 1 2.6 8.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1.5 1.8v3.6h3.6" fill="none" stroke="currentColor" stroke-width="1.5"/>',
+  'gear': '<circle cx="7" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M7 1v2.2M7 10.8V13M1 7h2.2M10.8 7H13M2.8 2.8l1.6 1.6M9.6 9.6l1.6 1.6M2.8 11.2l1.6-1.6M9.6 4.4l1.6-1.6" stroke="currentColor" stroke-width="1.4"/>',
+  'dots': '<circle cx="3" cy="7" r="1.3" fill="currentColor"/><circle cx="7" cy="7" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/>'
+};
+const cutPts = (w, h, inset) => { const c = G.cutOffset * h / G.controlHeight, s = inset;
+  return `${s},${s} ${w - c - s},${s} ${w - s},${h - s} ${c + s},${h - s}`; };
+
+function frame(el, id, kind) {
+  const r = el.getBoundingClientRect(), w = r.width, h = r.height, half = G.stroke / 2;
+  let fill = 'none', fo = 1;
+  if (kind === 'preset') fill = C.presetFill;
+  if (hover === id) { fill = C.ink; fo = C.hoverFillOpacity; }
+  if (pressed === id) { fill = C.ink; fo = C.pressedFillOpacity; }
+  if (on.has(id)) { fill = C.ink; fo = 1; el.querySelector('.lab').style.color = plateBase; el.style.textShadow = 'none'; }
+  let svg = `<svg class="frame" width="${w}" height="${h}"><polygon points="${cutPts(w, h, half)}" fill="${fill}" fill-opacity="${fo}" stroke="${C.ink}" stroke-width="${G.stroke}"/>`;
+  if (focus === id) { const o = G.focusOffset;
+    svg += `<polygon transform="translate(${-o},${-o})" points="${cutPts(w + 2 * o, h + 2 * o, half)}" fill="none" stroke="${C.ink}" stroke-opacity="${C.focusOpacity}" stroke-width="${G.stroke}"/>`; }
+  el.insertAdjacentHTML('afterbegin', svg + '</svg>');
+}
+
+function key(id) {
+  const el = document.createElement('div'); el.className = 'item'; el.dataset.id = id;
+  el.style.cssText = `height:${G.controlHeight}px;min-width:${G.keyMinWidth}px;padding:0 ${G.keyPadX}px`;
+  const lab = document.createElement('span'); lab.className = 'lab';
+  const L = T.labels[id] || id;
+  if (id === 'power') { const led = document.createElement('span');
+    const lit = on.has('power');
+    led.style.cssText = `width:${G.ledWidth}px;height:${G.ledHeight}px;display:inline-block;background:${lit ? C.led : C.ledOff};
+      clip-path:polygon(0 0,${G.ledWidth - G.ledHeight * G.cutOffset / G.controlHeight}px 0,100% 100%,${G.ledHeight * G.cutOffset / G.controlHeight}px 100%);
+      ${lit ? `filter:drop-shadow(0 0 ${C.ledGlowBlur}px ${C.led})` : ''}`;
+    lab.appendChild(led); }
+  if (L.startsWith('icon:')) lab.innerHTML += `<svg width="${G.iconSize}" height="${G.iconSize}" viewBox="0 0 14 14">${ICON[L.slice(5)]}</svg>`;
+  else lab.append(L);
+  if (disabled.has(id)) el.style.opacity = C.disabledOpacity;
+  el.appendChild(lab); return el;
+}
+
+function preset() {
+  const el = document.createElement('div'); el.className = 'item'; el.dataset.id = 'preset';
+  const pw = compact ? Math.max(G.compactPresetMinWidth, W * G.compactPresetFraction) : Math.min(G.presetMaxWidth, W * G.presetWidthFraction);
+  el.style.cssText = `height:${G.controlHeight}px;width:${pw}px;padding:0 ${G.presetPadX}px;justify-content:space-between`;
+  const lab = document.createElement('span'); lab.className = 'lab';
+  lab.style.cssText = `width:100%;justify-content:space-between;font:${Y.preset.weight} ${Y.preset.size}px/1 "${Y.preset.family}";letter-spacing:${Y.preset.trackingEm}em;text-transform:none`;
+  lab.innerHTML = `<span>${(q.get('preset') || 'Default')}${q.get('edited') ? T.labels.presetEdited : ''}</span><span style="font-size:${Y.presetArrowSize}px;opacity:${Y.presetArrowOpacity}">${T.labels.presetArrow}</span>`;
+  el.appendChild(lab); return el;
+}
+
+const frames = [];
+let lastPair = null;
+for (const id of T.order) {
+  if (compact && T.compactHidden.includes(id)) continue;
+  let el;
+  if (id === 'mark') { el = document.createElement('img'); el.src = 'private/4_white.png';
+    el.style.cssText = `height:${G.markHeight}px;margin-right:${G.markGapRight}px;display:block;flex:none`; }
+  else if (id === 'name') { el = document.createElement('span'); el.textContent = q.get('name') || 'PRODUCT';
+    el.style.cssText = `font:${Y.name.weight} ${Y.name.size}px/1 "${Y.name.family}";letter-spacing:${Y.name.trackingEm}em;margin:0 ${G.nameGapX}px;flex:none`; }
+  else if (id === 'separator') { el = document.createElement('span');
+    el.style.cssText = `width:${G.separatorBox}px;height:${G.controlHeight}px;flex:none;background:${C.ink};opacity:${C.separatorOpacity};
+      clip-path:polygon(0 0,${G.separatorStroke}px 0,${G.cutOffset + G.separatorStroke}px 100%,${G.cutOffset}px 100%)`; }
+  else if (id === 'spacer') { el = document.createElement('span'); el.className = 'spacer'; }
+  else if (id === 'preset') { el = preset(); frames.push([el, id, 'preset']); }
+  else { el = key(id); frames.push([el, id, 'key']); }
+  // keys that form a pair sit closer together
+  const pair = T.pairs.find(p => p.includes(id));
+  if (pair && pair[1] === id && lastPair === pair[0]) el.style.marginLeft = (G.pairGap - G.itemGap) + 'px';
+  lastPair = id;
+  bar.appendChild(el);
+}
+document.fonts.ready.then(() => { frames.forEach(f => frame(...f)); document.body.dataset.ready = '1'; });
+</script></body></html>

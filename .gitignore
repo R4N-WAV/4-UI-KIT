@@ -13,3 +13,6 @@ review/bar_study/faces/
 review/bar_study/fonts/
 review/bar_study/*.png
 review/bar_study/faces_ext/
+reference/top_bar/out/
+reference/top_bar/private/
+reference/top_bar/fonts/
