@@ -1,6 +1,6 @@
 # 4 UI KIT — start here
 
-**Kit version 1.0.0** (2026-12-12, git tag `v1.0.0`; see `CHANGELOG.md`). Every plugin redesign follows this version.
+**Kit version 1.0.0** (2026-12-12; see `CHANGELOG.md` and the `VERSION` file). Every plugin redesign follows this version.
 
 This repo holds the **design system for every plugin made under the 4** (R4N's blackletter 4; working company name "4 Audio", provisional). Future sessions use it while redesigning the plugins **one at a time**.
 

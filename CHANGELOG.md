@@ -3,7 +3,7 @@
 ## 1.0.0 (2026-12-12): the current kit
 Declared by the owner: "lets set a line here and declare this as the current version of the 4-UI-KIT. For any of the plugins to follow this kit, i will forward them to this repo right here."
 
-Every plugin redesign follows this version. Git tag: `v1.0.0`.
+Every plugin redesign follows this version. The `VERSION` file holds the current kit version.
 
 | Part | Version | Status |
 |---|---|---|
@@ -30,4 +30,4 @@ Every plugin redesign follows this version. Git tag: `v1.0.0`.
 ## Changing the kit after 1.0.0
 - A change to a part bumps that part's token `version` and follows its spec's "Changing this spec" section.
 - The kit version then bumps too: patch for fixes that change nothing a plugin shows, minor for added or changed rules, major when plugins already built on the kit must change.
-- Each kit version gets an entry here and a git tag, and the owner's words go in `review/DECISION_LOG.md`.
+- Each kit version updates `VERSION`, gets an entry here (and a git tag where the repo allows it), and the owner's words go in `review/DECISION_LOG.md`.

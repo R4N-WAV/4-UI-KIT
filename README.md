@@ -2,7 +2,7 @@
 
 The design system for every plugin carrying R4N's blackletter **4** (vendor: **4 Audio**). It makes ten very different instruments and effects look and behave like they come from one maker, while each keeps its own personality.
 
-**Version 1.0.0** (2026-12-12, tag `v1.0.0`) is the current kit. Every plugin redesign follows it. What's in it, and what's still open: `CHANGELOG.md`.
+**Version 1.0.0** (2026-12-12, the `VERSION` file) is the current kit. Every plugin redesign follows it. What's in it, and what's still open: `CHANGELOG.md`.
 
 ## For a session redesigning a plugin
 1. Read `CLAUDE.md`: the authoritative files, the commands, and the step-by-step redesign checklist.
