@@ -12,7 +12,7 @@
 | B5 | Colour versions are **colour changes only**, made by `tools/make_mark_variants.py`. The script copies the master's alpha exactly and refuses to write if it differs. | confirmed |
 | B6 | Approved colours: **black** (the master) on light surfaces, **white** on dark surfaces. The 4 always takes the ink colour of the text around it. | confirmed |
 | B7 | Any other variant (small-size optical correction, outline, emboss) is shown beside the original and needs approval. | confirmed (process) |
-| B8 | Whether the 4 is stamped on the face as well as in the bar, and how, is not designed yet. | open |
+| B8 | The 4 is **not** stamped on the face. It appears in the top bar only (owner, 2026-12-12: "4 does not need to be stamped on the face."). | confirmed |
 
 **Master file facts** (inspected 2026-12-12):
 - 1254 × 1254 RGBA; the glyph occupies 897 × 1126.

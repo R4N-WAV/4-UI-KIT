@@ -1,15 +1,17 @@
 # 4 UI KIT — start here
 
+**Kit version 1.0.0** (2026-12-12, git tag `v1.0.0`; see `CHANGELOG.md`). Every plugin redesign follows this version.
+
 This repo holds the **design system for every plugin made under the 4** (R4N's blackletter 4; working company name "4 Audio", provisional). Future sessions use it while redesigning the plugins **one at a time**.
 
 ## Authoritative files (read before touching a plugin's UI)
 | What | File | Status |
 |---|---|---|
 | Family principles | `rules/DESIGN_PRINCIPLES.md` | confirmed / proposed per line |
-| Brand, logo, names | `rules/BRAND.md` | confirmed |
+| Brand, logo, names (the 4 is in the bar only, never stamped on the face) | `rules/BRAND.md` | confirmed |
 | **Top bar** (identical in every plugin) | `rules/TOP_BAR_SPEC.md`; values in `tokens/top_bar.tokens.json` | confirmed v1.1.1 |
 | **Preset menu** ("Browser sheet", opens from the bar) | `rules/PRESET_MENU_SPEC.md`; values in `tokens/preset_menu.tokens.json` | confirmed v1.0.0 (two small items proposed) |
-| Control behaviour (drag, fine, reset, wheel, keys, typed entry) | `rules/CONTROL_BEHAVIOUR_SPEC.md`; values in `tokens/controls.tokens.json` | confirmed v1.0.0 (by delegation; retune after first FL test) |
+| Control behaviour (drag, fine, reset, wheel, keys, typed entry) | `rules/CONTROL_BEHAVIOUR_SPEC.md`; values in `tokens/controls.tokens.json` | confirmed v1.0.1 (by delegation; retune after first FL test) |
 | Readouts | `rules/READOUT_SPEC.md` | **not a family rule**: each product decides; optional formatter and style ideas |
 | **Panel typography** (all functional print on faces) | `rules/PANEL_TYPOGRAPHY_SPEC.md`; values in `tokens/typography.tokens.json` | confirmed v1.0.0 (typeface by delegation) |
 | **Rendering and lighting** ("4 Studio", rig L1), incl. **all face text is print in the render** (faces only; not the bar or menu) | `rules/RENDERING_GUIDE.md`; values in `tokens/render.tokens.json` | confirmed v1.1.1 |
@@ -22,6 +24,7 @@ This repo holds the **design system for every plugin made under the 4** (R4N's b
 - **Shared JUCE code** for the top bar and preset menu: the `four_ui` module in `juce/` (`juce/README.md`).
 
 ## Rules for a session that works on this kit or on a plugin
+0. **Changing the kit itself** follows `CHANGELOG.md` ("Changing the kit after 1.0.0"): version bump, log entry, tag. A plugin session doesn't change the kit unless the owner asks.
 1. **Read the decision log first.** Don't ask the owner again about anything marked confirmed. Silence is never approval: proposed stays proposed.
 2. **One plugin at a time.** Read-only inspection of product repos unless the owner authorises edits to that repo. No backward compatibility with the R4N versions is needed (P10); within the 4 Audio versions, keep IDs stable once released.
 3. **Never redraw the 4.** Colour versions come only from `tools/make_mark_variants.py`.
@@ -160,6 +163,5 @@ Requirements: python3 with numpy, scipy and pillow; g++ (C++17); node with Playw
 - The single 4 Audio manufacturer code (proposed `FrAu`, `tokens/brand.json`).
 - IH1's DAW category (`products/METADATA.md`).
 - Preset menu: the proposed unsaved-edits row and Esc / click-outside behaviour (`PRESET_MENU_SPEC.md` §8).
-- Whether and how the 4 is also stamped on the face (`BRAND.md` B8).
 - Proposed principles P6–P7.
 - Whether private review material may ever be committed.

@@ -149,7 +149,7 @@ Two layers.
   - ◀ preset name ▾ ▶, save
   - settings/scale at the right
   - same height, order, type and icons
-- **Plus the 4 stamped on the face, Soundtoys-style.** You asked for this explicitly. It would be the same size on every face, with a default spot and a short list of allowed alternatives.
+- *(Superseded 2026-12-12: the owner decided the 4 is not stamped on the face; BRAND B8.)* **Plus the 4 stamped on the face, Soundtoys-style.** You asked for this explicitly. It would be the same size on every face, with a default spot and a short list of allowed alternatives.
 - **One rendering rule set** for the faces (light, materials, screws, knob family, value windows), tuned to match Anbu.
 - **Faces keep their own colour and layout**, like Soundtoys' panels.
 - **Naming:** a house title style, plus bespoke wordmarks for products that deserve one. The existing Tamil marks and Cry's stencil are candidates.

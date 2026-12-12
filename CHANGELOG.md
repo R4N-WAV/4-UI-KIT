@@ -1,0 +1,33 @@
+# 4 UI KIT versions
+
+## 1.0.0 (2026-12-12): the current kit
+Declared by the owner: "lets set a line here and declare this as the current version of the 4-UI-KIT. For any of the plugins to follow this kit, i will forward them to this repo right here."
+
+Every plugin redesign follows this version. Git tag: `v1.0.0`.
+
+| Part | Version | Status |
+|---|---|---|
+| Brand, logo, names (`rules/BRAND.md`) | – | confirmed; B8 decided: the 4 is **not** stamped on the face |
+| Top bar "Silkscreen" | 1.1.1 | confirmed |
+| Preset menu "Browser sheet" | 1.0.0 | confirmed; unsaved-edits row and Esc / click-outside still proposed |
+| Control behaviour | 1.0.1 | confirmed by delegation; retune after the first FL Studio test |
+| Readouts | toolkit 0.2.0 | not a family rule: each product decides |
+| Panel typography | 1.0.0 | confirmed (typeface by delegation) |
+| Rendering and lighting "4 Studio", rig L1, incl. the print rule | 1.1.1 | confirmed |
+| Vendor, codes, DAW categories | 1.0.0 | confirmed; manufacturer code `FrAu` proposed |
+| `four_ui` JUCE module (bar + menu) | 1.0.0 | tested on Linux with JUCE 8.0.8 only |
+| Face check, light test panel (height field and Blender) | – | tools; all self-tests pass |
+
+**Open at 1.0.0** (the owner hasn't decided; a plugin session asks before relying on them):
+- the manufacturer code (`FrAu` proposed)
+- IH1's DAW category
+- the preset menu's unsaved-edits row and Esc / click-outside closing
+- proposed principles P6 and P7
+- whether private review material may ever be committed
+
+**Not tested at 1.0.0:** anything in FL Studio or on Windows/macOS; the bar and menu at 100/125/150 % scale; JUCE versions other than 8.0.8.
+
+## Changing the kit after 1.0.0
+- A change to a part bumps that part's token `version` and follows its spec's "Changing this spec" section.
+- The kit version then bumps too: patch for fixes that change nothing a plugin shows, minor for added or changed rules, major when plugins already built on the kit must change.
+- Each kit version gets an entry here and a git tag, and the owner's words go in `review/DECISION_LOG.md`.

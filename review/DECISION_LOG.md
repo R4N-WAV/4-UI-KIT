@@ -76,8 +76,10 @@ Status values: confirmed · proposed · rejected · unresolved. Appearance and b
 | 2026-12-12 | Vendor | "make sure that the vendor is 4 Audio." | Vendor name in every plugin, installer and DAW listing is 4 Audio. | Family | – | confirmed | BRAND N1 'provisional' → vendor confirmed |
 | 2026-12-12 | Categories | "make sure that each plugin is categorized so that they appear where they belong in the different DAW's sorting algorithms. E.g. FL Studio." | Each plugin declares correct VST3 subcategories, instrument/effect type, AU type and CLAP features from one metadata file. | Family | Behaviour | confirmed | – |
 | 2026-12-12 | No backward compatibility | "stop caring about previous projects and user presets and this and that. when we are finished with everything i plan to clean up everything so that the old R4N versions gets replaced by the 4 audio ones." | The 4 Audio versions replace R4N cleanly: vendor folders, preset paths, bundle IDs and installers may all change; old projects/presets need not load. Codes may be unified (owner to confirm the code). | Family | – | confirmed | Supersedes P10 / BRAND N2 compatibility clauses |
+| 2026-12-12 | BRAND B8 face stamp | "4 does not need to be stamped on the face." | The 4 appears in the top bar only; no maker's stamp on any face. | Family | Appearance | confirmed | Supersedes the earlier request for a Soundtoys-style face stamp (BRAND_STUDY) |
+| 2026-12-12 | Kit version | "lets set a line here and declare this as the current version of the 4-UI-KIT. For any of the plugins to follow this kit, i will forward them to this repo right here." | The kit as of this entry is version 1.0.0 (tag `v1.0.0`, `CHANGELOG.md`). Plugin redesigns follow it; later kit changes bump the version. | Kit | – | confirmed | – |
 
-## Open items (see CLAUDE.md for the current list)
+## Open items (historical; the current list is in CLAUDE.md)
 - Bar style: in the faces' own language, or a neutral software strip (`round3b_bars.png`).
 - The family knob: Cry's alone, or Cry's body with Anbu's lit arc?
 - MQ-5's "major flaws": which ones?
