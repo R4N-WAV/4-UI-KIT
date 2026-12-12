@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- 4 top bar, round 6: eight variations of direction B "Crossbar" (75-degree cut from the 4's crossbar).
+     Local design study, private. Params: v=1..8 face=anbu|cry|mq5|none w name preset state=default|edited|bypass -->
+<style>
+@font-face{font-family:ARN;src:url(fonts/archn600.woff2)}
+@font-face{font-family:ARN5;src:url(fonts/archn500.woff2)}
+@font-face{font-family:PLX;src:url(fonts/plexm500.woff2)}
+@font-face{font-family:PLX6;src:url(fonts/plexm600.woff2)}
+@font-face{font-family:BRC;src:url(fonts/barc600.woff2)}
+@font-face{font-family:SAI;src:url(fonts/sairac600.woff2)}
+@font-face{font-family:PSC;src:url(fonts/plexsc600.woff2)}
+@font-face{font-family:OSW;src:url(fonts/oswald500.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#111;display:inline-block}
+.wrap{width:var(--w)}
+.face img{display:block;width:var(--w)}
+.bar{height:40px;display:flex;align-items:center;padding:0 10px;white-space:nowrap;
+     font:600 11.5px/1 ARN;text-transform:uppercase;letter-spacing:.1em}
+.in{display:flex;align-items:center;gap:6px;flex:1;height:100%}
+.grp{display:flex;align-items:center;height:26px;gap:2px}
+.spacer{flex:1}
+.mark{height:26px;display:block;margin-right:2px}
+.name{font:600 14px/1 ARN;letter-spacing:.18em;margin:0 4px 0 4px}
+.sep{width:9px;height:26px;clip-path:polygon(0 0,1.4px 0,8.4px 100%,7px 100%);margin:0 2px}
+/* the cut: 75 degrees over 26 px = 7 px */
+.k,.lcd{height:26px;min-width:28px;padding:0 11px;display:flex;align-items:center;justify-content:center;gap:7px;position:relative;
+  clip-path:polygon(0 0,calc(100% - 7px) 0,100% 100%,7px 100%)}
+.k svg{width:14px;height:14px;display:block}
+.lcd{justify-content:space-between;padding:0 16px;overflow:hidden;font:500 13px/1 PLX;letter-spacing:0;text-transform:none}
+.lcd .tri{font:9px/1 sans-serif;opacity:.7}
+.led{width:9px;height:5px;clip-path:polygon(0 0,7.6px 0,9px 100%,1.4px 100%);display:inline-block}
+.compact .full{display:none}
+.bypassed .face img{filter:saturate(.35) brightness(.6)}
+/* active marker: a slanted bar under the label (used by 1,2,3,4,8) */
+.ul .k.on::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;clip-path:polygon(0 0,calc(100% - .5px) 0,100% 100%,.5px 100%)}
+
+/* 1 REFINED: B with a quieter active state, LEDs cut at the same angle */
+.v1 .bar{color:#e3e1dc;background:linear-gradient(180deg,#2f2f32,#232326);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),inset 0 -1px 0 #0d0d0e}
+.v1 .sep{background:#4a4a4f}.v1 .k{background:linear-gradient(170deg,#424247,#36363a)}
+.v1 .k.on{color:#ffc46b}.v1 .k.on::after{background:#ffb347}.v1 .k.dim{color:#717176}
+.v1 .led{background:#3b2a12}.v1 .k.lit .led{background:#ffb347;box-shadow:0 0 5px #ffa82e}
+.v1 .lcd{background:#131315;color:#f0ece4}
+
+/* 2 WARM: warm dark metal (sits with Anbu), Barlow Condensed (already in Thudi), amber readout */
+.v2 .bar{font:600 12.5px/1 BRC;color:#eadfca;background:linear-gradient(180deg,#2b2521,#1e1a17);box-shadow:inset 0 1px 0 rgba(255,240,220,.07),inset 0 -1px 0 #0b0908}
+.v2 .name{font:600 15.5px/1 BRC;letter-spacing:.16em}
+.v2 .sep{background:#4d433b}.v2 .k{background:linear-gradient(170deg,#41382f,#342d27)}
+.v2 .k.on{color:#ffc46b}.v2 .k.on::after{background:#ffb347}.v2 .k.dim{color:#7a6e60}
+.v2 .led{background:#3b2a12}.v2 .k.lit .led{background:#ffb347;box-shadow:0 0 5px #ffa82e}
+.v2 .lcd{background:#0f0c0a;color:#ffb547;text-shadow:0 0 4px rgba(255,160,40,.45);font:500 13.5px/1 PLX}
+
+/* 3 STEEL: mid-grey steel lets the ORIGINAL black 4 stay untouched */
+.v3 .bar{color:#1d1e20;background:radial-gradient(rgba(0,0,0,.05) 1px,transparent 1px) 0 0/3px 3px,linear-gradient(180deg,#acadab,#969795);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.4)}
+.v3 .name{color:#1b1c1e}
+.v3 .sep{background:rgba(0,0,0,.4)}.v3 .k{background:linear-gradient(170deg,#3e3f42,#2d2e31);color:#e2e0da}
+.v3 .k.on{color:#ffc46b}.v3 .k.on::after{background:#ffb347}.v3 .k.dim{color:#7c7d80}
+.v3 .led{background:#3b2a12}.v3 .k.lit .led{background:#ffb347;box-shadow:0 0 5px #ffa82e}
+.v3 .lcd{background:#0e0e0f;color:#ffb547;text-shadow:0 0 4px rgba(255,160,40,.45)}
+
+/* 4 SEGMENTED: only whole groups are cut; dividers inside a group run at 75 degrees too. Calmer. */
+.v4 .bar{color:#e3e1dc;background:linear-gradient(180deg,#2f2f32,#232326);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),inset 0 -1px 0 #0d0d0e}
+.v4 .sep{background:#4a4a4f}
+.v4 .grp{gap:0;clip-path:polygon(0 0,calc(100% - 7px) 0,100% 100%,7px 100%);background:linear-gradient(170deg,#424247,#36363a)}
+.v4 .grp .k{clip-path:none;background:none;padding:0 10px}
+.v4 .grp .k:first-child{padding-left:16px}.v4 .grp .k:last-child{padding-right:16px}
+.v4 .grp .k+.k::before{content:"";position:absolute;left:-4px;top:0;width:9px;height:100%;background:#202023;clip-path:polygon(0 0,1.4px 0,8.4px 100%,7px 100%)}
+.v4 .in>.k{background:linear-gradient(170deg,#424247,#36363a)}
+.v4 .k.on{color:#ffc46b}.v4 .k.on::after{background:#ffb347}.v4 .k.dim{color:#717176}
+.v4 .led{background:#3b2a12}.v4 .k.lit .led{background:#ffb347;box-shadow:0 0 5px #ffa82e}
+.v4 .lcd{background:#131315;color:#f0ece4}
+
+/* 5 SAIRA: squarer condensed face, more technical; cream active */
+.v5 .bar{font:600 12px/1 SAI;color:#e4e2dd;background:linear-gradient(180deg,#2d2e31,#212225);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),inset 0 -1px 0 #0d0d0e}
+.v5 .name{font:600 15px/1 SAI;letter-spacing:.2em}
+.v5 .sep{background:#4a4a4f}.v5 .k{background:linear-gradient(170deg,#414246,#353639)}
+.v5 .k.on{background:linear-gradient(170deg,#5a5a5f,#4b4b50);color:#fff6e0}.v5 .k.dim{color:#717176}
+.v5 .led{background:#2c3a2a}.v5 .k.lit .led{background:#e9f2d0;box-shadow:0 0 5px #dfe9c0}
+.v5 .lcd{background:#131315;color:#f0ece4;font:600 13px/1 PLX6}
+
+/* 6 INK OUTLINE: flat black, keys drawn as cut outlines, red ink for active (rubrication) */
+.v6 .bar{color:#ece4d3;background:#121212;box-shadow:inset 0 -1px 0 #000}
+.v6 .sep{background:#5c574f}
+.v6 .k,.v6 .lcd{background:#7b7569;isolation:isolate}
+.v6 .k::before,.v6 .lcd::before{content:"";position:absolute;inset:1px 1.3px;background:#121212;z-index:-1;clip-path:polygon(0 0,calc(100% - 6.7px) 0,100% 100%,6.7px 100%)}
+.v6 .k.on{background:#d23a2c;color:#ff6a58}.v6 .k.dim{color:#6a655c}
+.v6 .led{background:#3a1814}.v6 .k.lit .led{background:#ff4a36;box-shadow:0 0 5px #ff3a24}
+.v6 .lcd{color:#ece4d3}
+
+/* 7 RAISED: physical keys lit from the upper left (the family light), IBM Plex Sans Condensed, amber display */
+.v7 .bar{font:600 11.5px/1 PSC;color:#e6e2da;background:linear-gradient(180deg,#333236,#262529);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 -1px 0 #0c0c0d}
+.v7 .name{font:600 14px/1 PSC;letter-spacing:.18em}
+.v7 .in{filter:drop-shadow(1.2px 1.8px 1.2px rgba(0,0,0,.6))}
+.v7 .sep{background:#151517}
+.v7 .k{background:linear-gradient(160deg,#55545a 0%,#45444a 45%,#38373c 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+.v7 .k.on{background:linear-gradient(160deg,#3c3b40,#47464b);box-shadow:inset 1px 1.5px 2px rgba(0,0,0,.5);color:#ffc46b}.v7 .k.dim{color:#7c7b80}
+.v7 .led{background:#3b2a12}.v7 .k.lit .led{background:#ffb347;box-shadow:0 0 5px #ffa82e}
+.v7 .lcd{background:linear-gradient(170deg,rgba(255,255,255,.07),transparent 45%),#0f0d0b;color:#ffb547;text-shadow:0 0 4px rgba(255,160,40,.5);box-shadow:inset 1px 1.5px 3px #000}
+
+/* 8 OSWALD: Oswald descends from Alternate Gothic - in American type history sans-serifs were called 'gothics' */
+.v8 .bar{font:500 12.5px/1 OSW;letter-spacing:.12em;color:#e6e3dc;background:linear-gradient(180deg,#2f2f32,#232326);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),inset 0 -1px 0 #0d0d0e}
+.v8 .name{font:500 16px/1 OSW;letter-spacing:.16em}
+.v8 .sep{background:#4a4a4f}.v8 .k{background:linear-gradient(170deg,#424247,#36363a)}
+.v8 .k.on{color:#ffc46b}.v8 .k.on::after{background:#ffb347}.v8 .k.dim{color:#717176}
+.v8 .led{background:#3b2a12}.v8 .k.lit .led{background:#ffb347;box-shadow:0 0 5px #ffa82e}
+.v8 .lcd{background:#131315;color:#f0ece4}
+</style></head>
+<body>
+<div class="wrap" id="wrap">
+ <div class="bar" id="bar"><div class="in">
+  <img class="mark" id="mark"><span class="name" id="name"></span><span class="sep"></span>
+  <div class="grp">
+    <span class="k"><svg viewBox="0 0 14 14"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
+    <span class="k"><svg viewBox="0 0 14 14"><path d="m5 2 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
+  </div>
+  <div class="lcd" id="lcd"><span id="preset"></span><span class="tri">▼</span></div>
+  <span class="k"><svg viewBox="0 0 14 14"><path d="M2 2h8l2 2v8H2z M4.5 2v3.5h5V2 M4 12V8.5h6V12" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span>
+  <span class="k full"><svg viewBox="0 0 14 14"><path d="M3.5 4.5A4.5 4.5 0 1 1 2.6 8.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1.5 1.8v3.6h3.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+  <span class="sep"></span>
+  <div class="grp"><span class="k" id="kA">A</span><span class="k" id="kB">B</span></div>
+  <div class="grp full"><span class="k">Copy</span><span class="k dim">Paste</span></div>
+  <span class="spacer"></span>
+  <span class="k full">Learn</span>
+  <span class="k full"><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M7 1v2.2M7 10.8V13M1 7h2.2M10.8 7H13M2.8 2.8l1.6 1.6M9.6 9.6l1.6 1.6M2.8 11.2l1.6-1.6M9.6 4.4l1.6-1.6" stroke="currentColor" stroke-width="1.4"/></svg></span>
+  <span class="k"><svg viewBox="0 0 14 14"><circle cx="3" cy="7" r="1.3" fill="currentColor"/><circle cx="7" cy="7" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/></svg></span>
+  <span class="k" id="kIn"><span class="led"></span>In</span>
+ </div></div>
+ <div class="face" id="face"></div>
+</div>
+<script>
+const q=new URLSearchParams(location.search);
+const v=q.get('v')||'1', face=q.get('face')||'none', w=+(q.get('w')||1000), st=q.get('state')||'default';
+document.body.className='v'+v+(['1','2','3','4','8'].includes(v)?' ul':'');
+const wrap=document.getElementById('wrap'); wrap.style.setProperty('--w',w+'px'); if(w<760) wrap.classList.add('compact');
+// Only variant 3 uses the artwork exactly as supplied; the others use the PROPOSED light version.
+document.getElementById('mark').src= v==='3' ? '4_black.png' : '4_cream_PROPOSED.png';
+document.getElementById('name').textContent=q.get('name')||'';
+document.getElementById('preset').textContent=(q.get('preset')||'Default')+(st==='edited'?' *':'');
+const A=document.getElementById('kA'),Bk=document.getElementById('kB'),IN=document.getElementById('kIn');
+(st==='edited'?Bk:A).classList.add('on');
+if(st!=='bypass') IN.classList.add('lit','on'); else wrap.classList.add('bypassed');
+if(face!=='none'){const i=document.createElement('img');i.src='faces/'+face+'.png';document.getElementById('face').appendChild(i);}
+document.getElementById('lcd').style.width=(w<760?Math.max(120,w*0.22):Math.min(270,w*0.25))+'px';
+</script></body></html>

@@ -29,6 +29,10 @@ Status values: confirmed · proposed · rejected · unresolved. Appearance and b
 | 2026-12-12 | MQ5-02 | "MQ-5 gave me a good feel of a technical eq plugin … a bunch of features that doesn't feel messy … there are major flaws in the UI design, but the proportions and the UI layout is clean." | Keep MQ-5's proportions and layout as the reference for dense, technical tools. Its flaws are still to be named. | MQ-5 → dense-tool reference | Appearance | confirmed (proportions/layout); flaws unresolved | – |
 | 2026-12-12 | Light (code finding) | – (my observation) | Anbu (`anbu/tools/hw/render.cpp`) and Cry (`scene.py`) already use the same light: soft key from the upper left, shadows to the lower right, dim fill from the viewer side. Thudi (overhead) and MQ-5 (dim top) differ. | Family | Appearance | proposed | – |
 
+| 2026-12-12 | Top bar refs | "My favorite right now is UAD and Soundtoys top bar." | Bar studies start from those two. | Family bar | Appearance | confirmed | – |
+| 2026-12-12 | Bar typography | "the logo itself is a blackletter version font. use fonts and design that compliments the logo. this bar would decide a lot of our design principles" | Bar type and shapes must be chosen for how they relate to the 4; the bar sets brand principles. | Family | Appearance | confirmed | – |
+| 2026-12-12 | Round 5, direction B "Crossbar" | "I liked B the best in this round." | Develop B: narrow grotesk, keys and windows cut at the 4's 75° crossbar angle. A, C–F parked (not rejected). | Family bar | Appearance | confirmed (as direction to develop) | – |
+
 ## Open after round 3
 - Bar style: in the faces' own language, or a neutral software strip (`round3b_bars.png`).
 - The family knob: Cry's alone, or Cry's body with Anbu's lit arc?
