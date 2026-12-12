@@ -43,6 +43,8 @@ Status values: confirmed · proposed · rejected · unresolved. Appearance and b
 | 2026-12-12 | Light plugins | "change color for lighter plugins." | Interpreted as: the bar's ink turns black on light plates (the 4 in its original black). Chosen by measured plate luminance. | Family bar | Appearance | confirmed (interpretation stated to owner) | – |
 | 2026-12-12 | Learn | "learn is useless yes." | Learn removed from the bar. | Family bar | Behaviour | confirmed | v1.0.0 Learn key |
 
+| 2026-12-12 | Parts principle | "if a plugin from 4 audio had a few default knobs, how would they look? real analog hardware doesn't have the ability to craft a billion dozen unique knobs as we do. they had standard different type of knobs, sizes, switches, etc." | 4 plugins are built from a short, numbered catalogue of standard parts in standard sizes; products arrange parts but don't invent them. | Family | Appearance + behaviour | confirmed (principle) | – |
+
 ## Open after round 3
 - Bar style: in the faces' own language, or a neutral software strip (`round3b_bars.png`).
 - The family knob: Cry's alone, or Cry's body with Anbu's lit arc?
