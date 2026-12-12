@@ -64,3 +64,15 @@ strip("Our ten plugins today: ten different preset/top bars (or none)", [
     ("Thudi THU-01: preset/kit lives on the LCD", "THU-01.png", (205, 50, 775, 105)),
     ("Cry CRY-01: no preset bar at all (host presets only)", "CRY-01.png", (0, 0, 580, 60)),
 ], "/home/user/4-UI-KIT/review/round3_our_topbars.png", width=1500)
+
+# Round 3b: the two bars the owner supplied afterwards
+S = "/home/user/4-UI-KIT/review/research/supplied"
+strip("Soundtoys and UAD top bars (owner-supplied, 2026-12-12)", [
+    ("Soundtoys MicroShift: < > | red LED preset name | save, revert ...... pinwheel button | menu | BYPASS. Bar sits OUTSIDE the wood frame.",
+     "R-8-soundtoys_microshift.png", (0, 0, 2000, 120)),
+    ("Soundtoys (other version): same left side; right side = gear (green when on) | i | BYPASS",
+     "R-10-soundtoys_collage.png", (0, 455, 640, 485)),
+    ("UADx: < > | preset name with corner | IN | A B | COPY PASTE ...... MIDI learn | ... menu. Flat, neutral, no logo in the bar.",
+     "R-11-uadx_ableton.png", (110, 230, 545, 262)),
+    ("UADx LA-2A: same bar; UA diamond logo sits on the faceplate, top centre", "R-11-uadx_ableton.png", (865, 95, 1470, 215)),
+], "/home/user/4-UI-KIT/review/round3b_bars.png", width=1500)

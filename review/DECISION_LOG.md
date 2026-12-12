@@ -21,8 +21,17 @@ Status values: confirmed · proposed · rejected · unresolved. Appearance and b
 | 2026-12-12 | Workflow friction | "i haven't used these plugins enough to determine this." | No usage friction known; don't invent it. Revisit after real sessions. | Family | Behaviour | unresolved | – |
 | 2026-12-12 | First impression | "profession. high quality. analog. NON-AI. as if it actually came from a team of designers and plugin developers." | Test for every screen: professional, high quality, analog, visibly made by a team, nothing that reads as AI-generated. | Family | Appearance | confirmed | – |
 | 2026-12-12 | Render pipelines | – (my observation, round2_family_strip.png) | The four liked UIs use four render setups (own NumPy/C++ renderer; three separate Blender scenes) and four font sets. Likely root cause of "not the same family". | Family | Appearance | proposed | – |
+| 2026-12-12 | Repo purpose | "what we put and declare in this repository are distinct rules for the design of 4 audio plugins." | 4 UI KIT declares 4's own rules. Competitor research informs them but is never copied (no red-LED-in-wood Soundtoys look, no UA-style badge). | Kit | – | confirmed | – |
+| 2026-12-12 | ANB-01 | "What i liked about Anbu was the overall texture and feel of the plugin. The knobs were somewhat excellent and the coloring and theme is beautiful." | Keep: Anbu's surface texture and overall feel, its colouring and theme. Its knobs are strong candidates. | Anbu → family reference | Appearance | confirmed | Refines ANB-01 "perfect" entry |
+| 2026-12-12 | CRY-01 knob | "Cry has an almost perfect knob design that were designed based on the specified request i gave at an earlier date." | The Cry knob (faceted, grooved skirt; textured cap; painted pointer; colours from the plate hue; deliberate small imperfections, per `cry-vst/ui/src/scene.py`) is the leading family-knob candidate. The original written request was not found in the repo. | Cry → family | Appearance | confirmed (as Cry's) / proposed (as family) | – |
+| 2026-12-12 | CRY-01 panel | "It's panel and texture and vibes are also great." | Keep Cry's panel, texture and feel. | Cry | Appearance | confirmed | – |
+| 2026-12-12 | THU-01 LCD | "In Thudi i only liked the screen a lot. That was impressivly good design." | Keep Thudi's LCD (live-drawn, pixel grid + glass, VT323, inverted selection, page tabs). Everything else in Thudi is open to change. Candidate family display. | Thudi → family? | Appearance | confirmed (screen) / proposed (family) | Narrows THU-01 "looks cool" |
+| 2026-12-12 | MQ5-02 | "MQ-5 gave me a good feel of a technical eq plugin … a bunch of features that doesn't feel messy … there are major flaws in the UI design, but the proportions and the UI layout is clean." | Keep MQ-5's proportions and layout as the reference for dense, technical tools. Its flaws are still to be named. | MQ-5 → dense-tool reference | Appearance | confirmed (proportions/layout); flaws unresolved | – |
+| 2026-12-12 | Light (code finding) | – (my observation) | Anbu (`anbu/tools/hw/render.cpp`) and Cry (`scene.py`) already use the same light: soft key from the upper left, shadows to the lower right, dim fill from the viewer side. Thudi (overhead) and MQ-5 (dim top) differ. | Family | Appearance | proposed | – |
 
-## Open after round 2
-- What specifically makes Anbu feel right.
-- What "near" perfect means for Cry.
+## Open after round 3
+- Bar style: in the faces' own language, or a neutral software strip (`round3b_bars.png`).
+- The family knob: Cry's alone, or Cry's body with Anbu's lit arc?
+- MQ-5's "major flaws": which ones?
+- Tamil names on every face, only where they exist now, or none.
 - Whether review material may be committed to the public 4-UI-KIT repo (Neethi and Isai are private).

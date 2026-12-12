@@ -28,7 +28,13 @@ Visuals: `../round3_topbars.png`, `../round3_soundtoys_logos.png`, `../round3_ou
   1. house title style for the "Soundtoys originals": the same bold rounded typeface top-left, plus a small descriptor ("Creative Resonant Filtering", "Analog Echo Processor").
   2. a bespoke wordmark per character product, styled like the gear it evokes: Decapitator in stencil between rules, PrimalTap in red block caps, Devil-Loc boxed with a subtitle, Radiator with a model number "1567A MIXER AMP".
   - "little" versions: red lowercase "little" + name.
-- **Top bar: not visible in these images** (they are faceplates only). Don't assume yet; verify before using it as evidence.
+- **Top bar (R-8, R-9, R-10, owner-supplied):** identical on every product.
+  - Left side: ◀ ▶ grey keys, a wide preset-name window in **red LED text on dark red**, save (disk), revert.
+  - Right side: a mark-shaped settings button (pinwheel; a green gear when on), menu or "i", BYPASS.
+  - The bar sits **outside** the frame, above the wood.
+  - It is built in the faces' own visual language: the same red LED read-out as on the faces, and the same raised grey keys as the Tweak buttons. So it doesn't feel like generic software chrome.
+  - Two versions of the right side exist (pinwheel + menu, or gear + i), probably from different software generations. Not verified.
+- **Frame (R-8, R-10):** every face sits in the same wood surround (side cheeks and top/bottom rails). The face inside changes; the frame never does.
 
 **Recognition with the logo covered:** very high. Screws, LED windows, I/O pod and knob family give it away.
 **Limitation:** small, dense labels; low-resolution look in places; skeuomorphic detail sometimes beats legibility.
@@ -37,7 +43,11 @@ Visuals: `../round3_topbars.png`, `../round3_soundtoys_logos.png`, `../round3_ou
 **Same:** rack format (19″ proportions, ears, screws), photoreal rendering, the same lighting fidelity.
 **Varies:** almost everything else. Each emulation keeps the **original maker's** branding and look: Neve, Studer, Lexicon, Manley, Boss, SPL, Moog, Ampex, SSL.
 **Logo:** small round UA badge or "Universal Audio" plate, only on UA's own designs (1176, LA-3A, Pultec plate). On licensed emulations UA is nearly invisible.
-**Top bar:** not visible in this composite.
+**Top bar (R-11, UADx in Ableton, owner-supplied):** identical on every product: ◀ ▶, preset name with a dropdown corner, IN, A B, COPY PASTE, then MIDI LEARN and a ⋯ menu at the right.
+- Flat, neutral grey, modern. It deliberately contrasts with the photoreal faces.
+- **No logo in the bar.**
+- The **UA diamond is stamped on the faceplate**, even on licensed emulations (top centre on LA-2A next to the Teletronix brand; centre on Pure Plate and Fairchild). This corrects round 3: UA does mark the licensed faces.
+
 **Recognition with the logo covered:** you recognise *the hardware*, not UA. The family cue is the fidelity of the rendering and the rack format.
 **Limitation:** this only works because the products *are* replicas. It doesn't fit original products like ours.
 
@@ -102,7 +112,7 @@ Two layers.
 
 | | Soundtoys | UAD | FabFilter | Arturia | NI | iZotope* | SSL* |
 |---|---|---|---|---|---|---|---|
-| Shared top bar | not shown | not shown | **identical** | **identical** | per product line | appears shared | appears shared |
+| Shared top bar | **identical**, in face style | **identical**, neutral flat | **identical** | **identical** | per product line | appears shared | appears shared |
 | Maker mark on the face | **every face**, mostly top-right | own designs only | no (bar only) | **every face**, position varies | no | no (bar) | header |
 | Product name system | house style + bespoke wordmarks | original makers' | one system, recoloured | era style per product | per product | one system | one system |
 | Colour | varies per product | varies | one base + accent | varies | varies | one base + accent | one base + function code |
@@ -145,7 +155,14 @@ Two layers.
 - **Naming:** a house title style, plus bespoke wordmarks for products that deserve one. The existing Tamil marks and Cry's stencil are candidates.
 
 ## 5. Gaps to close before Checkpoint 2
-- Soundtoys and UAD top bars: need real full-window screenshots.
 - iZotope and SSL: need full-size images. Thumbnails can't support claims about typography or bar layout.
 - Native sizes and resize behaviour: need official pages or demos (the vendor sites are blocked from this session).
 - At least three products per brand at full size, plus one limitation each, confirmed from demos.
+
+## 6. Two ways to build the bar (round 3b)
+| | In the faces' own language (Soundtoys) | Neutral software strip (UAD, FabFilter, Arturia) |
+|---|---|---|
+| Look | Same displays, keys and type as the faces | Flat grey/dark, app-like |
+| Logo in the bar | Mark-shaped settings button | Arturia and FabFilter: yes; UAD: no (logo on the face) |
+| Effect | The whole window reads as one object | Clear split between "software" and "instrument" |
+| Risk | The bar must work over every face colour | Can look generic; doesn't help the "analog, hand-made" feel |
