@@ -1,8 +1,8 @@
-# 4 rendering and lighting guide — "4 Studio" v1.1.0
+# 4 rendering and lighting guide — "4 Studio" v1.1.1
 
 **Status:** approved 2026-12-12. The owner chose rig **L1 Studio 45** and decided that **each product picks its own wear level**.
 **Authoritative values:** `tokens/render.tokens.json`. This guide explains them and never overrides them.
-**Check:** `tools/light_panel/run.sh` renders the 4 light test panel and compares it with `reference/light_panel/` (PASS/FAIL).
+**Check:** `tools/light_panel/run.sh` renders the 4 light test panel and compares it with `reference/light_panel/` (PASS/FAIL). `tools/light_panel/blender_run.sh` does the same in Blender (v1.1.1).
 
 **The principle:** every 4 plugin is **photographed in the same studio, by the same camera, under the same light, and developed the same way.**
 - What stands in front of the camera is the product's own business: its knobs, plate, layout and colours.
@@ -37,7 +37,7 @@ A product that wants a non-frontal view needs an approved exception (section 10)
 ## 3. Exposure and colour
 1. **Linear workflow:** author colours in sRGB, render in linear light, output 8-bit sRGB.
 2. **One tone curve for every product:** linear up to 0.82, then a soft tanh roll-off to 1.0.
-   - Blender scenes use the equivalent fixed curve, not AgX or Filmic.
+   - Blender scenes render linear (view transform **Standard**, no look, exposure 0, saved as 32-bit EXR) and get the same curve in post, as `tools/light_panel/blender_panel.py` does. Never AgX or Filmic.
    - Never one transform for one product and another for the next.
 3. **Exposure is measured:** the GREY 18 patch of the light test panel renders at **sRGB 118 ± 3**. The L1 reference measures 119.4.
 4. **No colour grading per product.** A product's colours come from its materials.
@@ -110,15 +110,30 @@ The knobs on it are **test objects, not standard parts**: each product still des
 **Rules:**
 - Any pipeline used to render a 4 face must render this panel and pass `compare.py`: every swatch within **ΔE2000 3.0** of the reference, and GREY 18 on target.
 - A product's assets are accepted only when its pipeline passes.
-- A Blender pipeline needs a scene that builds the same panel. That scene doesn't exist yet; it is the first task when a product's Blender pipeline is touched.
+- A Blender pipeline proves itself with `tools/light_panel/blender_panel.py` (below). A product's own Blender scene must light and develop its face **the same way** as that scene: same camera, same lights, same world, same post curve.
 
-**Tested:** the L1 reference passes. Renders of the same panel under the rejected rigs L3 and L4 fail (L3: GREY 18 = 137, ΔE up to 8; L4: GREY 18 = 106).
+**Rig L1 in Blender (Cycles, Blender 4.2), as built by `blender_panel.py`:**
+| Part | Setting |
+|---|---|
+| Units | 1 Blender unit = 1 design unit (1 px at 100 %, 4 units = 1 mm) |
+| Camera | orthographic, looking straight down the panel normal; ortho scale = face width; output at 2× |
+| Key | a **Sun** from azimuth 135°, elevation 45°; angle = 2 × `key.angularRadiusRad`; strength = `key.diffuseGain` × π; colour `key.diffuseColour`; **glossy visibility off** |
+| Fill | the **world, for diffuse rays**: uniform, colour `fill.colour`, strength `fill.gain` × 0.9775 (the reference fill on a flat face) |
+| Studio reflections | the **world, for glossy rays** (Light Path → *Is Glossy Ray*): dim base, ceiling softbox, the key disc (gain `key.gain`, colour `key.reflectionColour`), the rim card low on the right (gain `rim.gain`), dim red below the horizon. Same formulas as `render_rig.cpp` `env()` |
+| Bounces | max 2, diffuse 1, glossy 1, no caustics |
+| Colour | Standard view transform, linear EXR, then the §3 tone curve and sRGB in post |
+
+No constant in that table was fitted: all come from `tokens/render.tokens.json`.
+
+**Tested:** the L1 reference passes. The Blender scene passes too (Blender 4.2.0 Cycles on Linux, 64 samples, denoised): worst swatch ΔE2000 0.90 (WHITE), GREY 18 = 118.0. The same Blender scene with the key at 60° and the fill at 0.5 fails (GREY 18 = 134, BLUE PLATE ΔE 4.8).
+
+**Reference renderer tests:** Renders of the same panel under the rejected rigs L3 and L4 fail (L3: GREY 18 = 137, ΔE up to 8; L4: GREY 18 = 106).
 
 ## 10. Exceptions
 A product may break a rule only with the owner's explicit approval, recorded in `review/DECISION_LOG.md` with the reason and scope. The rule then names the exception. There are no silent exceptions.
 
 ## 11. Changing this guide
 1. Change `tokens/render.tokens.json` and bump its version.
-2. Re-render with `tools/light_panel/run.sh`.
+2. Re-render with `tools/light_panel/run.sh` and `tools/light_panel/blender_run.sh`; both must pass.
 3. If the owner approves the new look: `python3 tools/light_panel/compare.py tools/light_panel/out/light_panel.png --write-reference`, and replace `reference/light_panel/light_panel_L1.png`.
 4. Log the decision.

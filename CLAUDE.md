@@ -12,7 +12,7 @@ This repo holds the **design system for every plugin made under the 4** (R4N's b
 | Control behaviour (drag, fine, reset, wheel, keys, typed entry) | `rules/CONTROL_BEHAVIOUR_SPEC.md`; values in `tokens/controls.tokens.json` | confirmed v1.0.0 (by delegation; retune after first FL test) |
 | Readouts | `rules/READOUT_SPEC.md` | **not a family rule**: each product decides; optional formatter and style ideas |
 | **Panel typography** (all functional print on faces) | `rules/PANEL_TYPOGRAPHY_SPEC.md`; values in `tokens/typography.tokens.json` | confirmed v1.0.0 (typeface by delegation) |
-| **Rendering and lighting** ("4 Studio", rig L1), incl. **all face text is print in the render** (faces only; not the bar or menu) | `rules/RENDERING_GUIDE.md`; values in `tokens/render.tokens.json` | confirmed v1.1.0 |
+| **Rendering and lighting** ("4 Studio", rig L1), incl. **all face text is print in the render** (faces only; not the bar or menu) | `rules/RENDERING_GUIDE.md`; values in `tokens/render.tokens.json` | confirmed v1.1.1 |
 | **Vendor, codes, DAW categories** | `products/METADATA.md`; values in `tokens/brand.json` + `products/plugin_metadata.json` | confirmed v1.0.0 (manufacturer code proposed) |
 | Product facts and the owner's preferences | `products/PRODUCT_NOTES.md` | per product |
 | Every decision, in the owner's words | `review/DECISION_LOG.md` | log |
@@ -119,11 +119,16 @@ tools/light_panel/run.sh
 Builds the renderer, renders the 4 light test panel in rig L1 and checks it against `reference/light_panel/`. Must print `PASS`.
 
 ```bash
+tools/light_panel/blender_run.sh
+```
+Builds the same panel in Blender 4.2 (Cycles) with rig L1 and runs the same check. Must print `PASS`. Uses `$BPY_PYTHON` if set, otherwise makes a Python 3.11 venv with `bpy` 4.2.0 under `tools/light_panel/work/` (about 400 MB).
+
+```bash
 python3 tools/light_panel/print_check.py
 ```
 Proves the print layer: text composited through the print-response maps matches text baked into the render. Must print `PASS`.
 
-Requirements: python3 with numpy, scipy and pillow; g++ (C++17); node with Playwright (Chromium).
+Requirements: python3 with numpy, scipy and pillow; g++ (C++17); node with Playwright (Chromium); for the Blender check, python3.11 (or a Blender 4.2 `bpy`).
 
 ## How to redesign a plugin with this kit (checklist)
 1. Read `products/PRODUCT_NOTES.md` for the product: what the owner wants kept, known issues, which branch is current.
@@ -134,7 +139,7 @@ Requirements: python3 with numpy, scipy and pillow; g++ (C++17); node with Playw
    - The preset window opens the Browser sheet, built from `generated/PresetMenuTokens.h` following `PRESET_MENU_SPEC.md`.
 3. **Face layout:** the plate reaches the top edge, the top 40 px are clear, and the bar zone passes the contrast rule. Choose the ink mode by measurement.
 4. **Rendering:** render the face in the 4 Studio rig.
-   - Pass the light test panel with that pipeline first; a Blender pipeline needs a scene that builds the same panel.
+   - Pass the light test panel with that pipeline first. A Blender product lights and develops its face exactly as `tools/light_panel/blender_panel.py` does (rendering guide §9).
    - Declare the product's wear level (0, 1 or 2).
    - **All face text is printed in the render** (labels, headings, scales, wordmark). Changing face text goes through the print-response maps D and S. No text typed on top of the face (rendering guide §7).
    - **The top bar and preset menu are separate from all face rules.** Build them exactly per their own specs.

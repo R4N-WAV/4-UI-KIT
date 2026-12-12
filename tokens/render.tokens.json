@@ -2,7 +2,7 @@
   "$schema_note": "4 UI KIT rendering and lighting tokens: the ONLY source of render settings for every 4 plugin face. Explained in rules/RENDERING_GUIDE.md. Checked by tools/light_panel.",
   "component": "render",
   "name": "4 Studio",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "status": "approved 2026-12-12: owner chose rig L1 'Studio 45'; wear level is chosen per product; v1.1.0: all face text is print in the render (owner 2026-12-12)",
   "camera": {
     "projection": "orthographic",
@@ -126,7 +126,14 @@
   "calibration": {
     "scene": "tools/light_panel/light_panel.py",
     "reference": "reference/light_panel/reference_swatches.json",
-    "maxDeltaE2000": 3.0
+    "maxDeltaE2000": 3.0,
+    "blenderScene": "tools/light_panel/blender_panel.py",
+    "blenderMeasured": {
+      "blender": "4.2.0 Cycles, Linux, 64 samples, denoised",
+      "worstDeltaE2000": 0.9,
+      "grey18": 118.0
+    },
+    "blenderFillScale": 0.9775
   },
   "print": {
     "rule": "every piece of text and graphic printed on a face is part of the render (ink on the plate), never 2D text typed on top (owner 2026-12-12)",
