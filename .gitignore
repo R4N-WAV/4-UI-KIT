@@ -19,3 +19,4 @@ reference/top_bar/fonts/
 review/parts_study/out/
 review/parts_study/work/
 review/parts_study/bin/
+__pycache__/
