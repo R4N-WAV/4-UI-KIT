@@ -37,19 +37,18 @@ public:
 
     /** Sheet bounds in an editor of width W and height H whose top bar is barHeight tall (section 2), in editor px. */
     static juce::Rectangle<float> sheetBoundsFor (float W, float H, float barHeight);
-    /** Below the bar's kScaleBelowWidth the menu is laid out at that width and drawn scaled with the bar. */
+    /** Below the kit's minimum width (a safety net, not a supported size) the menu is laid out at the minimum and drawn
+        scaled with the bar. */
     static float scaleFor (float W) { return W < topbar::kScaleBelowWidth ? juce::jmax (0.01f, W / topbar::kScaleBelowWidth) : 1.0f; }
 
     // -- for tests and reference snapshots ----------------------------------------------------------------------
-    void setView (const juce::String& search, const juce::String& category, const juce::String& source,
-                  const juce::String& selection, const juce::String& level = "presets");
+    void setView (const juce::String& search, const juce::String& category, const juce::String& source, const juce::String& selection);
     /** kind: sheet, search, tab, close, action, head, category, preset (note in `note`); bounds in sheet layout px. */
-    struct Box { juce::String kind, label, note; juce::Rectangle<float> bounds; bool chevron = false, back = false; };
+    struct Box { juce::String kind, label, note; juce::Rectangle<float> bounds; };
     /** Every drawn part (sheet, search, tab, close, category row, head, preset row, action), in sheet coordinates. */
     const std::vector<Box>& getBoxes() const noexcept { return boxes; }
     struct Fit { bool inside = false, header = false, footer = false, rows = false; int visibleRows = 0; };
     Fit fitFor (float W, float H) const;
-    bool isNarrow() const noexcept { return narrow; }
     float getScale() const noexcept { return uiScale; }
 
     void paint (juce::Graphics&) override;
@@ -65,8 +64,8 @@ private:
     InkMode ink = InkMode::light;
     std::vector<PresetInfo> presets;
     juce::StringArray categories;   // factory banks
-    juce::String current, search, category { "All" }, source { "All" }, selection, hover, level { "presets" };
-    bool edited = false, proposedClosing = false, narrow = false;
+    juce::String current, search, category { "All" }, source { "All" }, selection, hover;
+    bool edited = false, proposedClosing = false;
     float uiScale = 1.0f;
     float listScroll = 0.0f, catScroll = 0.0f;
     juce::Image backdrop;

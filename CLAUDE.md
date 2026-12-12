@@ -1,6 +1,6 @@
 # 4 UI KIT — start here
 
-**Kit version 1.2.0** (2026-12-12; see `CHANGELOG.md` and the `VERSION` file). Every plugin redesign follows this version.
+**Kit version 1.3.0** (2026-12-12; see `CHANGELOG.md` and the `VERSION` file). Every plugin redesign follows this version.
 
 This repo holds the **design system for every plugin made under the 4** (R4N's blackletter 4; working company name "4 Audio", provisional). Future sessions use it while redesigning the plugins **one at a time**.
 
@@ -9,8 +9,8 @@ This repo holds the **design system for every plugin made under the 4** (R4N's b
 |---|---|---|
 | Family principles | `rules/DESIGN_PRINCIPLES.md` | confirmed / proposed per line |
 | Brand, logo, names (the 4 is in the bar only, never stamped on the face) | `rules/BRAND.md` | confirmed |
-| **Top bar** (identical in every plugin) | `rules/TOP_BAR_SPEC.md`; values in `tokens/top_bar.tokens.json` | confirmed v1.2.0 (any width: wraps, never hides) |
-| **Preset menu** ("Browser sheet", opens from the bar) | `rules/PRESET_MENU_SPEC.md`; values in `tokens/preset_menu.tokens.json` | confirmed v1.1.0 (two small items proposed) |
+| **Top bar** (identical in every plugin) | `rules/TOP_BAR_SPEC.md`; values in `tokens/top_bar.tokens.json` | confirmed v1.3.0 (min 460 px; one or two rows, never hides) |
+| **Preset menu** ("Browser sheet", opens from the bar) | `rules/PRESET_MENU_SPEC.md`; values in `tokens/preset_menu.tokens.json` | confirmed v1.2.0 (two small items proposed) |
 | Control behaviour (drag, fine, reset, wheel, keys, typed entry) | `rules/CONTROL_BEHAVIOUR_SPEC.md`; values in `tokens/controls.tokens.json` | confirmed v1.0.1 (by delegation; retune after first FL test) |
 | Readouts | `rules/READOUT_SPEC.md` | **not a family rule**: each product decides; optional formatter and style ideas |
 | **Panel typography** (all functional print on faces) | `rules/PANEL_TYPOGRAPHY_SPEC.md`; values in `tokens/typography.tokens.json` | confirmed v1.0.0 (typeface by delegation) |
@@ -51,7 +51,7 @@ Checks the top-bar tokens and regenerates `generated/TopBarTokens.h` and `genera
 ```bash
 node reference/top_bar/fitcheck.js
 ```
-Must print `all fit`: 10 product names × 16 widths (1600 down to 120 px, one to eight rows, scaled below 170) × 2 ink modes, every item present.
+Must print `all fit`: 10 product names × 12 widths (1600 down to the 460 px minimum, plus 400 scaled) × 2 ink modes, every item present, at most two rows.
 
 ```bash
 python3 tools/gen_preset_menu.py
@@ -61,7 +61,7 @@ Checks the preset-menu tokens (including that the smallest window still fits) an
 ```bash
 node reference/preset_menu/fitcheck.js
 ```
-Must print `all fit`: the menu stays inside 8 wide windows, and for 9 narrow widths (579 down to 120 px) it finds and prints the smallest window height that works, in both ink modes and both narrow levels.
+Must print `all fit`: the menu fits 11 windows from 460 × 260 (two-row bar) and 842 × 240 (one-row bar) up to 1600 × 1000, in both ink modes.
 
 ```bash
 node reference/preset_menu/render.js
@@ -71,7 +71,7 @@ Renders the reference menu (arrow-key audition, search, light plugin, small and 
 ```bash
 reference/juce_compare/run.sh
 ```
-Builds the `four_ui` JUCE module's snapshot app (JUCE 8.0.8; set `FOUR_JUCE_DIR` to a checkout to skip the download), runs its 34 behaviour checks, renders 21 shared bar and menu cases in JUCE and in the browser, and compares every item's box. Must print `PASS`.
+Builds the `four_ui` JUCE module's snapshot app (JUCE 8.0.8; set `FOUR_JUCE_DIR` to a checkout to skip the download), runs its 30 behaviour checks, renders 19 shared bar and menu cases in JUCE and in the browser, and compares every item's box. Must print `PASS`.
 
 ```bash
 python3 tools/gen_controls.py
@@ -102,7 +102,7 @@ Checks a rendered face (without the bar) against the face rules: bar-zone contra
 ```bash
 python3 tools/face_check_test.py
 ```
-Proves the face check catches each broken rule (12 synthetic cases). Must print `PASS`.
+Proves the face check catches each broken rule (13 synthetic cases). Must print `PASS`.
 
 ```bash
 python3 tools/gen_metadata.py
@@ -146,7 +146,7 @@ Requirements: python3 with numpy, scipy and pillow; g++ (C++17); node with Playw
    - JUCE products use the `four_ui` module (`juce/README.md`) for the bar and the menu. Other frameworks build them from `generated/TopBarTokens.h` following `TOP_BAR_SPEC.md` (order, cut, states, compact mode, BYPASS, ink mode) and check against `reference/juce_compare/cases.json`.
    - Remove preset/bypass controls from the face (P6: ask first).
    - The preset window opens the Browser sheet, built from `generated/PresetMenuTokens.h` following `PRESET_MENU_SPEC.md`.
-3. **Face layout:** any width works. The plate reaches the top edge, the bar zone (`TopBar::getHeightForWidth`: 40 px per bar row, more rows in narrow windows) is clear, and it passes the contrast rule. Choose the ink mode by measurement.
+3. **Face layout:** at least 460 px wide (a 500-series strip). The plate reaches the top edge, the bar zone (`TopBar::getHeightForWidth`: 40 px, or 80 px below 842 px wide where the bar has two rows) is clear, and it passes the contrast rule. Choose the ink mode by measurement.
 4. **Rendering:** render the face in the 4 Studio rig.
    - Pass the light test panel with that pipeline first. A Blender product lights and develops its face exactly as `tools/light_panel/blender_panel.py` does (rendering guide §9).
    - Declare the product's wear level (0, 1 or 2).

@@ -1,8 +1,8 @@
 // GENERATED from tokens/top_bar.tokens.json by tools/gen_top_bar.py. Do not edit.
-// top_bar Silkscreen v1.2.0. Units: logical px at 100% host scale.
+// top_bar Silkscreen v1.3.0. Units: logical px at 100% host scale.
 #pragma once
 namespace four::ui::topbar {
-inline constexpr const char* kVersion = "1.2.0";
+inline constexpr const char* kVersion = "1.3.0";
 inline constexpr float kBarHeight = 40.0f;
 inline constexpr float kPadX = 10.0f;
 inline constexpr float kItemGap = 6.0f;
@@ -28,10 +28,12 @@ inline constexpr float kPresetPadX = 16.0f;
 inline constexpr float kLedWidth = 9.0f;
 inline constexpr float kLedHeight = 5.0f;
 inline constexpr float kFocusOffset = 2.0f;
-inline constexpr float kScaleBelowWidth = 170.0f;
+inline constexpr float kScaleBelowWidth = 460.0f;
 inline constexpr float kPresetMinWidth = 150.0f;
 inline constexpr float kRowHeight = 40.0f;
 inline constexpr float kBreakPenalty = 24.0f;
+inline constexpr float kMinWindowWidth = 460.0f;
+inline constexpr float kMaxRows = 2.0f;
 namespace lightInk {
 inline constexpr const char* kUse = "dark plates (luminance <= 0.183 over the bar zone)";
 inline constexpr unsigned kInk = 0xFFFFFFFFu;  // ARGB

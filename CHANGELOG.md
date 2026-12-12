@@ -1,5 +1,12 @@
 # 4 UI KIT versions
 
+## 1.3.0 (2026-12-12)
+Owner: "this looks horrible. how wide are usual strip plugins? make it so that 500 series type slim plugin width is the minimal. that can maybe give you some room to operate within to make both the preset menu readable and keep all the buttons up front."
+- **Minimum width 460 px**, a 500-series strip: 1.5 in at three times the kit's 4 px/mm is 457 px. It is also about where Pro Tools starts padding narrow plugin windows.
+- **Top bar 1.3.0: one row from 842 px, two rows below, never more.** Every key stays up front at full size. The 3–8-row bars of 1.2.0 are gone. If a host forces a narrower window, the bar is drawn scaled as a safety net.
+- **Preset menu 1.2.0: one layout everywhere.** The normal layout, with all four tabs, the category column and all four actions, fits at 460 px. The narrow layout of 1.1.0 is gone. Smallest windows: 460 × 260 under a two-row bar, 240 tall under a one-row bar.
+- Face check: at least 460 px wide; bar zone 40 or 80 px.
+
 ## 1.2.0 (2026-12-12)
 Owner: "I should be able to make plugins slimmer than 580px width, and the top menu bar needs to scale accordingly. It's lazy work to just give up at minimum 580px. Find a solution." Then: "Nothing must lose its functionality. Everything must still be readable, and nothing should be hidden into the three dots; if possible though."
 - **Any plugin width.** The 580 px minimum is gone.

@@ -1,4 +1,4 @@
-# 4 preset menu — "Browser sheet" — spec v1.1.0
+# 4 preset menu — "Browser sheet" — spec v1.2.0
 
 **Status:** approved 2026-12-12.
 - The owner chose study M2 ("M2 is beautiful").
@@ -6,7 +6,7 @@
 
 Lines marked *(proposed)* still need the owner.
 
-**v1.1.0 (owner):** any plugin width, nothing hidden ("Nothing must lose its functionality. Everything must still be readable, and nothing should be hidden into the three dots"): a narrow layout below 580 px (§2.1).
+**v1.2.0 (owner):** one layout everywhere: the kit's narrowest window is 460 px (a 500-series strip), where the normal layout still fits. The narrow layout of v1.1.0 is gone.
 
 **Values:** `tokens/preset_menu.tokens.json`. It inherits ink, type, the 75° cut and states from `tokens/top_bar.tokens.json`.
 **Reference implementation:** `reference/preset_menu/menu.js`, which reads only `generated/preset_menu_tokens.js` and the bar tokens.
@@ -24,7 +24,7 @@ The panel that opens from the top bar's preset window. It is the same in every 4
 - **Never past the plugin's edge** (owner: "it cannot extend past the edge").
 - **Proportional to the window:**
   - width = window width − 2 × 10, at most **960**
-  - height = window height − the bar's height (40 per bar row) − 4 − 8, at most **420**
+  - height = window height − the bar's height (40, or 80 with two rows) − 4 − 8, at most **420**
   - it starts 4 px under the bar (under its last row when it wraps), at the bar's left padding
 - It adapts to the space:
 
@@ -36,23 +36,7 @@ The panel that opens from the top bar's preset window. It is the same in every 4
   | Long names | end in "…" |
   | Overflow | lists that don't fit clip and show a 2 px scroll mark at the right edge |
 
-- **There is no minimum width.** At least 3 preset rows must still show, so narrow windows need some height. With a one-row bar the menu works down to a 240 px tall window. `fitcheck.js` measures the minimum height per width:
-
-  | Window width | Needs at least | Why |
-  |---|---|---|
-  | about 460–840 (2-row bar) | 290 | the bar's second row |
-  | 380 | 360 | 3-row bar, actions on 2 rows |
-  | 300 | 440 | 5-row bar |
-  | 240 | 470 | tabs and actions on 2 rows |
-  | 200 | 530 | |
-  | 170 | 640 | 8-row bar, actions on 4 rows |
-  | 160, 120 | 610, 460 | everything scaled (below 170) |
-
-### 2.1 Narrow windows (below 580 px): nothing hidden
-- **One column.** The category column becomes rows of the list: ALL, the banks, USER, each with a › . A category opens in place; its head (`‹ VOCALS`) goes back. Keys: ← goes back, ↑ ↓ choose a category, → or Return opens it; inside a category the arrows audition presets as always.
-- **Header:** the search field fills the first row next to ✕ (at least 80 px). The four source tabs wrap onto rows below it (28 px each).
-- **Footer:** all four actions stay. They wrap onto more rows (28 px each), right-aligned.
-- **Below 170 px** the menu is laid out at 170 and scaled with the bar.
+- **Smallest windows:** 460 px wide (the kit's minimum). With a two-row bar (below 842 px) the window must be at least **260** tall; with a one-row bar, **240**. The menu then still shows the header with all four tabs, a section head, at least 3 preset rows and the footer with all four actions. The token generator and `fitcheck.js` verify this. Below 460 (not supported) the menu is scaled with the bar.
 
 ## 3. Surface: follows the context
 The menu takes the **same ink mode as the bar** of its plugin:

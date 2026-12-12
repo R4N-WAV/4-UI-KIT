@@ -49,8 +49,10 @@ def check(t):
         errs.append("groups must hold every bar item except separators and the spacer, once, in bar order")
     if g["rowHeight"] != g["barHeight"]:
         errs.append("rowHeight must equal barHeight (a wrapped row is a full bar row)")
-    if g["scaleBelowWidth"] < g["presetMinWidth"] + 2 * g["padX"]:
-        errs.append("scaleBelowWidth must leave room for the preset window at presetMinWidth")
+    if g["scaleBelowWidth"] != g["minWindowWidth"]:
+        errs.append("scaleBelowWidth must equal minWindowWidth (scaling is only the safety net below the minimum)")
+    if g["maxRows"] != 2:
+        errs.append("the bar has at most two rows (owner, kit 1.3.0); reference/top_bar/fitcheck.js proves it")
     for pair in t["pairs"]:
         a, b = (t["order"].index(x) for x in pair)
         if b != a + 1:

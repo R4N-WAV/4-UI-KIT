@@ -20,13 +20,18 @@ def check():
     e, s, l, bg = [], T["sheet"], T["layout"], BAR["geometry"]
     if s["insetX"] != bg["padX"]:
         e.append("sheet.insetX must equal the bar's padX")
-    if s["narrowBelowWindowWidth"] <= BAR["geometry"]["scaleBelowWidth"]:
-        e.append("the narrow layout must start above the bar's scaleBelowWidth")
-    # the smallest window must still show header, minVisibleRows and footer
-    h = s["minWindowHeight"] - bg["barHeight"] - s["gapBelowBar"] - s["insetBottom"]
+    if s["minWindowWidth"] != bg["minWindowWidth"]:
+        e.append("sheet.minWindowWidth must equal the bar's minWindowWidth")
+    # the normal layout must fit the narrowest window: search + four tabs + close in the header
+    sw = s["minWindowWidth"] - 2 * s["insetX"]
+    if sw < 430:
+        e.append(f"at the minimum width the sheet is {sw} px; the header needs 430 (measured by reference/preset_menu/fitcheck.js)")
+    # the smallest windows (one-row and two-row bar) must still show header, minVisibleRows and footer
     need = l["headerHeight"] + l["sectionHeadHeight"] + s["minVisibleRows"] * l["rowHeight"] + l["footerHeight"]
-    if h < need:
-        e.append(f"smallest window gives {h} px of sheet, needs {need}")
+    for rows, H in ((1, s["minWindowHeight"]), (2, s["minWindowHeightTwoRowBar"])):
+        h = H - rows * bg["rowHeight"] - s["gapBelowBar"] - s["insetBottom"]
+        if h < need:
+            e.append(f"a {H} px window with a {rows}-row bar gives {h} px of sheet, needs {need}")
     if set(T["surfaces"]["light"]) != set(T["surfaces"]["dark"]):
         e.append("both surfaces must define the same keys")
     if set(T["surfaces"]) - {"light", "dark", "backdropBlur", "rule"}:
@@ -68,9 +73,6 @@ def main():
                 L.append(f'inline constexpr const char* k{k[0].upper()}{k[1:]} = "{v}";')
                 L += twins(f"k{k[0].upper()}{k[1:]}", v)
         L.append("}")
-    for k, v in T["narrow"].items():
-        if isinstance(v, (int, float)) and not isinstance(v, bool):
-            L.append(f"inline constexpr float kNarrow{k[0].upper()}{k[1:]} = {float(v)}f;")
     L.append(f"inline constexpr float kSurfacesBackdropBlur = {float(T['surfaces']['backdropBlur'])}f;")
     L += str_list("kLayoutTabs", T["layout"]["tabs"]) + str_list("kLayoutFooterActions", T["layout"]["footerActions"])
     L.append(f"inline constexpr bool kLayoutFooterAlignRight = {'true' if T['layout']['footerAlign'] == 'right' else 'false'};")

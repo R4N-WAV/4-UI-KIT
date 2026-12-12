@@ -6,7 +6,7 @@ namespace
     // fixed spacing inside the sheet, as in reference/preset_menu/menu.js (not separate tokens)
     constexpr float kRowPadX = 14.0f, kRowGap = 8.0f, kStarBox = 9.0f, kKeyPadX = 12.0f;
     constexpr float kHeaderGap = 6.0f, kFooterGap = 4.0f, kSearchPadX = 14.0f, kHeadPadBottom = 3.0f;
-    constexpr float kNoteSize = 10.0f, kNoteOpacity = 0.55f, kShadowMargin = 16.0f, kHeadGap = 4.0f;
+    constexpr float kNoteSize = 10.0f, kNoteOpacity = 0.55f, kShadowMargin = 16.0f;
 
     // The fonts lack the star and the close cross; JUCE draws shapes in a glyph box as wide as the browser
     // reference's fallback glyph (Chromium on Linux), so the layout matches. Plus the 0.1 em tracking.
@@ -90,10 +90,9 @@ void PresetMenu::setPresets (std::vector<PresetInfo> p, juce::StringArray order)
 
 void PresetMenu::setCurrent (const juce::String& n, bool e) { current = n; edited = e; repaint(); }
 
-void PresetMenu::setView (const juce::String& s, const juce::String& c, const juce::String& src, const juce::String& sel, const juce::String& lv)
+void PresetMenu::setView (const juce::String& s, const juce::String& c, const juce::String& src, const juce::String& sel)
 {
     search = s; category = c.isEmpty() ? "All" : c; source = src.isEmpty() ? "All" : src; selection = sel;
-    level = lv.isEmpty() ? juce::String ("presets") : lv;
     listScroll = 0; layout(); repaint();
 }
 
@@ -145,7 +144,7 @@ void PresetMenu::showIn (juce::Component& editor)
     for (auto& p : presets)
         if (p.name == current)
             category = p.factory ? p.category : juce::String ("User");
-    search.clear(); source = "All"; selection.clear(); level = "presets"; listScroll = catScroll = 0;
+    search.clear(); source = "All"; selection.clear(); listScroll = catScroll = 0;
     const auto s = sheetBoundsFor ((float) editor.getWidth(), (float) editor.getHeight(), barHeightIn (editor));
     setBounds (s.expanded (kShadowMargin).getIntersection (editor.getLocalBounds().toFloat()).getSmallestIntegerContainer());
     captureBackdrop (editor);
@@ -243,72 +242,52 @@ void PresetMenu::layout()
     auto* parent = getParentComponent();
     const float W = parent ? (float) parent->getWidth() : (float) getWidth();
     uiScale = scaleFor (W);
-    narrow = W / uiScale < pm::kSheetNarrowBelowWindowWidth;
     const auto win = sheetInParent();
     const float sw = win.getWidth() / uiScale, sh = win.getHeight() / uiScale;
     boxes.push_back ({ "sheet", {}, {}, { 0, 0, sw, sh } });
 
-    // header: search, source tabs, close. Narrow: search + close, the tabs wrap onto rows below
+    // header: search, source tabs, close
     const float cyH = pm::kLayoutHeaderHeight * 0.5f, closeW = symbolWidth (0x2715) + 2 * kKeyPadX;
-    const float searchW = narrow ? juce::jmax (pm::kNarrowSearchMinWidth, sw - 2 * pm::kLayoutPadX - kHeaderGap - closeW)
-                                 : juce::jlimit (pm::kLayoutSearchMinWidth, pm::kLayoutSearchMaxWidth, sw * pm::kLayoutSearchWidthFraction);
+    const float searchW = juce::jlimit (pm::kLayoutSearchMinWidth, pm::kLayoutSearchMaxWidth, sw * pm::kLayoutSearchWidthFraction);
     boxes.push_back ({ "search", search, {}, { pm::kLayoutPadX, cyH - topbar::kControlHeight * 0.5f, searchW, topbar::kControlHeight } });
-    float headerH = pm::kLayoutHeaderHeight;
+    const float headerH = pm::kLayoutHeaderHeight;
     {
-        float x = narrow ? pm::kLayoutPadX : pm::kLayoutPadX + searchW + kHeaderGap;
-        int row = 0;
+        float x = pm::kLayoutPadX + searchW + kHeaderGap;
         for (int i = 0; i < pm::kLayoutTabsCount; ++i)
         {
             const auto t = juce::String::fromUTF8 (pm::kLayoutTabs[i]);
             const float w = (t.length() == 1 && t[0] > 127 ? symbolWidth (t[0]) : Style::uiText (t).width()) + 2 * kKeyPadX;
-            if (narrow && x > pm::kLayoutPadX + 0.01f && x + w > sw - pm::kLayoutPadX + 0.01f) { ++row; x = pm::kLayoutPadX; }
-            const float y = narrow ? pm::kLayoutHeaderHeight + (float) row * pm::kNarrowExtraRowHeight + (pm::kNarrowExtraRowHeight - pm::kLayoutActionHeight) * 0.5f
-                                   : cyH - pm::kLayoutActionHeight * 0.5f;
-            boxes.push_back ({ "tab", t, {}, { x, y, w, pm::kLayoutActionHeight } });
+            boxes.push_back ({ "tab", t, {}, { x, cyH - pm::kLayoutActionHeight * 0.5f, w, pm::kLayoutActionHeight } });
             x += w + kHeaderGap;
         }
-        if (narrow) headerH += (float) (row + 1) * pm::kNarrowExtraRowHeight;
     }
     boxes.push_back ({ "close", juce::String::fromUTF8 ("\xe2\x9c\x95"), {}, { sw - pm::kLayoutPadX - closeW, cyH - pm::kLayoutTabHeight * 0.5f, closeW, pm::kLayoutTabHeight } });
     lay.header = { 0, 0, sw, headerH };
 
-    // footer: actions right-aligned, wrapping onto more lines when they don't fit (nothing hidden)
+    // footer: actions, right-aligned
     {
         std::vector<float> ws;
+        float total = 0;
         for (int i = 0; i < pm::kLayoutFooterActionsCount; ++i)
+        {
             ws.push_back (Style::uiText (juce::String::fromUTF8 (pm::kLayoutFooterActions[i])).width() + 2 * kKeyPadX);
-        std::vector<std::vector<int>> lines { {} };
-        float lineW = 0;
-        for (int i = 0; i < (int) ws.size(); ++i)
-        {
-            const float add = (lines.back().empty() ? 0.0f : kFooterGap) + ws[(size_t) i];
-            if (! lines.back().empty() && lineW + add > sw - 2 * pm::kLayoutPadX + 0.01f) { lines.push_back ({}); lineW = 0; }
-            lineW += (lines.back().empty() ? 0.0f : kFooterGap) + ws[(size_t) i];
-            lines.back().push_back (i);
+            total += ws.back() + (i ? kFooterGap : 0.0f);
         }
-        const float n = (float) lines.size(), footerH = pm::kLayoutFooterHeight + (n - 1) * pm::kNarrowExtraRowHeight;
-        lay.footer = { 0, sh - footerH, sw, footerH };
-        const float top = lay.footer.getY() + 1.0f + (footerH - 1.0f - n * pm::kNarrowExtraRowHeight) * 0.5f;
-        for (size_t k = 0; k < lines.size(); ++k)
+        lay.footer = { 0, sh - pm::kLayoutFooterHeight, sw, pm::kLayoutFooterHeight };
+        float fx = pm::kLayoutFooterAlignRight ? sw - pm::kLayoutPadX - total : pm::kLayoutPadX;
+        const float cy = lay.footer.getCentreY() + 0.5f;   // the 1 px top border sits inside the footer
+        for (int i = 0; i < pm::kLayoutFooterActionsCount; ++i)
         {
-            float total = 0;
-            for (size_t j = 0; j < lines[k].size(); ++j) total += ws[(size_t) lines[k][j]] + (j ? kFooterGap : 0.0f);
-            float fx = pm::kLayoutFooterAlignRight ? sw - pm::kLayoutPadX - total : pm::kLayoutPadX;
-            const float y = top + (float) k * pm::kNarrowExtraRowHeight + (pm::kNarrowExtraRowHeight - pm::kLayoutActionHeight) * 0.5f;
-            for (int i : lines[k])
-            {
-                boxes.push_back ({ "action", juce::String::fromUTF8 (pm::kLayoutFooterActions[i]), {}, { fx, y, ws[(size_t) i], pm::kLayoutActionHeight } });
-                fx += ws[(size_t) i] + kFooterGap;
-            }
+            boxes.push_back ({ "action", juce::String::fromUTF8 (pm::kLayoutFooterActions[i]), {}, { fx, cy - pm::kLayoutActionHeight * 0.5f, ws[(size_t) i], pm::kLayoutActionHeight } });
+            fx += ws[(size_t) i] + kFooterGap;
         }
     }
 
-    // body: category column (wide) + list
+    // body: category column + list
     lay.body = { 0, headerH, sw, lay.footer.getY() - headerH };
-    const float cw = narrow ? 0.0f : juce::jlimit (pm::kLayoutCategoryMinWidth, pm::kLayoutCategoryMaxWidth, sw * pm::kLayoutCategoryWidthFraction);
+    const float cw = juce::jlimit (pm::kLayoutCategoryMinWidth, pm::kLayoutCategoryMaxWidth, sw * pm::kLayoutCategoryWidthFraction);
     lay.cats = lay.body.withWidth (cw);
     lay.list = lay.body.withTrimmedLeft (cw);
-    if (! narrow)
     {
         float y = lay.cats.getY() - catScroll;
         boxes.push_back ({ "head", "Category", {}, { 0, y, cw - 1, pm::kLayoutSectionHeadHeight } });
@@ -322,37 +301,16 @@ void PresetMenu::layout()
     }
     const float lx = lay.list.getX(), lw = lay.list.getWidth();
     float y = lay.list.getY() - listScroll;
-    if (narrow && level == "categories" && search.isEmpty())
+    const auto items = listedItems();
+    lay.twoColumns = sw >= pm::kLayoutTwoColumnListFromWidth;
+    lay.perColumn = lay.twoColumns ? (int) std::ceil ((double) items.size() / 2.0) : (int) items.size();
+    boxes.push_back ({ "head", search.isNotEmpty() ? juce::String ((int) items.size()) + " matches" : category, {}, { lx, y, lw, pm::kLayoutSectionHeadHeight } });
+    y += pm::kLayoutSectionHeadHeight;
+    const float colW = lay.twoColumns ? lw * 0.5f : lw;
+    for (size_t i = 0; i < items.size(); ++i)
     {
-        // the categories as rows; one opens in place
-        boxes.push_back ({ "head", "Category", {}, { lx, y, lw, pm::kLayoutSectionHeadHeight } });
-        y += pm::kLayoutSectionHeadHeight;
-        const auto rows = categoryRows();
-        for (auto& c : rows)
-        {
-            Box b { "category", c, {}, { lx, y, lw, pm::kLayoutRowHeight } };
-            b.chevron = true;
-            boxes.push_back (b);
-            y += pm::kLayoutRowHeight;
-        }
-        lay.twoColumns = false;
-        lay.perColumn = rows.size();
-    }
-    else
-    {
-        const auto items = listedItems();
-        lay.twoColumns = ! narrow && sw >= pm::kLayoutTwoColumnListFromWidth;
-        lay.perColumn = lay.twoColumns ? (int) std::ceil ((double) items.size() / 2.0) : (int) items.size();
-        Box h { "head", search.isNotEmpty() ? juce::String ((int) items.size()) + " matches" : category, {}, { lx, y, lw, pm::kLayoutSectionHeadHeight } };
-        h.back = narrow && search.isEmpty();   // "< VOCALS" goes back to the categories
-        boxes.push_back (h);
-        y += pm::kLayoutSectionHeadHeight;
-        const float colW = lay.twoColumns ? lw * 0.5f : lw;
-        for (size_t i = 0; i < items.size(); ++i)
-        {
-            const int col = lay.perColumn > 0 ? (int) i / lay.perColumn : 0, row = lay.perColumn > 0 ? (int) i % lay.perColumn : 0;
-            boxes.push_back ({ "preset", items[i].first, items[i].second, { lx + (float) col * colW, y + (float) row * pm::kLayoutRowHeight, colW, pm::kLayoutRowHeight } });
-        }
+        const int col = lay.perColumn > 0 ? (int) i / lay.perColumn : 0, row = lay.perColumn > 0 ? (int) i % lay.perColumn : 0;
+        boxes.push_back ({ "preset", items[i].first, items[i].second, { lx + (float) col * colW, y + (float) row * pm::kLayoutRowHeight, colW, pm::kLayoutRowHeight } });
     }
     lay.listContent = pm::kLayoutSectionHeadHeight + (float) lay.perColumn * pm::kLayoutRowHeight;
 }
@@ -369,12 +327,11 @@ PresetMenu::Fit PresetMenu::fitFor (float W, float H) const
     {
         if (b.kind == "tab") tabsRight = juce::jmax (tabsRight, b.bounds.getRight());
         if (b.kind == "search") { searchW = b.bounds.getWidth(); beforeClose = b.bounds.getRight(); }
-        if (b.kind == "tab" && ! narrow) beforeClose = juce::jmax (beforeClose, b.bounds.getRight());
+        if (b.kind == "tab") beforeClose = juce::jmax (beforeClose, b.bounds.getRight());
         if (b.kind == "close") { closeL = b.bounds.getX(); closeR = b.bounds.getRight(); }
         if (b.kind == "action") firstAct = juce::jmin (firstAct, b.bounds.getX());
     }
-    f.header = beforeClose <= closeL - 4.0f && closeR <= sw - pm::kLayoutPadX + 0.5f && tabsRight <= sw - pm::kLayoutPadX + 0.5f
-               && (! narrow || searchW >= pm::kNarrowSearchMinWidth - 0.5f);
+    f.header = beforeClose <= closeL - 4.0f && closeR <= sw - pm::kLayoutPadX + 0.5f && tabsRight <= sw - pm::kLayoutPadX + 0.5f && searchW > 0;
     f.footer = firstAct >= pm::kLayoutPadX - 0.5f;
     f.visibleRows = (int) std::floor ((lay.list.getHeight() - pm::kLayoutSectionHeadHeight) / pm::kLayoutRowHeight + 1e-6f) * (lay.twoColumns ? 2 : 1);
     f.rows = (float) f.visibleRows >= pm::kSheetMinVisibleRows;
@@ -417,8 +374,7 @@ void PresetMenu::paint (juce::Graphics& g)
 
     const auto divider = (light ? juce::Colours::black : juce::Colours::white).withAlpha (pm::kLayoutDividerOpacity);
     g.setColour (divider);
-    if (! narrow)
-        g.fillRect (lay.cats.getRight() - 1.0f, lay.body.getY(), 1.0f, lay.body.getHeight());
+    g.fillRect (lay.cats.getRight() - 1.0f, lay.body.getY(), 1.0f, lay.body.getHeight());
     g.fillRect (0.0f, lay.footer.getY(), sw, 1.0f);
 
     const bool factoryCurrent = currentIsFactory();
@@ -469,22 +425,15 @@ void PresetMenu::paint (juce::Graphics& g)
                 const auto t = Style::uiText (b.label, pm::kLayoutSectionHeadSize);
                 const float cy = b.bounds.getBottom() - kHeadPadBottom - pm::kLayoutSectionHeadSize * 0.5f;
                 const auto c = inkC.withMultipliedAlpha (pm::kLayoutSectionHeadOpacity);
-                float x = b.bounds.getX() + kRowPadX;
-                if (b.back)
-                {
-                    const float cs = pm::kNarrowChevronSize;
-                    Style::drawIcon (g, "chevron-left", { x, cy - cs * 0.5f, cs, cs }, c);
-                    x += cs + kHeadGap;
-                }
+                const float x = b.bounds.getX() + kRowPadX;
                 Style::drawInkPath (g, t.path (x, t.baselineFor (cy)), c, ink, true);
                 continue;
             }
             const bool isCat = b.kind == "category", isPreset = b.kind == "preset";
             if (! isCat && ! isPreset)
                 continue;
-            const bool on = isCat ? (! narrow && search.isEmpty() && b.label == category) : b.label == current;
-            const bool sel = ! on && (isPreset ? (b.label == selection || hover == b.kind + b.label)
-                                               : (hover == b.kind + b.label || (narrow && b.label == (selection.isNotEmpty() ? selection : category))));
+            const bool on = isCat ? (search.isEmpty() && b.label == category) : b.label == current;
+            const bool sel = ! on && ((isPreset && b.label == selection) || hover == b.kind + b.label);
             if (on || sel)
             {
                 g.setColour (on ? inkC : inkC.withAlpha (topbar::kHoverFillOpacity));
@@ -505,12 +454,6 @@ void PresetMenu::paint (juce::Graphics& g)
             }
             x += kStarBox + kRowGap;
             float right = b.bounds.getRight() - kRowPadX;
-            if (b.chevron)
-            {
-                const float cs = pm::kNarrowChevronSize;
-                Style::drawIcon (g, "chevron-right", { right - cs, cy - cs * 0.5f, cs, cs }, c.withMultipliedAlpha (kNoteOpacity));
-                right -= cs + kRowGap;
-            }
             if (b.note.isNotEmpty())
             {
                 const auto n = Style::uiText (b.note, kNoteSize);
@@ -523,8 +466,7 @@ void PresetMenu::paint (juce::Graphics& g)
             Style::drawInkPath (g, label.path (x, label.baselineFor (cy)), c, ink, ! on);
         }
     };
-    if (! narrow)
-        drawRows (lay.cats.withTrimmedRight (1.0f), false);
+    drawRows (lay.cats.withTrimmedRight (1.0f), false);
     drawRows (lay.list, true);
 
     // scroll marks where a column overflows
@@ -537,8 +479,7 @@ void PresetMenu::paint (juce::Graphics& g)
         g.setColour (inkC.withAlpha (pm::kLayoutScrollBarOpacity));
         g.fillRect (box.getRight() - 2.0f - pm::kLayoutScrollBarWidth, y, pm::kLayoutScrollBarWidth, h);
     };
-    if (! narrow)
-        mark (lay.cats.withTrimmedRight (1.0f), lay.catsContent, catScroll);
+    mark (lay.cats.withTrimmedRight (1.0f), lay.catsContent, catScroll);
     mark (lay.list, lay.listContent, listScroll);
 }
 
@@ -550,10 +491,9 @@ const PresetMenu::Box* PresetMenu::hit (juce::Point<float> local) const
     const auto p = toSheet (local);
     for (auto& b : boxes)
     {
-        if (b.kind == "sheet" || (b.kind == "head" && ! b.back) || ! b.bounds.contains (p))
+        if (b.kind == "sheet" || b.kind == "head" || ! b.bounds.contains (p))
             continue;
-        const bool inCats = ! narrow && b.kind == "category";
-        if ((inCats && ! lay.cats.contains (p)) || ((b.kind == "preset" || b.kind == "head" || (narrow && b.kind == "category")) && ! lay.list.contains (p)))
+        if ((b.kind == "category" && ! lay.cats.contains (p)) || (b.kind == "preset" && ! lay.list.contains (p)))
             continue;
         return &b;
     }
@@ -586,11 +526,8 @@ void PresetMenu::mouseUp (const juce::MouseEvent& e)
     if (b == nullptr || e.mouseWasDraggedSinceMouseDown())
         return;
     const auto kind = b->kind, label = b->label;
-    const bool back = b->back;
     if (kind == "preset") { load (label, true); return; }        // single click: load and close (owner)
-    if (kind == "head" && back) { level = "categories"; selection = category; listScroll = 0; }
-    else if (kind == "category" && narrow) { level = "presets"; category = label; selection.clear(); listScroll = 0; }
-    else if (kind == "category") { category = label; search.clear(); listScroll = 0; }
+    if (kind == "category") { category = label; search.clear(); listScroll = 0; }
     else if (kind == "tab") { source = label; listScroll = 0; }
     else if (kind == "close") { close(); return; }
     else if (kind == "action") { runAction (label); return; }
@@ -603,7 +540,7 @@ void PresetMenu::mouseWheelMove (const juce::MouseEvent& e, const juce::MouseWhe
         return;
     const auto p = toSheet (e.position);
     const float d = -w.deltaY * 120.0f;
-    if (! narrow && lay.cats.contains (p))
+    if (lay.cats.contains (p))
         catScroll = juce::jlimit (0.0f, juce::jmax (0.0f, lay.catsContent - lay.cats.getHeight()), catScroll + d);
     else
         listScroll = juce::jlimit (0.0f, juce::jmax (0.0f, lay.listContent - lay.list.getHeight()), listScroll + d);
@@ -645,28 +582,6 @@ void PresetMenu::moveSelection (int delta)
 
 bool PresetMenu::keyPressed (const juce::KeyPress& k)
 {
-    // narrow layout, categories level: arrows choose a category, Right or Return opens it
-    if (narrow && level == "categories" && search.isEmpty())
-    {
-        const auto rows = categoryRows();
-        const int at = juce::jmax (0, rows.indexOf (selection.isNotEmpty() ? selection : category));
-        if (k.isKeyCode (juce::KeyPress::downKey) || k.isKeyCode (juce::KeyPress::upKey))
-        {
-            selection = rows[juce::jlimit (0, rows.size() - 1, at + (k.isKeyCode (juce::KeyPress::downKey) ? 1 : -1))];
-            ensureVisible (rows.indexOf (selection)); layout(); repaint();
-            return true;
-        }
-        if (k.isKeyCode (juce::KeyPress::rightKey) || k.isKeyCode (juce::KeyPress::returnKey))
-        {
-            category = rows[at]; level = "presets"; selection.clear(); listScroll = 0; layout(); repaint();
-            return true;
-        }
-    }
-    if (narrow && level == "presets" && search.isEmpty() && k.isKeyCode (juce::KeyPress::leftKey))
-    {
-        level = "categories"; selection = category; listScroll = 0; layout(); repaint();
-        return true;
-    }
     const int col = lay.twoColumns ? juce::jmax (1, lay.perColumn) : 0;
     if (k.isKeyCode (juce::KeyPress::downKey))  { moveSelection (1); return true; }
     if (k.isKeyCode (juce::KeyPress::upKey))    { moveSelection (-1); return true; }

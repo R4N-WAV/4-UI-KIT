@@ -107,8 +107,7 @@ int main (int argc, char** argv)
             const juce::String loaded = m.hasProperty ("loaded") ? m["loaded"].toString() : pd["current"].toString();
             menu->setCurrent (loaded, (bool) m["edited"]);
             menu->showIn (ed);
-            menu->setView (m["search"], m.hasProperty ("category") ? m["category"].toString() : juce::String ("Vocals"), {}, m["selection"],
-                           m.hasProperty ("level") ? m["level"].toString() : juce::String ("presets"));
+            menu->setView (m["search"], m.hasProperty ("category") ? m["category"].toString() : juce::String ("Vocals"), {}, m["selection"]);
             juce::Array<juce::var> boxes;
             for (auto& b : menu->getBoxes())
             {

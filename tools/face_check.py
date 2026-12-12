@@ -13,7 +13,7 @@ Checks (rules: TOP_BAR_SPEC §6, RENDERING_GUIDE §5/§7/§9, PANEL_TYPOGRAPHY_S
   F1 bar-zone contrast for the declared ink mode (95 % of pixels, bar shade applied)
   F2 bar zone clear of structures (no labels, screws or artwork in the bar zone: barRows x 40 px, from the top)
   F3 plate reaches the top edge (bar zone matches the declared plate colour, no separate frame)
-  F4 window tall enough (no minimum width; the bar wraps onto barRows rows in narrow windows)
+  F4 window size: at least 460 px wide (a 500-series strip); tall enough for the preset menu under a 1- or 2-row bar
   F5 every face text uses an allowed role, Archivo width, size and weight
   F6 every face text is print in the render or a display (never an overlay)
   F7 wear level declared (0, 1 or 2) and the render pipeline passed the light test panel
@@ -113,9 +113,9 @@ def check(img_path, desc):
         add("F3 plate reaches the top", False, "neither plateSample nor plateBase declared")
 
     # F4 window size
-    mh = PM["sheet"]["minWindowHeight"] + (rows - 1) * BAR["geometry"]["rowHeight"]
-    add("F4 window size", W >= 1 and H >= mh, f"{W} x {H} (any width; with a {rows}-row bar at least {mh} tall"
-        + (f"; narrow windows need more for the preset menu: reference/preset_menu/fitcheck.js)" if W < PM["sheet"]["narrowBelowWindowWidth"] else ")"))
+    mw = PM["sheet"]["minWindowWidth"]
+    mh = PM["sheet"]["minWindowHeight"] if rows == 1 else PM["sheet"]["minWindowHeightTwoRowBar"]
+    add("F4 window size", W >= mw and H >= mh and rows <= BAR["geometry"]["maxRows"], f"{W} x {H} (min {mw} wide; with a {rows}-row bar at least {mh} tall)")
 
     # F5 / F6 texts
     roles = TY["roles"]; widths = [s["name"] for s in TY["widthLadder"]]

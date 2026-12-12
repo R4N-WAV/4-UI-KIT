@@ -193,36 +193,9 @@
    "plateBase": "#1e1e1e"
   },
   {
-   "id": "bar_300",
-   "w": 300,
-   "name": "ATELIER",
-   "preset": "Lead Vocal - Smooth",
-   "plateBase": "#3d55c9",
-   "hover": "copy"
-  },
-  {
-   "id": "bar_200",
-   "w": 200,
-   "ink": "dark",
-   "name": "KURAL",
-   "preset": "Lead Vocal - Silk",
-   "plate": "#e8edf1",
-   "plateBase": "#e8edf1"
-  },
-  {
-   "id": "bar_120",
-   "w": 120,
-   "name": "X",
-   "preset": "Sub Floor",
-   "plateBase": "#202020",
-   "on": [
-    "b"
-   ]
-  },
-  {
    "id": "menu_580",
    "w": 580,
-   "h": 290,
+   "h": 260,
    "name": "CRY",
    "preset": "Lead Vocal - Smooth",
    "edited": true,
@@ -233,38 +206,48 @@
    }
   },
   {
-   "id": "menu_300_cats",
-   "w": 300,
-   "h": 440,
-   "name": "CRY",
+   "id": "bar_460_mq5",
+   "w": 460,
+   "name": "ATELIER",
+   "preset": "Lead Vocal - Smooth",
+   "plateBase": "#3d55c9",
+   "hover": "copy",
+   "on": [
+    "a",
+    "bypass"
+   ]
+  },
+  {
+   "id": "bar_400_scaled",
+   "w": 400,
+   "ink": "dark",
+   "name": "KURAL",
+   "preset": "Lead Vocal - Silk",
+   "plate": "#e8edf1",
+   "plateBase": "#e8edf1"
+  },
+  {
+   "id": "menu_460",
+   "w": 460,
+   "h": 260,
+   "name": "ATELIER",
    "preset": "Lead Vocal - Smooth",
    "plateBase": "#3d55c9",
    "menu": {
-    "level": "categories",
-    "selection": "Drums"
+    "selection": "Lead Vocal - Upfront"
    }
   },
   {
-   "id": "menu_240_search",
-   "w": 240,
-   "h": 480,
-   "name": "CRY",
-   "preset": "Lead Vocal - Smooth",
-   "plateBase": "#3d55c9",
-   "menu": {
-    "search": "bus"
-   }
-  },
-  {
-   "id": "menu_160_dark",
-   "w": 160,
-   "h": 610,
+   "id": "menu_500_search",
+   "w": 500,
+   "h": 320,
    "ink": "dark",
    "name": "KURAL",
    "preset": "Lead Vocal - Silk",
    "plate": "#e8edf1",
    "plateBase": "#e8edf1",
    "menu": {
+    "search": "bus",
     "loaded": "Lead Vocal - Silk"
    }
   }
