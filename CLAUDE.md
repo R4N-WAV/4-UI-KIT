@@ -1,16 +1,17 @@
 # 4 UI KIT — start here
 
-**Kit version 1.3.0** (2026-12-12; see `CHANGELOG.md` and the `VERSION` file). Every plugin redesign follows this version.
+**Kit version 1.4.0** (2026-12-12; see `CHANGELOG.md` and the `VERSION` file). Every plugin redesign follows this version.
 
 This repo holds the **design system for every plugin made under the 4** (R4N's blackletter 4; working company name "4 Audio", provisional). Future sessions use it while redesigning the plugins **one at a time**.
 
 ## Authoritative files (read before touching a plugin's UI)
 | What | File | Status |
 |---|---|---|
-| Family principles | `rules/DESIGN_PRINCIPLES.md` | confirmed / proposed per line |
+| Family principles (incl. P11 **no clipping** and P12 **proportion**) | `rules/DESIGN_PRINCIPLES.md` | confirmed / proposed per line |
+| **Face layout: no clipping, proportion** | `rules/LAYOUT_SPEC.md`; values in `tokens/layout.tokens.json` | confirmed v1.0.0 (numbers by delegation) |
 | Brand, logo, names (the 4 is in the bar only, never stamped on the face) | `rules/BRAND.md` | confirmed |
 | **Top bar** (identical in every plugin) | `rules/TOP_BAR_SPEC.md`; values in `tokens/top_bar.tokens.json` | confirmed v1.3.0 (min 460 px; one or two rows, never hides) |
-| **Preset menu** ("Browser sheet", opens from the bar) | `rules/PRESET_MENU_SPEC.md`; values in `tokens/preset_menu.tokens.json` | confirmed v1.2.0 (two small items proposed) |
+| **Preset menu** ("Browser sheet", opens from the bar) | `rules/PRESET_MENU_SPEC.md`; values in `tokens/preset_menu.tokens.json` | confirmed v1.3.0 (two small items proposed) |
 | Control behaviour (drag, fine, reset, wheel, keys, typed entry) | `rules/CONTROL_BEHAVIOUR_SPEC.md`; values in `tokens/controls.tokens.json` | confirmed v1.0.1 (by delegation; retune after first FL test) |
 | Readouts | `rules/READOUT_SPEC.md` | **not a family rule**: each product decides; optional formatter and style ideas |
 | **Panel typography** (all functional print on faces) | `rules/PANEL_TYPOGRAPHY_SPEC.md`; values in `tokens/typography.tokens.json` | confirmed v1.0.0 (typeface by delegation) |
@@ -61,7 +62,7 @@ Checks the preset-menu tokens (including that the smallest window still fits) an
 ```bash
 node reference/preset_menu/fitcheck.js
 ```
-Must print `all fit`: the menu fits 11 windows from 460 × 260 (two-row bar) and 842 × 240 (one-row bar) up to 1600 × 1000, in both ink modes.
+Must print `all fit`: the menu fits 11 windows from 460 × 260 (two-row bar) and 842 × 240 (one-row bar) up to 1600 × 1000, in both ink modes, with nothing clipped (fixed labels fit, whole rows only).
 
 ```bash
 node reference/preset_menu/render.js
@@ -97,12 +98,12 @@ Regenerates the panel-typography constants, then checks the width ladder (Archiv
 ```bash
 python3 tools/face_check.py <face.png> <face.json>
 ```
-Checks a rendered face (without the bar) against the face rules: bar-zone contrast, bar zone clear (`barRows` × 40 px), plate reaches the top, window height, panel typography, print rule, wear level and light-panel pass. The description format is in `tools/face_check_example.json`. Must print `PASS`.
+Checks a rendered face (without the bar) against the face rules: bar-zone contrast, bar zone clear (`barRows` × 40 px), plate reaches the top, window size, panel typography, print rule, wear level and light-panel pass, **no clipping** (F8) and **proportion** (F9: margins, 1 mm grid, spacing rhythm, size steps, shared lines) from the declared element boxes. The description format is in `tools/face_check_example.json`. Must print `PASS`.
 
 ```bash
 python3 tools/face_check_test.py
 ```
-Proves the face check catches each broken rule (13 synthetic cases). Must print `PASS`.
+Proves the face check catches each broken rule (21 synthetic cases). Must print `PASS`.
 
 ```bash
 python3 tools/gen_metadata.py
@@ -156,7 +157,7 @@ Requirements: python3 with numpy, scipy and pillow; g++ (C++17); node with Playw
    **Controls** behave per `CONTROL_BEHAVIOUR_SPEC.md`, built from `generated/ControlTokens.h`.
    **Panel print** (headings, control/range/switch labels, notes) follows `PANEL_TYPOGRAPHY_SPEC.md`, built from `generated/TypographyTokens.h`; wordmarks and screens stay free.
    **Readouts** are the product's own choice (the optional toolkit is in `READOUT_SPEC.md`); record the choice in `PRODUCT_NOTES.md`.
-6. **Face check:** write the product's face description (`tools/face_check_example.json` format) and run `tools/face_check.py` on the rendered face until it prints `PASS`.
+6. **Layout and face check:** nothing clipped anywhere (P11), and every part in proportion to the others and to the window (P12, `LAYOUT_SPEC.md`): ask "does it sit and feel proportional, or randomly placed?" Write the product's face description with every element's box (`tools/face_check_example.json` format) and run `tools/face_check.py` on the rendered face until it prints `PASS`; then judge it by eye as well (squint, mirror, grid overlay).
 7. **Verify** at 100/125/150/200 % and in FL Studio on Windows when possible, and log what was and wasn't tested.
 
 ## Open items (owner has not decided)

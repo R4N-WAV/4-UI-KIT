@@ -73,6 +73,7 @@ def main():
                 L.append(f'inline constexpr const char* k{k[0].upper()}{k[1:]} = "{v}";')
                 L += twins(f"k{k[0].upper()}{k[1:]}", v)
         L.append("}")
+    L.append(f'inline constexpr const char* kLayoutSearchPlaceholder = "{T["layout"]["searchPlaceholder"]}";')
     L.append(f"inline constexpr float kSurfacesBackdropBlur = {float(T['surfaces']['backdropBlur'])}f;")
     L += str_list("kLayoutTabs", T["layout"]["tabs"]) + str_list("kLayoutFooterActions", T["layout"]["footerActions"])
     L.append(f"inline constexpr bool kLayoutFooterAlignRight = {'true' if T['layout']['footerAlign'] == 'right' else 'false'};")

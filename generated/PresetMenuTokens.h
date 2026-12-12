@@ -1,8 +1,8 @@
 // GENERATED from tokens/preset_menu.tokens.json by tools/gen_preset_menu.py. Do not edit.
-// preset_menu Browser sheet v1.2.0. Units: logical px at 100% host scale.
+// preset_menu Browser sheet v1.3.0. Units: logical px at 100% host scale.
 #pragma once
 namespace four::ui::presetmenu {
-inline constexpr const char* kVersion = "1.2.0";
+inline constexpr const char* kVersion = "1.3.0";
 inline constexpr float kSheetInsetX = 10.0f;
 inline constexpr float kSheetGapBelowBar = 4.0f;
 inline constexpr float kSheetInsetBottom = 8.0f;
@@ -61,6 +61,7 @@ inline constexpr unsigned kShadowArgb = 0x4C000000u;
 inline constexpr const char* kSearchFill = "rgba(255,255,255,0.55)";
 inline constexpr unsigned kSearchFillArgb = 0x8CFFFFFFu;
 }
+inline constexpr const char* kLayoutSearchPlaceholder = "Search";
 inline constexpr float kSurfacesBackdropBlur = 6.0f;
 inline constexpr const char* kLayoutTabs[] = { "All", "Factory", "User", "\342\230\205" };
 inline constexpr int kLayoutTabsCount = 4;

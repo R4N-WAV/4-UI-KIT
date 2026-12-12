@@ -75,7 +75,10 @@
     const W = W0 / SCALE, H = H0 / SCALE;
     const sw = Math.min(W - 2 * S.insetX, S.maxWidth);
     const barH = document.getElementById('bar').getBoundingClientRect().height / SCALE;   // the bar may have wrapped
-    const sh = Math.min(H - barH - S.gapBelowBar - S.insetBottom, S.maxHeight), top = barH + S.gapBelowBar;
+    const shAvail = Math.min(H - barH - S.gapBelowBar - S.insetBottom, S.maxHeight), top = barH + S.gapBelowBar;
+    // no clipping: the height snaps down to whole list rows (a row is never cut off at the bottom)
+    const bodyRows = Math.max(0, Math.floor((shAvail - L.headerHeight - L.footerHeight - L.sectionHeadHeight) / L.rowHeight + 1e-6));
+    const sh = L.headerHeight + L.footerHeight + L.sectionHeadHeight + bodyRows * L.rowHeight;
     const sheet = el(wrap, `position:absolute;z-index:10;left:${S.insetX}px;top:${top}px;width:${sw}px;height:${sh}px;
       transform:scale(${SCALE});transform-origin:${-S.insetX}px ${-top}px;
       display:flex;flex-direction:column;color:${C.ink};text-shadow:${C.textShadow};
@@ -89,7 +92,7 @@
     const hrow = el(hdr, `height:${L.headerHeight}px;flex:none;display:flex;align-items:center;gap:6px;padding:0 ${L.padX}px`);
     const sw2 = Math.max(L.searchMinWidth, Math.min(L.searchMaxWidth, sw * L.searchWidthFraction));
     const search = el(hrow, `position:relative;height:${G.controlHeight}px;width:${sw2}px;flex:none;display:flex;align-items:center;padding:0 14px;${monoFont}`);
-    el(search, `position:relative;opacity:${o.search ? 1 : .5};overflow:hidden;white-space:nowrap;text-overflow:ellipsis`, o.search || 'Type to search');
+    el(search, `position:relative;opacity:${o.search ? 1 : .5};overflow:hidden;white-space:nowrap;text-overflow:ellipsis`, o.search || L.searchPlaceholder);
     framed(tag(search, 'search'), null, true, SF.searchFill);
     const source = o.source || 'All';
     for (const t of L.tabs) key(hrow, t, { on: t === source, kind: 'tab' });
@@ -105,6 +108,11 @@
     const colCats = scrollCol(body, `width:${cw}px;flex:none;border-right:${divider}`);
     head(colCats.inner, 'Category');
     for (const c of cats) row(colCats.inner, c, { ui: true, kind: 'category', state: !o.search && c === cat ? 'on' : null });
+    // no clipping: the column is never narrower than its longest category name needs (up to categoryMaxWidth)
+    const labelSpans = [...colCats.inner.querySelectorAll('[data-kind=category] div > span:last-child')];
+    const textW = e => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect().width / SCALE; };
+    const needCw = Math.max(...labelSpans.map(e => Math.ceil(textW(e)))) + 2 * 14 + 9 + 8 + 1;
+    colCats.box.style.width = Math.min(L.categoryMaxWidth, Math.max(cw, needCw)) + 'px';
     const two = sw >= L.twoColumnListFromWidth;
     const list = scrollCol(body, 'flex:1;min-width:0');
     let items;
@@ -139,7 +147,10 @@
       header: beforeClose.right <= lastHdr.left - 4 * SCALE + 0.5 && lastHdr.right <= sr.right - (L.padX - 0.5) * SCALE
 ,
       footer: firstAct.left >= sr.left + (L.padX - 0.5) * SCALE,
-      rows: visRows >= S.minVisibleRows, visRows, sheet: [Math.round(sr.width), Math.round(sr.height)], scale: SCALE,
+      rows: visRows >= S.minVisibleRows, visRows,
+      // nothing clipped: fixed labels fit, no partly visible row
+      clipped: [...labelSpans, search.firstElementChild].filter(e => e.scrollWidth > e.clientWidth + 0.5).map(e => e.textContent)
+        .concat(Math.abs((list.box.getBoundingClientRect().height / SCALE - L.sectionHeadHeight) / L.rowHeight - bodyRows) > 0.01 ? ['partial row'] : []), sheet: [Math.round(sr.width), Math.round(sr.height)], scale: SCALE,
     };
   };
 })();

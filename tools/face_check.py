@@ -17,6 +17,8 @@ Checks (rules: TOP_BAR_SPEC §6, RENDERING_GUIDE §5/§7/§9, PANEL_TYPOGRAPHY_S
   F5 every face text uses an allowed role, Archivo width, size and weight
   F6 every face text is print in the render or a display (never an overlay)
   F7 wear level declared (0, 1 or 2) and the render pipeline passed the light test panel
+  F8 no clipping: every declared element whole, inside the window, clear of the bar zone, never half over another
+  F9 proportion: balanced margins, 1 mm grid, a few spacing values, sizes equal or clearly different, rows aligned
 The top bar itself is not checked here: it is separate from the face rules.
 """
 import json
@@ -32,6 +34,7 @@ BAR = json.load(open(os.path.join(ROOT, "tokens", "top_bar.tokens.json")))
 TY = json.load(open(os.path.join(ROOT, "tokens", "typography.tokens.json")))
 RE = json.load(open(os.path.join(ROOT, "tokens", "render.tokens.json")))
 PM = json.load(open(os.path.join(ROOT, "tokens", "preset_menu.tokens.json")))
+LT = json.load(open(os.path.join(ROOT, "tokens", "layout.tokens.json")))
 
 EDGE_THRESHOLD = 0.12      # gradient magnitude (0..1 gamma-encoded brightness per px) that counts as a drawn edge, not plate grain
 EDGE_MAX_SHARE = 0.004     # at most 0.4 % of bar-zone pixels may be such edges
@@ -140,6 +143,61 @@ def check(img_path, desc):
     wl = desc.get("wearLevel")
     ok7 = wl in (0, 1, 2) and desc.get("lightPanel") == "PASS" and bool(desc.get("renderPipeline"))
     add("F7 render declarations", ok7, f"wear level {wl}, pipeline {desc.get('renderPipeline')}, light panel {desc.get('lightPanel')}")
+
+    els = [e for e in desc.get("elements", []) if len(e.get("box", [])) == 4]
+    if not els:
+        add("F8 no clipping", False, "no elements declared (list every control, display, section and wordmark with its box)")
+        add("F9 proportion", False, "no elements declared")
+        return out
+    for e in els:
+        e["_b"] = [float(v) for v in e["box"]]
+    x0 = lambda e: e["_b"][0]; y0 = lambda e: e["_b"][1]
+    x1 = lambda e: e["_b"][0] + e["_b"][2]; y1 = lambda e: e["_b"][1] + e["_b"][3]
+    contains = lambda a, b: a is not b and x0(a) <= x0(b) and y0(a) <= y0(b) and x1(a) >= x1(b) and y1(a) >= y1(b)
+    nm = lambda e: e.get("name", "?")
+
+    # F8 no clipping: inside the window, below the bar zone, never half over another element
+    bad8 = []
+    for e in els:
+        if x0(e) < 0 or y0(e) < 0 or x1(e) > W or y1(e) > H: bad8.append(f"{nm(e)} runs past the window edge")
+        elif y0(e) < zone_h: bad8.append(f"{nm(e)} reaches into the bar zone (top {zone_h} px)")
+    for i, a in enumerate(els):
+        for b in els[i + 1:]:
+            ix = min(x1(a), x1(b)) - max(x0(a), x0(b)); iy = min(y1(a), y1(b)) - max(y0(a), y0(b))
+            if ix > 0 and iy > 0 and not contains(a, b) and not contains(b, a):
+                bad8.append(f"{nm(a)} and {nm(b)} overlap (one cuts the other)")
+    add("F8 no clipping", not bad8, "; ".join(bad8) if bad8 else f"{len(els)} elements whole, inside the window and clear of the bar zone")
+
+    # F9 proportion: margins, grid, spacing rhythm, size steps, alignment (rules/LAYOUT_SPEC.md)
+    bad9, g = [], LT["grid"]
+    for e in els:
+        if any(abs(v / g - round(v / g)) * g > LT["gridTolerance"] for v in (x0(e), y0(e), x1(e), y1(e))):
+            bad9.append(f"{nm(e)} is off the {g} px (1 mm) grid")
+    top = [e for e in els if not any(contains(o, e) for o in els)]
+    L, R = min(map(x0, top)), W - max(map(x1, top))
+    T, B = min(map(y0, top)) - zone_h, H - max(map(y1, top))
+    if abs(L - R) > LT["marginTolerance"]: bad9.append(f"side margins differ: left {L:.0f}, right {R:.0f}")
+    if max(T, B) / max(min(T, B), 1) > LT["verticalBalanceMaxRatio"]: bad9.append(f"top space {T:.0f} vs bottom margin {B:.0f} out of balance")
+    same_row = lambda a, b: (min(y1(a), y1(b)) - max(y0(a), y0(b))) >= LT["sameRowOverlap"] * min(a["_b"][3], b["_b"][3])
+    gaps = set()
+    for e in top:
+        right = [o for o in top if o is not e and same_row(e, o) and x0(o) >= x1(e)]
+        if right:
+            gap = min(x0(o) for o in right) - x1(e)
+            gaps.add(round(gap / LT["gapRounding"]) * LT["gapRounding"])
+    if len(gaps) > LT["maxDistinctGaps"]: bad9.append(f"{len(gaps)} different gaps between neighbours ({sorted(gaps)}): use a few on purpose")
+    parent = lambda e: min((o for o in els if contains(o, e)), key=lambda o: o["_b"][2] * o["_b"][3], default=None)
+    ctr = [e for e in els if e.get("kind") == "control"]
+    for i, a in enumerate(ctr):
+        for b in ctr[i + 1:]:
+            wa, wb = a["_b"][2], b["_b"][2]
+            if abs(wa - wb) > LT["sizeEqualTolerance"] and max(wa, wb) / min(wa, wb) < LT["sizeStepMinRatio"]:
+                bad9.append(f"{nm(a)} ({wa:.0f}) and {nm(b)} ({wb:.0f}) are nearly the same size: make them equal or clearly different")
+            if same_row(a, b) and parent(a) is parent(b):
+                t = LT["alignTolerance"]
+                if min(abs((y0(a) + y1(a)) - (y0(b) + y1(b))) / 2, abs(y0(a) - y0(b)), abs(y1(a) - y1(b))) > t:
+                    bad9.append(f"{nm(a)} and {nm(b)} share a row but no centre, top or bottom line")
+    add("F9 proportion", not bad9, "; ".join(bad9) if bad9 else f"margins {L:.0f}/{R:.0f}, top/bottom {T:.0f}/{B:.0f}, gaps {sorted(gaps)}")
     return out
 
 

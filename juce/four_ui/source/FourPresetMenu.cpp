@@ -101,7 +101,11 @@ juce::Rectangle<float> PresetMenu::sheetBoundsFor (float W, float H, float barHe
 {
     const float s = scaleFor (W), VW = W / s, VH = H / s, vb = barHeight / s;
     const float sw = juce::jmin (VW - 2.0f * pm::kSheetInsetX, pm::kSheetMaxWidth);
-    const float sh = juce::jmin (VH - vb - pm::kSheetGapBelowBar - pm::kSheetInsetBottom, pm::kSheetMaxHeight);
+    const float avail = juce::jmin (VH - vb - pm::kSheetGapBelowBar - pm::kSheetInsetBottom, pm::kSheetMaxHeight);
+    // no clipping: the height snaps down to whole list rows (a row is never cut off at the bottom)
+    const float fixed = pm::kLayoutHeaderHeight + pm::kLayoutFooterHeight + pm::kLayoutSectionHeadHeight;
+    const float rows = juce::jmax (0.0f, std::floor ((avail - fixed) / pm::kLayoutRowHeight + 1e-6f));
+    const float sh = fixed + rows * pm::kLayoutRowHeight;
     return { pm::kSheetInsetX * s, (vb + pm::kSheetGapBelowBar) * s, sw * s, sh * s };
 }
 
@@ -285,7 +289,12 @@ void PresetMenu::layout()
 
     // body: category column + list
     lay.body = { 0, headerH, sw, lay.footer.getY() - headerH };
-    const float cw = juce::jlimit (pm::kLayoutCategoryMinWidth, pm::kLayoutCategoryMaxWidth, sw * pm::kLayoutCategoryWidthFraction);
+    // no clipping: the column is never narrower than its longest category name needs (up to the maximum)
+    float needCw = 0;
+    for (auto& c : categoryRows())
+        needCw = juce::jmax (needCw, std::ceil (Style::uiText (c).width()) + 2 * kRowPadX + kStarBox + kRowGap + 1.0f);
+    const float cw = juce::jmin (pm::kLayoutCategoryMaxWidth,
+                                 juce::jmax (needCw, juce::jlimit (pm::kLayoutCategoryMinWidth, pm::kLayoutCategoryMaxWidth, sw * pm::kLayoutCategoryWidthFraction)));
     lay.cats = lay.body.withWidth (cw);
     lay.list = lay.body.withTrimmedLeft (cw);
     {
@@ -400,7 +409,7 @@ void PresetMenu::paint (juce::Graphics& g)
         if (b.kind == "search")
         {
             Style::drawCutFrame (g, b.bounds, inkC, Style::argb (light ? pm::lightInk::kSearchFillArgb : pm::darkInk::kSearchFillArgb), true);
-            auto t = Style::monoText (search.isEmpty() ? juce::String ("Type to search") : search);
+            auto t = Style::monoText (search.isEmpty() ? juce::String (pm::kLayoutSearchPlaceholder) : search);
             t = Style::ellipsised (t, b.bounds.getWidth() - 2 * kSearchPadX);
             Style::drawInkPath (g, t.path (b.bounds.getX() + kSearchPadX, t.baselineFor (b.bounds.getCentreY())),
                                 inkC.withMultipliedAlpha (search.isEmpty() ? 0.5f : 1.0f), ink, true);

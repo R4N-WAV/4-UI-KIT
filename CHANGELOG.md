@@ -1,5 +1,16 @@
 # 4 UI KIT versions
 
+## 1.4.0 (2026-12-12)
+Owner: "No allowed clipping of any element in any design. As well as proportionality being an important thing to understand when creating the layouts. Does everything sit and feel proportional to the rest of the plugin? Or does it just feel randomly placed? Proportionality is important."
+- **P11 No clipping** and **P12 Proportion** are family principles. New `rules/LAYOUT_SPEC.md` and `tokens/layout.tokens.json`.
+- **Face check:** F8 (no clipping) and F9 (proportion: balanced margins, 1 mm grid, at most three spacing values between neighbours, sizes equal or at least 1.2× apart, controls in a row on a shared line). Face descriptions now list every element's box. Self-test: 21 cases.
+- **Preset menu 1.3.0, clipping fixed:**
+  - Lists no longer cut off their last row: the sheet's height snaps to whole rows.
+  - The category column grows to fit its longest name ("MIX & MASTER" was cut at 460 px).
+  - The search placeholder is "Search" ("Type to search" was cut at 460 px).
+
+  Both the reference and the JUCE module; the fit check now fails on any clipped fixed label or partial row.
+
 ## 1.3.0 (2026-12-12)
 Owner: "this looks horrible. how wide are usual strip plugins? make it so that 500 series type slim plugin width is the minimal. that can maybe give you some room to operate within to make both the preset menu readable and keep all the buttons up front."
 - **Minimum width 460 px**, a 500-series strip: 1.5 in at three times the kit's 4 px/mm is 457 px. It is also about where Pro Tools starts padding narrow plugin windows.

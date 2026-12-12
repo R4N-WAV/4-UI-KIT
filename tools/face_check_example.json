@@ -31,5 +31,57 @@
    "weight": 700,
    "kind": "print"
   }
+ ],
+ "elements": [
+  {
+   "name": "Formant section",
+   "kind": "section",
+   "box": [
+    40,
+    64,
+    440,
+    216
+   ]
+  },
+  {
+   "name": "Pitch",
+   "kind": "control",
+   "box": [
+    200,
+    96,
+    120,
+    120
+   ]
+  },
+  {
+   "name": "Formant",
+   "kind": "control",
+   "box": [
+    72,
+    120,
+    72,
+    72
+   ]
+  },
+  {
+   "name": "Mix",
+   "kind": "control",
+   "box": [
+    376,
+    120,
+    72,
+    72
+   ]
+  },
+  {
+   "name": "Wordmark",
+   "kind": "wordmark",
+   "box": [
+    208,
+    232,
+    104,
+    24
+   ]
+  }
  ]
 }

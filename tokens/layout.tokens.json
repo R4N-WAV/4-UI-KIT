@@ -1,0 +1,16 @@
+{
+  "$schema_note": "4 UI KIT face layout tokens: no clipping and proportion (rules/LAYOUT_SPEC.md). Read by tools/face_check.py (F8, F9). Units: px at 100 % (4 px = 1 mm).",
+  "component": "layout",
+  "version": "1.0.0",
+  "status": "confirmed 2026-12-12 (owner: \"No allowed clipping of any element in any design. ... Proportionality is important.\"); the numbers by delegation",
+  "grid": 4,
+  "gridTolerance": 0.5,
+  "marginTolerance": 4,
+  "verticalBalanceMaxRatio": 2.0,
+  "gapRounding": 4,
+  "maxDistinctGaps": 3,
+  "sizeEqualTolerance": 2,
+  "sizeStepMinRatio": 1.2,
+  "alignTolerance": 2,
+  "sameRowOverlap": 0.5
+}

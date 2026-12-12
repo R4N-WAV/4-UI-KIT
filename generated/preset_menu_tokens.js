@@ -3,8 +3,8 @@ window.PRESETMENU = {
  "$schema_note": "4 UI KIT preset menu ('Browser sheet') tokens. Inherits ink, type, cut and states from tokens/top_bar.tokens.json. Units: logical px at 100 %. Explained in rules/PRESET_MENU_SPEC.md. Checked by tools/gen_preset_menu.py and reference/preset_menu/fitcheck.js.",
  "component": "preset_menu",
  "name": "Browser sheet",
- "version": "1.2.0",
- "status": "approved 2026-12-12: M2 chosen; always inside the plugin window and proportional to it; surface follows the bar's ink mode; actions Save as / Rename / Delete / Show folder; arrow keys load and keep the menu open, a single click loads and closes; v1.2.0: one layout from the kit's minimum width (460 px) up, under a one- or two-row bar; the narrow layout of 1.1.0 is gone",
+ "version": "1.3.0",
+ "status": "approved 2026-12-12: M2 chosen; always inside the plugin window and proportional to it; surface follows the bar's ink mode; actions Save as / Rename / Delete / Show folder; arrow keys load and keep the menu open, a single click loads and closes; v1.2.0: one layout from the kit's minimum width (460 px) up, under a one- or two-row bar; the narrow layout of 1.1.0 is gone; v1.3.0: no clipping (owner): lists show whole rows only (the sheet's height snaps to them), the category column is as wide as its longest name, the search placeholder is 'Search'",
  "inherits": "tokens/top_bar.tokens.json",
  "sheet": {
   "rule": "always inside the plugin window, never past its edge; it starts under the bar (both rows when the bar wraps)",
@@ -16,7 +16,8 @@ window.PRESETMENU = {
   "minWindowHeight": 240,
   "minVisibleRows": 3,
   "minWindowWidth": 460,
-  "minWindowHeightTwoRowBar": 260
+  "minWindowHeightTwoRowBar": 260,
+  "wholeRows": "the sheet's height snaps down to header + section head + whole rows + footer: a list never shows a partly visible row"
  },
  "layout": {
   "padX": 10,
@@ -50,7 +51,9 @@ window.PRESETMENU = {
    "Show folder"
   ],
   "footerAlign": "right",
-  "actionHeight": 22
+  "actionHeight": 22,
+  "searchPlaceholder": "Search",
+  "categoryWidthRule": "20 % of the sheet, between categoryMinWidth and categoryMaxWidth, and never narrower than its longest category name needs; a name that needs more than categoryMaxWidth is too long (shorten it)"
  },
  "surfaces": {
   "light": {

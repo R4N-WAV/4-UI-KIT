@@ -205,9 +205,12 @@ int runBehaviour()
             open (ed, menu, "Lead Vocal - Gentle");
             const auto f = menu.fitFor ((float) w, (float) h);
             const auto msg = juce::String ("menu: ") + juce::String (w) + " x " + juce::String (h) + " fits under the " + juce::String (bar.getRows())
-                           + "-row bar, 3 rows or more";
+                           + "-row bar, 3 rows or more, no row cut off";
             check (f.inside && f.header && f.footer && f.rows && menu.getBounds().getRight() <= w && menu.getBounds().getBottom() <= h
-                   && PresetMenu::sheetBoundsFor ((float) w, (float) h, (float) bar.getHeight()).getY() >= (float) bar.getHeight(), msg.toRawUTF8());
+                   && PresetMenu::sheetBoundsFor ((float) w, (float) h, (float) bar.getHeight()).getY() >= (float) bar.getHeight()
+                   && std::fmod (PresetMenu::sheetBoundsFor ((float) w, (float) h, (float) bar.getHeight()).getHeight()
+                                 - presetmenu::kLayoutHeaderHeight - presetmenu::kLayoutFooterHeight - presetmenu::kLayoutSectionHeadHeight,
+                                 presetmenu::kLayoutRowHeight) < 0.01f, msg.toRawUTF8());
         }
     }
     std::printf ("%s (%d checks)\n", failures ? "FAIL" : "PASS", checks);

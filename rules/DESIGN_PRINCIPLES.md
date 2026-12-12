@@ -10,10 +10,11 @@ Product-specific preferences live in `products/PRODUCT_NOTES.md`, not here.
 | Area | Document | Status |
 |---|---|---|
 | Brand, logo, names | `rules/BRAND.md` | confirmed |
-| Top bar (identical in every plugin) | `rules/TOP_BAR_SPEC.md` + `tokens/top_bar.tokens.json` | confirmed v1.1.1 |
-| Preset menu ("Browser sheet") | `rules/PRESET_MENU_SPEC.md` + `tokens/preset_menu.tokens.json` | confirmed v1.0.0 |
+| Top bar (identical in every plugin) | `rules/TOP_BAR_SPEC.md` + `tokens/top_bar.tokens.json` | confirmed v1.3.0 |
+| Preset menu ("Browser sheet") | `rules/PRESET_MENU_SPEC.md` + `tokens/preset_menu.tokens.json` | confirmed v1.3.0 |
 | Panel typography | `rules/PANEL_TYPOGRAPHY_SPEC.md` + `tokens/typography.tokens.json` | confirmed v1.0.0 |
-| Rendering and lighting | `rules/RENDERING_GUIDE.md` + `tokens/render.tokens.json` | confirmed v1.0.0 |
+| Rendering and lighting | `rules/RENDERING_GUIDE.md` + `tokens/render.tokens.json` | confirmed v1.1.1 |
+| Face layout: no clipping, proportion | `rules/LAYOUT_SPEC.md` + `tokens/layout.tokens.json` | confirmed v1.0.0 |
 
 ## Principles
 | # | Principle | Status |
@@ -28,3 +29,5 @@ Product-specific preferences live in `products/PRODUCT_NOTES.md`, not here.
 | P8 | **One panel typeface system, shipped with every plugin:** Archivo Expanded for all functional print on faces, stepping to Archivo / Archivo Narrow only when space is tight; the top bar uses Archivo Narrow. Wordmarks, screens and readouts are free. See `PANEL_TYPOGRAPHY_SPEC.md`. Never a system font. | confirmed |
 | P9 | **Dense tools** may follow MQ-5's proportions as a model: a header, one large display, a row of identical modules. | confirmed as a reference, not a template |
 | P10 | **No backward compatibility with the R4N versions** (owner, 2026-12-12): parameter IDs, codes, paths and state may change in the 4 Audio versions. Within the 4 Audio versions, once released, IDs and codes stay stable. | confirmed |
+| P11 | **No clipping, in any design** (owner, 2026-12-12: "No allowed clipping of any element in any design."): no element, label, row or text is ever cut off by an edge, the bar, a list or another element. Names that the user or the preset library supplies may end in "…"; the plugin's own labels never do. See `LAYOUT_SPEC.md` §1. | confirmed |
+| P12 | **Proportion** (owner: "Does everything sit and feel proportional to the rest of the plugin? Or does it just feel randomly placed? Proportionality is important."): every part is sized and placed in relation to the others and to the window: one grid, balanced margins, a spacing rhythm, clear size steps, shared lines, balanced weight. See `LAYOUT_SPEC.md` §2. | confirmed |

@@ -1,8 +1,8 @@
-# 4 UI KIT — version 1.3.0
+# 4 UI KIT — version 1.4.0
 
 The design system for every plugin carrying R4N's blackletter **4** (vendor: **4 Audio**). It makes ten very different instruments and effects look and behave like they come from one maker, while each keeps its own personality.
 
-**Version 1.3.0** (2026-12-12, the `VERSION` file) is the current kit. Every plugin redesign follows it. What's in it, and what's still open: `CHANGELOG.md`.
+**Version 1.4.0** (2026-12-12, the `VERSION` file) is the current kit. Every plugin redesign follows it. What's in it, and what's still open: `CHANGELOG.md`.
 
 ## For a session redesigning a plugin
 1. Read `CLAUDE.md`: the authoritative files, the commands, and the step-by-step redesign checklist.
@@ -19,6 +19,7 @@ The design system for every plugin carrying R4N's blackletter **4** (vendor: **4
 | **Preset menu "Browser sheet"** | Opens from the bar, always inside the plugin; arrow keys audition, a click loads and closes. | `rules/PRESET_MENU_SPEC.md` |
 | **Shared JUCE code** | The bar and the menu as a JUCE module, checked against the reference. | `juce/README.md` |
 | **Control behaviour** | Drag, fine adjust, reset, wheel, keys, typed entry. | `rules/CONTROL_BEHAVIOUR_SPEC.md` |
+| **Layout** | Nothing is ever clipped, and every part sits in proportion to the rest: one grid, balanced margins, a spacing rhythm, clear size steps. | `rules/LAYOUT_SPEC.md` |
 | **Panel typography** | Archivo Expanded for all functional print on faces. | `rules/PANEL_TYPOGRAPHY_SPEC.md` |
 | **Rendering "4 Studio", rig L1** | Every face photographed the same way: straight-on, lit from the upper left at 45°, one tone curve, measured exposure. All face text is printed in the render. | `rules/RENDERING_GUIDE.md` |
 | **Readouts** | Not a family rule: each plugin decides (optional toolkit). | `rules/READOUT_SPEC.md` |

@@ -1,4 +1,4 @@
-# 4 preset menu — "Browser sheet" — spec v1.2.0
+# 4 preset menu — "Browser sheet" — spec v1.3.0
 
 **Status:** approved 2026-12-12.
 - The owner chose study M2 ("M2 is beautiful").
@@ -7,6 +7,7 @@
 Lines marked *(proposed)* still need the owner.
 
 **v1.2.0 (owner):** one layout everywhere: the kit's narrowest window is 460 px (a 500-series strip), where the normal layout still fits. The narrow layout of v1.1.0 is gone.
+**v1.3.0 (owner: no clipping, P11):** lists show whole rows only (the sheet's height snaps to them), the category column is never narrower than its longest name, and the search placeholder is "Search" so it always fits.
 
 **Values:** `tokens/preset_menu.tokens.json`. It inherits ink, type, the 75° cut and states from `tokens/top_bar.tokens.json`.
 **Reference implementation:** `reference/preset_menu/menu.js`, which reads only `generated/preset_menu_tokens.js` and the bar tokens.
@@ -31,10 +32,10 @@ The panel that opens from the top bar's preset window. It is the same in every 4
   | Part | Rule |
   |---|---|
   | Search field | 30 % of the sheet width, between 130 and 260 |
-  | Category column | 20 % of the sheet width, between 104 and 170 |
+  | Category column | 20 % of the sheet width, between 104 and 170, and never narrower than its longest category name (a name that needs more than 170 is too long) |
   | Preset list | **two columns from 720 px of sheet width**, otherwise one. Two columns read down the first column, then the second |
-  | Long names | end in "…" |
-  | Overflow | lists that don't fit clip and show a 2 px scroll mark at the right edge |
+  | Long preset names | end in "…" (names from the preset library or the user; fixed labels always fit) |
+  | Overflow | the sheet's height snaps down to whole rows (no row is ever cut off); longer lists scroll and show a 2 px scroll mark at the right edge |
 
 - **Smallest windows:** 460 px wide (the kit's minimum). With a two-row bar (below 842 px) the window must be at least **260** tall; with a one-row bar, **240**. The menu then still shows the header with all four tabs, a section head, at least 3 preset rows and the footer with all four actions. The token generator and `fitcheck.js` verify this. Below 460 (not supported) the menu is scaled with the bar.
 
