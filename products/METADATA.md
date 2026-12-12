@@ -8,7 +8,7 @@
 ## Sources of truth
 | File | Holds |
 |---|---|
-| `tokens/brand.json` | the maker: vendor name **4 Audio**, folders, bundle-ID prefix `com.fouraudio`, copyright, the logo's asset key, the (proposed) manufacturer code. Renaming the maker = editing this one file |
+| `tokens/brand.json` | the maker: vendor name **4 Audio**, folders, bundle-ID prefix `com.fouraudio`, copyright, the logo's asset key, the manufacturer code `4Aud`. Renaming the maker = editing this one file |
 | `products/plugin_metadata.json` | per plugin: plugin code, instrument or effect, VST3 subcategories, AU type, CLAP features, MIDI input, where FL Studio files it |
 
 **Generated:** `python3 tools/gen_metadata.py` writes `generated/metadata/<Product>.cmake` and `generated/metadata/<Product>.h`.
@@ -46,7 +46,7 @@
 
 ## Codes
 - **Plugin codes** stay per product (`products/plugin_metadata.json`). Cry and MQ-5 are VST3-SDK plugins with their own class IDs; their codes apply only if they move to JUCE.
-- **Manufacturer code:** today five different ones (R4Nx, R4Nw, R4nW, R4Nn, XAud), which can make DAWs treat the plugins as five makers. Proposed: **one code for all**, `FrAu` (4 characters, one capital, as Apple requires). **Not approved yet**, so the generator doesn't emit it. Once approved and released, it never changes.
+- **Manufacturer code:** today five different ones (R4Nx, R4Nw, R4nW, R4Nn, XAud), which can make DAWs treat the plugins as five makers. **One code for all: `4Aud`** (owner, 2026-12-12; 4 characters, one capital, as Apple requires). The generator emits it as `PLUGIN_MANUFACTURER_CODE`. Once released, it never changes.
 
 ## Status of the product repos (`check_metadata.py --all`, 2026-12-12, audited branches)
 | Product | Status |

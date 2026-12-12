@@ -1,6 +1,6 @@
 {
   "$schema_note": "The ONE place the maker's name lives. Every plugin, installer, preset path and About screen reads it (via tools/gen_metadata.py). Renaming the maker = editing this file. The logo is referenced by a stable asset key, never by the name.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "vendor confirmed by the owner 2026-12-12 (\"make sure that the vendor is 4 Audio\"); manufacturerCode proposed, owner to confirm",
 
   "vendorName": "4 Audio",
@@ -13,9 +13,9 @@
   "logoAssetKey": "brand.mark.4",
 
   "manufacturerCode": {
-    "value": "FrAu",
-    "status": "proposed: one code for every plugin (today: R4Nx, R4Nw, R4nW, R4Nn, XAud). 4 characters, at least one capital (Apple's rule for AU). Once released it never changes.",
-    "approved": false
+    "value": "4Aud",
+    "status": "confirmed 2026-12-12 (owner: \"4Aud\"): one code for every plugin, replacing R4Nx, R4Nw, R4nW, R4Nn, XAud. 4 characters, at least one capital (Apple's rule for AU). Once released it never changes.",
+    "approved": true
   },
 
   "paths": {

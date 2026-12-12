@@ -1,8 +1,8 @@
-# 4 UI KIT — version 1.0.0
+# 4 UI KIT — version 1.1.0
 
 The design system for every plugin carrying R4N's blackletter **4** (vendor: **4 Audio**). It makes ten very different instruments and effects look and behave like they come from one maker, while each keeps its own personality.
 
-**Version 1.0.0** (2026-12-12, the `VERSION` file) is the current kit. Every plugin redesign follows it. What's in it, and what's still open: `CHANGELOG.md`.
+**Version 1.1.0** (2026-12-12, the `VERSION` file) is the current kit. Every plugin redesign follows it. What's in it, and what's still open: `CHANGELOG.md`.
 
 ## For a session redesigning a plugin
 1. Read `CLAUDE.md`: the authoritative files, the commands, and the step-by-step redesign checklist.
@@ -14,7 +14,7 @@ The design system for every plugin carrying R4N's blackletter **4** (vendor: **4
 | Part | Rule | File |
 |---|---|---|
 | **The 4** | The only maker's mark, in the top bar only (never stamped on the face). Never redrawn; white or black only. | `rules/BRAND.md` |
-| **Vendor and DAW categories** | Vendor "4 Audio"; VST3, AU, CLAP and FL Studio categories per plugin. | `products/METADATA.md` |
+| **Vendor and DAW categories** | Vendor "4 Audio", manufacturer code `4Aud`; VST3, AU, CLAP and FL Studio categories per plugin. | `products/METADATA.md` |
 | **Top bar "Silkscreen"** | The same bar in every plugin: white or black ink printed on the plugin's own panel, keys cut at the 4's 75° angle; presets, A/B, Copy/Paste, settings, ⋯, BYPASS. | `rules/TOP_BAR_SPEC.md` |
 | **Preset menu "Browser sheet"** | Opens from the bar, always inside the plugin; arrow keys audition, a click loads and closes. | `rules/PRESET_MENU_SPEC.md` |
 | **Shared JUCE code** | The bar and the menu as a JUCE module, checked against the reference. | `juce/README.md` |

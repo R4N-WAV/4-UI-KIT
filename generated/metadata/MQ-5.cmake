@@ -14,5 +14,5 @@ set(FOUR_MQ5_JUCE_ARGS
     NEEDS_MIDI_INPUT FALSE
     NEEDS_MIDI_OUTPUT FALSE
     IS_MIDI_EFFECT FALSE
-    # PLUGIN_MANUFACTURER_CODE: not emitted until the owner approves it in tokens/brand.json (proposed FrAu)
+    PLUGIN_MANUFACTURER_CODE 4Aud
 )

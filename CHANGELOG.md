@@ -1,5 +1,9 @@
 # 4 UI KIT versions
 
+## 1.1.0 (2026-12-12)
+- **Manufacturer code `4Aud`** for every plugin (owner: "4Aud"), replacing R4Nx, R4Nw, R4nW, R4Nn and XAud. `tokens/brand.json` 1.1.0; the generated metadata now sets `PLUGIN_MANUFACTURER_CODE 4Aud`. Once released it never changes.
+- Open items now: IH1's DAW category; the preset menu's unsaved-edits row and Esc / click-outside closing; principles P6 and P7; whether private review material may ever be committed.
+
 ## 1.0.0 (2026-12-12): the current kit
 Declared by the owner: "lets set a line here and declare this as the current version of the 4-UI-KIT. For any of the plugins to follow this kit, i will forward them to this repo right here."
 

@@ -1,6 +1,6 @@
 # 4 UI KIT — start here
 
-**Kit version 1.0.0** (2026-12-12; see `CHANGELOG.md` and the `VERSION` file). Every plugin redesign follows this version.
+**Kit version 1.1.0** (2026-12-12; see `CHANGELOG.md` and the `VERSION` file). Every plugin redesign follows this version.
 
 This repo holds the **design system for every plugin made under the 4** (R4N's blackletter 4; working company name "4 Audio", provisional). Future sessions use it while redesigning the plugins **one at a time**.
 
@@ -15,7 +15,7 @@ This repo holds the **design system for every plugin made under the 4** (R4N's b
 | Readouts | `rules/READOUT_SPEC.md` | **not a family rule**: each product decides; optional formatter and style ideas |
 | **Panel typography** (all functional print on faces) | `rules/PANEL_TYPOGRAPHY_SPEC.md`; values in `tokens/typography.tokens.json` | confirmed v1.0.0 (typeface by delegation) |
 | **Rendering and lighting** ("4 Studio", rig L1), incl. **all face text is print in the render** (faces only; not the bar or menu) | `rules/RENDERING_GUIDE.md`; values in `tokens/render.tokens.json` | confirmed v1.1.1 |
-| **Vendor, codes, DAW categories** | `products/METADATA.md`; values in `tokens/brand.json` + `products/plugin_metadata.json` | confirmed v1.0.0 (manufacturer code proposed) |
+| **Vendor, codes, DAW categories** | `products/METADATA.md`; values in `tokens/brand.json` + `products/plugin_metadata.json` | confirmed v1.1.0 (manufacturer code `4Aud`) |
 | Product facts and the owner's preferences | `products/PRODUCT_NOTES.md` | per product |
 | Every decision, in the owner's words | `review/DECISION_LOG.md` | log |
 
@@ -160,7 +160,6 @@ Requirements: python3 with numpy, scipy and pillow; g++ (C++17); node with Playw
 7. **Verify** at 100/125/150/200 % and in FL Studio on Windows when possible, and log what was and wasn't tested.
 
 ## Open items (owner has not decided)
-- The single 4 Audio manufacturer code (proposed `FrAu`, `tokens/brand.json`).
 - IH1's DAW category (`products/METADATA.md`).
 - Preset menu: the proposed unsaved-edits row and Esc / click-outside behaviour (`PRESET_MENU_SPEC.md` §8).
 - Proposed principles P6–P7.
