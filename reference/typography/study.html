@@ -7,6 +7,7 @@
 @font-face{font-family:AR;font-weight:500;src:url(fonts/Archivo-500.woff2)}@font-face{font-family:AR;font-weight:600;src:url(fonts/Archivo-600.woff2)}@font-face{font-family:AR;font-weight:700;src:url(fonts/Archivo-700.woff2)}
 @font-face{font-family:BS;font-weight:500;src:url(fonts/BarlowSC-500.woff2)}@font-face{font-family:BS;font-weight:600;src:url(fonts/BarlowSC-600.woff2)}@font-face{font-family:BS;font-weight:700;src:url(fonts/BarlowSC-700.woff2)}
 @font-face{font-family:PS;font-weight:500;src:url(fonts/PlexSC-500.woff2)}@font-face{font-family:PS;font-weight:600;src:url(fonts/PlexSC-600.woff2)}@font-face{font-family:PS;font-weight:700;src:url(fonts/PlexSC-700.woff2)}
+@font-face{font-family:AX;font-weight:500;src:url(fonts/ArchivoExp-500.woff2)}@font-face{font-family:AX;font-weight:600;src:url(fonts/ArchivoExp-600.woff2)}@font-face{font-family:AX;font-weight:700;src:url(fonts/ArchivoExp-700.woff2)}@font-face{font-family:CH;font-weight:500;src:url(fonts/Chakra-500.woff2)}@font-face{font-family:CH;font-weight:600;src:url(fonts/Chakra-600.woff2)}@font-face{font-family:CH;font-weight:700;src:url(fonts/Chakra-700.woff2)}@font-face{font-family:OS;font-weight:500;src:url(fonts/Oswald-500.woff2)}@font-face{font-family:OS;font-weight:600;src:url(fonts/Oswald-600.woff2)}@font-face{font-family:OS;font-weight:700;src:url(fonts/Oswald-700.woff2)}@font-face{font-family:IN;font-weight:500;src:url(fonts/Instrument-500.woff2)}@font-face{font-family:IN;font-weight:600;src:url(fonts/Instrument-600.woff2)}@font-face{font-family:IN;font-weight:700;src:url(fonts/Instrument-700.woff2)}@font-face{font-family:SG;font-weight:500;src:url(fonts/Schibsted-500.woff2)}@font-face{font-family:SG;font-weight:600;src:url(fonts/Schibsted-600.woff2)}@font-face{font-family:SG;font-weight:700;src:url(fonts/Schibsted-700.woff2)}@font-face{font-family:BA;font-weight:500;src:url(fonts/Barlow-500.woff2)}@font-face{font-family:BA;font-weight:600;src:url(fonts/Barlow-600.woff2)}@font-face{font-family:BA;font-weight:700;src:url(fonts/Barlow-700.woff2)}@font-face{font-family:SA;font-weight:500;src:url(fonts/SairaSC-500.woff2)}@font-face{font-family:SA;font-weight:600;src:url(fonts/SairaSC-600.woff2)}@font-face{font-family:SA;font-weight:700;src:url(fonts/SairaSC-700.woff2)}@font-face{font-family:MI;font-weight:500;src:url(fonts/Michroma-400.woff2)}@font-face{font-family:MI;font-weight:600;src:url(fonts/Michroma-400.woff2)}@font-face{font-family:MI;font-weight:700;src:url(fonts/Michroma-400.woff2)}
 body{margin:0;background:#18181a}
 .row{white-space:nowrap}
 .h{font:bold 16px sans-serif;color:#fff;padding:16px 18px 6px}
@@ -27,9 +28,18 @@ body{margin:0;background:#18181a}
 <script>
 const FACES = [['AN', 'T1  ARCHIVO NARROW (the top bar\'s typeface)'], ['AR', 'T2  ARCHIVO, normal width (same family as the bar, wider)'],
                ['BS', 'T3  BARLOW SEMI CONDENSED (already in Anbu, Kural, Neethi)'], ['PS', 'T4  IBM PLEX SANS CONDENSED (sister of the preset-name font)']];
+const FACES2 = [['AR', 'T2  ARCHIVO (round 1 recommendation, for comparison)'],
+  ['AX', 'T5  ARCHIVO EXPANDED: the bar\'s family at its widest; wide hardware labels'],
+  ['MI', 'T6  MICHROMA: wide, squared, engraved-instrument feel (one weight only)'],
+  ['CH', 'T7  CHAKRA PETCH: angular, cut corners that echo the 4\'s 75\u00b0 cut'],
+  ['OS', 'T8  OSWALD: tall condensed, from the American "gothic" sans tradition'],
+  ['IN', 'T9  INSTRUMENT SANS: refined, quiet modern grotesque'],
+  ['SG', 'T10 SCHIBSTED GROTESK: sturdy editorial grotesque with character'],
+  ['BA', 'T11 BARLOW, normal width: industrial, road-sign (DIN-like) straightness'],
+  ['SA', 'T12 SAIRA SEMI CONDENSED: rounded-square, technical']];
 const PLATES = [['#7a1c1c', '#ffffff', '0 1px 1px rgba(0,0,0,.35)'], ['#3d55c9', '#ffffff', '0 1px 1px rgba(0,0,0,.35)'], ['#e8edf1', '#111111', '0 1px 0 rgba(255,255,255,.4)']];
 const root = document.getElementById('root');
-for (const [ff, title] of FACES) {
+for (const [ff, title] of (new URLSearchParams(location.search).get('set') === '2' ? FACES2 : FACES)) {
   const h = document.createElement('div'); h.className = 'h'; h.textContent = title; root.appendChild(h);
   const row = document.createElement('div'); row.className = 'row';
   for (const [plate, ink, ts] of PLATES) {
