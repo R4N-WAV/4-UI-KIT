@@ -130,8 +130,8 @@
   },
   "print": {
     "rule": "every piece of text and graphic printed on a face is part of the render (ink on the plate), never 2D text typed on top (owner 2026-12-12)",
-    "static": "labels, headings, scales, notes, the product wordmark and the top bar's fixed lettering, outlines and rule are rendered as ink in the 3D render",
-    "dynamic": "text or ink that changes at run time (preset name, A/B and BYPASS states, hover/focus fills) is drawn through the face's print-response map, so it takes the same light, fall-off and shadow as baked ink",
+    "static": "labels, headings, scales, range labels, notes and the product wordmark are rendered as ink in the 3D render",
+    "dynamic": "face text or ink that changes at run time (e.g. a face control's on-state legend) is drawn through the face's print-response maps, so it takes the same light, fall-off and sheen as baked ink",
     "displays": "changing text that is not print lives on a display behind glass (LCD, lit window): emissive, under the glass, never floating on the plate",
     "inkHeightMm": 0.005,
     "inkRoughness": 0.42,
@@ -141,6 +141,7 @@
     "printResponseMap": "two maps per face and delivered scale, rendered from the bare plate with two flat albedos a1, a2 (ink roughness): diffuse light D = (R1 - R2)/(a1 - a2) and sheen S = R1 - a1*D; changing ink is drawn as inkAlbedo*D + S",
     "maxDeltaE2000": 3.0,
     "check": "tools/light_panel/print_check.py",
-    "measured": "2026-12-12, height-field renderer, rig L1: composited vs baked text mean dE2000 0.24 (red), 0.25 (blue), 0.46 (light plate)"
+    "measured": "2026-12-12, height-field renderer, rig L1: composited vs baked text mean dE2000 0.24 (red), 0.25 (blue), 0.46 (light plate)",
+    "scope": "plugin faces only. The top bar and its preset menu are NOT faces: they stay exactly as specified in TOP_BAR_SPEC.md and PRESET_MENU_SPEC.md (owner 2026-12-12)"
   }
 }

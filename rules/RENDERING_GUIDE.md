@@ -71,10 +71,12 @@ A product that wants a non-frontal view needs an approved exception (section 10)
 ## 7. Print: all face text is part of the render (v1.1.0)
 **Owner's rule (2026-12-12):** "any UI text on the face of the plugin HAS to be apart of the 3d render and not some 2d thing typed on top. it has to look like it was actually printed on top."
 
+**Scope: the face only.** The top bar and the preset menu that opens from it are **not** part of the face and are not covered by this rule. They stay exactly as specified in `TOP_BAR_SPEC.md` and `PRESET_MENU_SPEC.md` (owner: "the top bar has to always remain seperate from the face rules").
+
 | Kind | Examples | How it is made |
 |---|---|---|
-| **Static print** | labels, headings, scales, range labels, notes, the product wordmark, the top bar's fixed lettering, outlines, the 4 and its rule | **printed in the 3D render** as ink on the plate (0.005 mm ink, roughness 0.42, takes the plate's grain and the product's wear, registration within 0.05 mm) |
-| **Changing print** | the preset name, A/B and BYPASS "on" stamps, hover and focus fills | drawn at run time **through the face's print-response maps**, so it takes exactly the same light, fall-off and sheen as baked ink |
+| **Static print** | labels, headings, scales, range labels, notes, the product wordmark | **printed in the 3D render** as ink on the plate (0.005 mm ink, roughness 0.42, takes the plate's grain and the product's wear, registration within 0.05 mm) |
+| **Changing print** | e.g. a face control's on-state legend, a switch position that lights up as print | drawn at run time **through the face's print-response maps**, so it takes exactly the same light, fall-off and sheen as baked ink |
 | **Displays** | LCDs, lit value windows, screens | physical displays **behind glass**: emissive, under the glass, never floating on the plate |
 
 **Print-response maps:** each face ships two maps per delivered scale, rendered from the bare plate with two flat test colours:

@@ -11,6 +11,8 @@ Lines marked *(proposed)* still need the owner.
 - If a plugin differs from it, the plugin is wrong.
 - Checked by `reference/preset_menu/fitcheck.js`, which must print `all fit`.
 
+**Separate from the face rules (owner, 2026-12-12):** like the top bar it opens from, the menu is not part of the face. The face print, typography and rendering rules don't apply to it.
+
 ## 1. What it is
 The panel that opens from the top bar's preset window. It is the same in every 4 plugin: layout, type, ink, cut, states and behaviour. Only the preset data differs.
 

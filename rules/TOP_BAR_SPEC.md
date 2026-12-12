@@ -4,10 +4,7 @@
 **v1.1.0 (same day, owner):** the power key is BYPASS; lighter plugins get a dark-ink version of the bar; Learn is removed.
 **Authoritative values:** `tokens/top_bar.tokens.json` (v1.1.1). This document explains them; it never overrides them.
 **Reference implementation:** `reference/top_bar/index.html`. It reads only the generated tokens. If a plugin differs from the reference, the plugin is wrong.
-**Print rule (2026-12-12):**
-- The bar's fixed lettering, the 4, the key outlines, separators and the rule are **printed in each product's face render** (`RENDERING_GUIDE.md` §7), laid out from these tokens.
-- Changing parts (preset name, "on" stamps, hover and focus fills) are drawn through the face's print-response maps.
-- The browser reference page defines layout and states only; its flat look is not the final appearance.
+**Separate from the face rules (owner, 2026-12-12):** the bar is not part of the face. Face rules (rendering guide print rule, panel typography, face rendering) do not apply to it. It is built exactly as this spec says.
 
 **Generated constants:** `generated/TopBarTokens.h` (C++) and `generated/top_bar_tokens.js` (reference page), made by `tools/gen_top_bar.py`.
 

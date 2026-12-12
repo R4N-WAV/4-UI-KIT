@@ -12,7 +12,7 @@ This repo holds the **design system for every plugin made under the 4** (R4N's b
 | Control behaviour (drag, fine, reset, wheel, keys, typed entry) | `rules/CONTROL_BEHAVIOUR_SPEC.md`; values in `tokens/controls.tokens.json` | confirmed v1.0.0 (by delegation; retune after first FL test) |
 | Readouts | `rules/READOUT_SPEC.md` | **not a family rule**: each product decides; optional formatter and style ideas |
 | **Panel typography** (all functional print on faces) | `rules/PANEL_TYPOGRAPHY_SPEC.md`; values in `tokens/typography.tokens.json` | confirmed v1.0.0 (typeface by delegation) |
-| **Rendering and lighting** ("4 Studio", rig L1), incl. **all face text is print in the render** | `rules/RENDERING_GUIDE.md`; values in `tokens/render.tokens.json` | confirmed v1.1.0 |
+| **Rendering and lighting** ("4 Studio", rig L1), incl. **all face text is print in the render** (faces only; not the bar or menu) | `rules/RENDERING_GUIDE.md`; values in `tokens/render.tokens.json` | confirmed v1.1.0 |
 | Product facts and the owner's preferences | `products/PRODUCT_NOTES.md` | per product |
 | Every decision, in the owner's words | `review/DECISION_LOG.md` | log |
 
@@ -116,7 +116,8 @@ Requirements: python3 with numpy, scipy and pillow; g++ (C++17); node with Playw
 4. **Rendering:** render the face in the 4 Studio rig.
    - Pass the light test panel with that pipeline first; a Blender pipeline needs a scene that builds the same panel.
    - Declare the product's wear level (0, 1 or 2).
-   - **All face text is printed in the render** (labels, headings, scales, wordmark, the bar's fixed lettering). Changing text (preset name, on-states) goes through the print-response maps D and S. No text typed on top of the face (rendering guide §7).
+   - **All face text is printed in the render** (labels, headings, scales, wordmark). Changing face text goes through the print-response maps D and S. No text typed on top of the face (rendering guide §7).
+   - **The top bar and preset menu are separate from all face rules.** Build them exactly per their own specs.
 5. **Live-drawn parts** (meters, needles, lamps) follow the same light (rendering guide §8).
    **Controls** behave per `CONTROL_BEHAVIOUR_SPEC.md`, built from `generated/ControlTokens.h`.
    **Panel print** (headings, control/range/switch labels, notes) follows `PANEL_TYPOGRAPHY_SPEC.md`, built from `generated/TypographyTokens.h`; wordmarks and screens stay free.

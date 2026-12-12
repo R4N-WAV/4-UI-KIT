@@ -70,6 +70,8 @@ Status values: confirmed · proposed · rejected · unresolved. Appearance and b
 
 | 2026-12-12 | Face text is print | "make it a rule that any UI text on the face of the plugin HAS to be apart of the 3d render and not some 2d thing typed on top. it has to look like it was actually printed on top." | Static face text (incl. the top bar's fixed lettering) is printed in the render; changing text is drawn through print-response maps (diffuse D + sheen S), proven within dE2000 0.5 of baked print; displays are emissive behind glass. | Family | Appearance | confirmed | Replaces 'live-drawn vector UI' for text |
 
+| 2026-12-12 | Bar vs face rules | "no the top bar has to always remain seperate from the face rules. that can remain exactly as we already agreed upon." | The top bar (and its preset menu) are exempt from all face rules, including the print rule; they stay exactly as specified. | Family | Appearance | confirmed | Reverts the bar part of the print-rule entry above |
+
 ## Open items (see CLAUDE.md for the current list)
 - Bar style: in the faces' own language, or a neutral software strip (`round3b_bars.png`).
 - The family knob: Cry's alone, or Cry's body with Anbu's lit arc?

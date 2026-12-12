@@ -26,6 +26,8 @@ Rejected alternatives (study `review/round15_*`, `review/round16_*`):
 - switch position labels
 - small notes ("Oversampling 4×")
 
+**Not covered:** the top bar and the preset menu. They have their own type (`TOP_BAR_SPEC.md`), separate from the face rules.
+
 **Free per product:**
 - the product wordmark (Tamil marks, Cry's stencil, X's plate …)
 - display and screen text (LCDs, meter numerals)
