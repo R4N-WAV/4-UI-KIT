@@ -1,0 +1,56 @@
+{
+  "$schema_note": "4 UI KIT preset menu ('Browser sheet', study M2) tokens. Inherits ink, type, cut and states from tokens/top_bar.tokens.json. Units: logical px at 100 %.",
+  "component": "preset_menu",
+  "name": "Browser sheet",
+  "version": "0.1.0",
+  "status": "direction approved 2026-12-12 ('M2 is beautiful'); the detached window, actions, surface on light plugins and arrow-key audition are proposed (see rules/PRESET_MENU_SPEC.md §8)",
+  "inherits": "tokens/top_bar.tokens.json",
+
+  "window": {
+    "kind": "own pop-up window (proposed), anchored under the top bar",
+    "width": 680,
+    "height": 340,
+    "anchorLeft": "bar padX",
+    "anchorTopGap": 4,
+    "inWindowWhenItFits": true
+  },
+  "surface": {
+    "fill": "rgba(16,16,18,0.94)",
+    "sheen": "linear-gradient(160deg, rgba(255,255,255,0.06), transparent 40%)",
+    "edge": "inset 1px ink at 45%",
+    "shadow": "2px 3px 10px rgba(0,0,0,0.55)",
+    "backdropBlur": 6
+  },
+  "layout": {
+    "headerRow": ["search", "tab:All", "tab:Factory", "tab:User", "tab:Favourites", "spacer", "close"],
+    "searchWidth": 260,
+    "tabHeight": 22,
+    "categoryColumnWidth": 170,
+    "dividerOpacity": 0.18,
+    "presetColumns": 2,
+    "rowHeight": 24,
+    "sectionHeadHeight": 22,
+    "sectionHeadOpacity": 0.55,
+    "sectionHeadSize": 10,
+    "footerActions": ["Save as…", "Rename", "Delete", "Show folder"],
+    "footerAlign": "right"
+  },
+  "rows": {
+    "current": "solid ink stamp cut at 75°, text in the surface colour (#141416)",
+    "hover": "ink fill at hoverFillOpacity, cut at 75°",
+    "favouriteMark": "9 × 9 parallelogram (75°) in the LED amber, before the name",
+    "edited": "current row shows the edited mark ' *'",
+    "factoryReadOnly": "Rename and Delete disabled (disabledOpacity) when a factory preset is selected"
+  },
+  "type": {
+    "presetNames": "top_bar type.preset (IBM Plex Mono 500, 13 px)",
+    "labelsTabsActions": "top_bar type.ui (Archivo Narrow 600, 11.5 px, uppercase)"
+  },
+  "keyboard": {
+    "open": "click the preset window, or Return when it has focus",
+    "type": "typing goes to search",
+    "arrows": "move the selection",
+    "load": "Return or double-click (proposed: arrows do not load until the owner decides on audition)",
+    "close": "Esc, ✕, or a click outside"
+  }
+}

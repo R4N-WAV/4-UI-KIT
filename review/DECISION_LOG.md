@@ -51,6 +51,8 @@ Status values: confirmed · proposed · rejected · unresolved. Appearance and b
 | 2026-12-12 | Wear level | "each one picks" | Each product declares one wear level (0 clean, 1 handled, 2 used) for its whole face. | Family rule | Appearance | confirmed | – |
 | 2026-12-12 | Kit scope | "dont focus on one and one plugins. Right now we are building the repo so that in another session i can refer to this repo while redesigning and changing the plugins one by one." | Kit rules stay family-wide; product specifics go to products/PRODUCT_NOTES.md; CLAUDE.md is the entry point for future sessions. X's 3D view is left to X's own session (rendering guide §9 exceptions). | Kit | – | confirmed | – |
 
+| 2026-12-12 | Preset menu | "Preset menu" → (after M1/M2/M3 study) "M2 is beautiful." | The preset menu is M2 "Browser sheet": search, source tabs, category column, two-column preset list, footer actions, on dark smoked glass in the bar's type, ink and 75° cut. | Family | Appearance | confirmed (direction) | M1, M3 not chosen |
+
 ## Open items (see CLAUDE.md for the current list)
 - Bar style: in the faces' own language, or a neutral software strip (`round3b_bars.png`).
 - The family knob: Cry's alone, or Cry's body with Anbu's lit arc?

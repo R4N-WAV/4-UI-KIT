@@ -11,6 +11,7 @@ Product-specific preferences live in `products/PRODUCT_NOTES.md`, not here.
 |---|---|---|
 | Brand, logo, names | `rules/BRAND.md` | confirmed |
 | Top bar (identical in every plugin) | `rules/TOP_BAR_SPEC.md` + `tokens/top_bar.tokens.json` | confirmed v1.1.0 |
+| Preset menu ("Browser sheet") | `rules/PRESET_MENU_SPEC.md` + `tokens/preset_menu.tokens.json` | direction confirmed, details open |
 | Rendering and lighting | `rules/RENDERING_GUIDE.md` + `tokens/render.tokens.json` | confirmed v1.0.0 |
 
 ## Principles

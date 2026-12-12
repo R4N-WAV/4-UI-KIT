@@ -7,7 +7,8 @@ This repo holds the **design system for every plugin made under the 4** (R4N's b
 |---|---|---|
 | Family principles | `rules/DESIGN_PRINCIPLES.md` | confirmed / proposed per line |
 | Brand, logo, names | `rules/BRAND.md` | confirmed |
-| **Top bar** (identical in every plugin) | `rules/TOP_BAR_SPEC.md`; values in `tokens/top_bar.tokens.json` | confirmed v1.1.0 |
+| **Top bar** (identical in every plugin) | `rules/TOP_BAR_SPEC.md`; values in `tokens/top_bar.tokens.json` | confirmed v1.1.1 |
+| **Preset menu** ("Browser sheet", opens from the bar) | `rules/PRESET_MENU_SPEC.md`; values in `tokens/preset_menu.tokens.json` | direction confirmed, details §8 open (v0.1.0) |
 | **Rendering and lighting** ("4 Studio", rig L1) | `rules/RENDERING_GUIDE.md`; values in `tokens/render.tokens.json` | confirmed v1.0.0 |
 | Product facts and the owner's preferences | `products/PRODUCT_NOTES.md` | per product |
 | Every decision, in the owner's words | `review/DECISION_LOG.md` | log |
@@ -74,7 +75,7 @@ Requirements: python3 with numpy, scipy and pillow; g++ (C++17); node with Playw
 6. **Verify** at 100/125/150/200 % and in FL Studio on Windows when possible, and log what was and wasn't tested.
 
 ## Open items (owner has not decided)
-- The preset menu design (what opens from the bar's preset window).
+- Preset menu details: own-window behaviour, surface on light plugins, actions, arrow-key audition (`PRESET_MENU_SPEC.md` §8).
 - Whether and how the 4 is also stamped on the face (`BRAND.md` B8).
 - Proposed principles P6–P8.
 - Whether private review material may ever be committed.

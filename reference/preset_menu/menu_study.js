@@ -82,9 +82,10 @@
 
   // ---------------------------------------------------------------- M2 browser sheet (full width, over the face)
   function M2(o, host, W) {
-    const compact = W < G.compactBreakpoint;
-    const h = Math.min(o.winH - G.barHeight - 8, compact ? 300 : 340);
-    const m = div(host); glass(m); css(m, `left:${G.padX}px;top:${G.barHeight + 4}px;width:${W - 2 * G.padX}px;height:${h}px;display:flex;flex-direction:column`);
+    // detached: the sheet is its own pop-up window of fixed size, anchored under the bar (may pass the plugin edge)
+    const sw = o.detached ? 680 : W - 2 * G.padX, compact = sw < 600;
+    const h = o.detached ? 340 : Math.min(o.winH - G.barHeight - 8, compact ? 300 : 340);
+    const m = div(host); glass(m); css(m, `left:${G.padX}px;top:${G.barHeight + 4}px;width:${sw}px;height:${h}px;display:flex;flex-direction:column`);
     const top = div(m, 'display:flex;align-items:center;gap:6px;padding:0 4px');
     search(top, o.search, compact ? 150 : 260);
     const tabs = div(top, 'display:flex;gap:3px;margin-top:4px');
