@@ -86,6 +86,16 @@ node reference/typography/fitcheck.js
 Regenerates the panel-typography constants, then checks the width ladder (Archivo Expanded → Archivo → Archivo Narrow) and that no label overflows its slot. Must print `PASS`.
 
 ```bash
+python3 tools/face_check.py <face.png> <face.json>
+```
+Checks a rendered face (without the bar) against the face rules: bar-zone contrast, bar zone clear, plate reaches the top, window size, panel typography, print rule, wear level and light-panel pass. The description format is in `tools/face_check_example.json`. Must print `PASS`.
+
+```bash
+python3 tools/face_check_test.py
+```
+Proves the face check catches each broken rule (10 synthetic cases). Must print `PASS`.
+
+```bash
 python3 tools/gen_metadata.py
 ```
 ```bash
@@ -132,7 +142,8 @@ Requirements: python3 with numpy, scipy and pillow; g++ (C++17); node with Playw
    **Controls** behave per `CONTROL_BEHAVIOUR_SPEC.md`, built from `generated/ControlTokens.h`.
    **Panel print** (headings, control/range/switch labels, notes) follows `PANEL_TYPOGRAPHY_SPEC.md`, built from `generated/TypographyTokens.h`; wordmarks and screens stay free.
    **Readouts** are the product's own choice (the optional toolkit is in `READOUT_SPEC.md`); record the choice in `PRODUCT_NOTES.md`.
-6. **Verify** at 100/125/150/200 % and in FL Studio on Windows when possible, and log what was and wasn't tested.
+6. **Face check:** write the product's face description (`tools/face_check_example.json` format) and run `tools/face_check.py` on the rendered face until it prints `PASS`.
+7. **Verify** at 100/125/150/200 % and in FL Studio on Windows when possible, and log what was and wasn't tested.
 
 ## Open items (owner has not decided)
 - The single 4 Audio manufacturer code (proposed `FrAu`, `tokens/brand.json`).

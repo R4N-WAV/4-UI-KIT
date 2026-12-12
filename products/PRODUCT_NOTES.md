@@ -44,3 +44,13 @@ These are facts and the owner's confirmed preferences per product, collected dur
 | Atelier | 1.3 : 1 | dark (black) |
 | Kural | not measured | dark (expected) |
 | Neethi, IH1, Isai, X | not measured | measure in the product session |
+
+## Face check on today's faces (image checks only, 2026-12-12, faces extended upward for the study)
+| Product | F1 bar-zone contrast | F2 clear | F3 plate reaches top |
+|---|---|---|---|
+| Cry | **fail**: 63 % of pixels pass, 2.1 : 1 | ok | **fail**: ΔE 14.4 (the bright top-left highlight) |
+| Anbu | ok, 17 : 1 | ok | **fail**: ΔE 23.6 (dark frame band where the plate should be) |
+| Thudi | ok, 9.4 : 1 | ok | ok |
+| MQ-5 | ok, 16.8 : 1 | ok | ok |
+
+Typography, print-rule and render checks need each product's face description; they are written in the product session.
