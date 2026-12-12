@@ -1,4 +1,4 @@
-# 4 control behaviour — spec v1.0.0
+# 4 control behaviour — spec v1.0.1
 
 **Goal:** every 4 plugin *feels* the same in the hand. The same drag distance, fine key, reset, wheel, keyboard and typed entry apply to every knob, slider, selector and button, whatever it looks like.
 **Status:** approved 2026-12-12 **by delegation**. The owner said "i honestly dont know", so the recommended values below were adopted. They are retuned after the first hands-on test in FL Studio (§9).
@@ -44,7 +44,8 @@
 - No reset gesture: the click is the action.
 
 ## 4. Typed entry
-- **Open:** double-click the **value readout**, or press Return when the control has focus. Double-clicking the knob itself resets it.
+- **Open:** press Return when the control has focus, or double-click the value readout **if the product has one** (v1.0.1). Double-clicking the knob itself resets it.
+- The host's own entry (FL Studio: right-click → Type in value) always works.
 - **Accept:** Return, or click outside. **Cancel:** Esc.
 - **Accepted input:**
   - the unit is optional: `-3`, `-3 dB`, `+2.5`
@@ -73,8 +74,9 @@ One automation gesture (begin…end) per:
 The cursor stays visible while dragging. No pointer warping.
 
 ## 7. Value feedback
-- The value shows while hovering (after 400 ms), dragging, scrolling and changing it with the keyboard.
-- It appears in the control's own readout, or a temporary one. How readouts look is the next spec ("readouts").
+Per product (owner, 2026-12-12: readouts are not standardized).
+- If a product shows the value on hover, it waits 400 ms.
+- Optional formatting and style ideas: `rules/READOUT_SPEC.md`.
 
 ## 8. What the test proves (browser reference, not a plugin)
 **Covered by the 23 checks:**

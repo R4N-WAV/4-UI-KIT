@@ -1,9 +1,17 @@
-# 4 readouts — spec v0.1.0 (DRAFT)
+# 4 readouts — optional toolkit (not a family rule)
 
-**Goal:** every value in every 4 plugin is **written** the same way (formatting), and **shown** the same way (style).
-**Status:** draft 2026-12-12.
-- The formatting rules are proposed and tested.
-- The display style is waiting for the owner's choice (§3).
+**Owner's decision (2026-12-12):** "this exact thing about readouts shouldn't be standardized. each plugin should choose on its own."
+
+**So, per product:**
+- whether the product shows values at all
+- whether it shows them permanently or only while touched
+- how they look
+
+**This file is a toolkit a product session *may* use**, not a requirement:
+- a tested formatting table and formatter (`reference/readouts/format.js`, 44 checks)
+- three style studies (`review/round14_readout_styles.png`)
+
+A product session that adopts them should say so in `products/PRODUCT_NOTES.md`.
 
 **Values:** `tokens/readouts.tokens.json` → `generated/readouts_tokens.js` via `tools/gen_readouts.py`.
 **Reference:**
@@ -25,7 +33,7 @@
 
 So the same unit is written four different ways today.
 
-## 1. How values are written (all plugins, every readout, tooltip and typed-entry field)
+## 1. Suggested formatting (optional)
 - **Minus** is the real minus sign **−** (U+2212), never a hyphen.
 - **Bipolar values** (gain ±, pitch, bipolar %) always show **+** or **−**, except exactly zero after rounding: "0.0 dB".
 - **Number and unit** are separated by a **narrow no-break space**: "1.97 kHz", "40 %". Units keep their own case: dB, Hz, kHz, ms, s, %, st, ct, dB/oct, bit, BPM.
@@ -52,17 +60,15 @@ So the same unit is written four different ways today.
 - **The longest value is 11 characters** ("−3.5 dB/oct"). Readout widths are sized for that.
 
 ## 2. When values show
-Defined in the control-behaviour spec:
-- on hover (after 400 ms), while dragging, scrolling or changing with the keyboard
-- permanently where a product has a fixed readout
+Per product.
 
-Typed entry accepts the same units (control spec §4).
+Typed entry is always available through the host (FL Studio: right-click → Type in value) and through Return on a focused control (control spec §4).
 
-## 3. Display style (★ owner's choice)
+## 3. Style ideas (optional)
+These were studied, not chosen; a product may use one, adapt one, or do its own:
+
 | | Style | Look |
 |---|---|---|
-| **R1** | **Lit window** | a recessed dark glass window cut at the 75° bar angle, amber LED digits in the bar's mono font (IBM Plex Mono); brighter while adjusted |
-| **R2** | **Printed** | no window: the value is printed in the panel's own ink (white on dark panels, black on light), like the bar; full strength with a slanted underline while adjusted |
-| **R3** | **Pixel window** | R1's window with Thudi-style dot-matrix digits and pixel grid |
-
-The chosen style becomes the only single-value readout in the family. Multi-value screens (like Thudi's LCD) are a separate "display" component, decided with panel typography.
+| **R1** | Lit window | a recessed dark glass window cut at 75°, amber digits in IBM Plex Mono |
+| **R2** | Printed | the value in the panel's own ink; full strength with a slanted underline while adjusted |
+| **R3** | Pixel window | R1 with Thudi-style dot-matrix digits |

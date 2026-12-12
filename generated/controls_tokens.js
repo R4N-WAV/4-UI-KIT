@@ -2,7 +2,7 @@
 window.CONTROLS = {
  "$schema_note": "4 UI KIT control behaviour tokens: how every knob, slider, selector and button responds to mouse, wheel and keyboard. Explained in rules/CONTROL_BEHAVIOUR_SPEC.md. Tested by reference/controls/behaviour_test.js. Distances in logical px at 100 % (they scale with the host scale).",
  "component": "controls",
- "version": "1.0.0",
+ "version": "1.0.1",
  "status": "approved 2026-12-12 by delegation: the owner said \"i honestly dont know\", so Claude's recommended values were adopted (250 px drag, double-click and Ctrl+click reset, typed entry on the readout, centre detent on bipolar parameters). Retune after the first test in FL Studio on Windows; the owner may override any value.",
  "continuous": {
   "dragAxes": "both: up or right increases, down or left decreases",
@@ -39,7 +39,7 @@ window.CONTROLS = {
   "resetGestures": "none (a click is the action)"
  },
  "typedEntry": {
-  "open": "double-click the value readout, or Return when the control has focus",
+  "open": "Return when the control has focus; or double-click the value readout if the product has one; the host's own 'type in value' always works",
   "accept": "Return or click outside",
   "cancel": "Esc",
   "units": "the parameter's own unit is optional; k = ×1000 (\"2k\" = 2000 Hz); a leading + or − is accepted; out-of-range values clamp"
@@ -69,13 +69,8 @@ window.CONTROLS = {
   "cursor": "stays visible while dragging; no pointer warping"
  },
  "feedback": {
-  "valueShownWhile": [
-   "hover after hoverDelayMs",
-   "dragging",
-   "wheel",
-   "keyboard change"
-  ],
+  "rule": "per product (owner 2026-12-12: readouts are not standardized)",
   "hoverDelayMs": 400,
-  "where": "the control's own readout if it has one, otherwise a temporary readout (see the readout spec, next)"
+  "note": "if a product shows values on hover, it waits hoverDelayMs"
  }
 };

@@ -2,8 +2,8 @@
 window.READOUTS = {
  "$schema_note": "4 UI KIT readout tokens: how every value is WRITTEN (formatting) and SHOWN (style). Explained in rules/READOUT_SPEC.md. Formatting is tested by reference/readouts/format_test.js.",
  "component": "readouts",
- "version": "0.1.0",
- "status": "draft 2026-12-12: formatting proposed; display style to be chosen by the owner (round14 study)",
+ "version": "0.2.0",
+ "status": "NOT a family rule (owner 2026-12-12: \"this exact thing about readouts shouldn't be standardized. each plugin should choose on its own.\"). Whether a product has readouts, when they show and how they look is decided per product. The formatting table and reference formatter are an optional tool a product may adopt.",
  "text": {
   "minus": "−",
   "plus": "+",
@@ -139,14 +139,9 @@ window.READOUTS = {
   }
  },
  "style": {
-  "chosen": null,
-  "candidates": [
-   "R1 lit window",
-   "R2 printed",
-   "R3 pixel window"
-  ],
-  "digits": "tabular (fixed-width) figures so values don't jitter while changing",
-  "alignment": "right-aligned on the unit's left edge, so units line up",
+  "rule": "per product",
+  "studies": "review/round14_readout_styles.png (R1 lit window, R2 printed, R3 pixel window) kept as ideas only",
+  "digits": "tabular figures recommended",
   "maxChars": 11
  }
 };

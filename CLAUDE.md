@@ -10,7 +10,7 @@ This repo holds the **design system for every plugin made under the 4** (R4N's b
 | **Top bar** (identical in every plugin) | `rules/TOP_BAR_SPEC.md`; values in `tokens/top_bar.tokens.json` | confirmed v1.1.1 |
 | **Preset menu** ("Browser sheet", opens from the bar) | `rules/PRESET_MENU_SPEC.md`; values in `tokens/preset_menu.tokens.json` | confirmed v1.0.0 (two small items proposed) |
 | Control behaviour (drag, fine, reset, wheel, keys, typed entry) | `rules/CONTROL_BEHAVIOUR_SPEC.md`; values in `tokens/controls.tokens.json` | confirmed v1.0.0 (by delegation; retune after first FL test) |
-| Readouts (value formatting + display style) | `rules/READOUT_SPEC.md`; values in `tokens/readouts.tokens.json` | draft v0.1.0: formatting proposed, style ★ owner |
+| Readouts | `rules/READOUT_SPEC.md` | **not a family rule**: each product decides; optional formatter and style ideas |
 | **Rendering and lighting** ("4 Studio", rig L1) | `rules/RENDERING_GUIDE.md`; values in `tokens/render.tokens.json` | confirmed v1.0.0 |
 | Product facts and the owner's preferences | `products/PRODUCT_NOTES.md` | per product |
 | Every decision, in the owner's words | `review/DECISION_LOG.md` | log |
@@ -73,7 +73,7 @@ Regenerates the control-behaviour constants, then operates the reference control
 ```bash
 node reference/readouts/format_test.js
 ```
-Checks the value formatter (units, precision, signs, minus sign, length). Must print `PASS`.
+Checks the optional value formatter (units, precision, signs, minus sign, length). Must print `PASS`.
 
 ```bash
 node reference/top_bar/render.js
@@ -104,10 +104,10 @@ Requirements: python3 with numpy, scipy and pillow; g++ (C++17); node with Playw
    - Declare the product's wear level (0, 1 or 2).
 5. **Live-drawn parts** follow the same light (rendering guide §7).
    **Controls** behave per `CONTROL_BEHAVIOUR_SPEC.md`, built from `generated/ControlTokens.h`.
+   **Readouts** are the product's own choice (the optional toolkit is in `READOUT_SPEC.md`); record the choice in `PRODUCT_NOTES.md`.
 6. **Verify** at 100/125/150/200 % and in FL Studio on Windows when possible, and log what was and wasn't tested.
 
 ## Open items (owner has not decided)
-- Readouts: display style R1 / R2 / R3, and approval of the formatting table (`READOUT_SPEC.md`).
 - Preset menu: the proposed unsaved-edits row and Esc / click-outside behaviour (`PRESET_MENU_SPEC.md` §8).
 - Whether and how the 4 is also stamped on the face (`BRAND.md` B8).
 - Proposed principles P6–P8.

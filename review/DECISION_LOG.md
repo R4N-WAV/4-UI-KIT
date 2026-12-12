@@ -62,6 +62,8 @@ Status values: confirmed · proposed · rejected · unresolved. Appearance and b
 
 | 2026-12-12 | Control behaviour | "i honestly dont know." (on drag speed, reset, typed entry, detent) | Delegated: Claude's recommended values adopted (250 px, double-click + Ctrl+click reset, typed entry on readout, 6 px centre detent). Retune globally after the first FL Studio test. | Family | Behaviour | confirmed (delegated) | – |
 
+| 2026-12-12 | Readouts | "what if i dont want readouts in some plugins…" then "i think this exact thing about readouts shouldn't be standardized. each plugin should choose on its own." | Readouts are not a family rule: presence, timing and look are per product. The formatter and style studies stay as an optional toolkit. Typed entry no longer depends on a readout (Return on focus, or the host's type-in). | Family | Appearance + behaviour | confirmed | Supersedes the readout draft v0.1.0 and the 'value shown on hover' line of control behaviour v1.0.0 |
+
 ## Open items (see CLAUDE.md for the current list)
 - Bar style: in the faces' own language, or a neutral software strip (`round3b_bars.png`).
 - The family knob: Cry's alone, or Cry's body with Anbu's lit arc?

@@ -1,8 +1,8 @@
 // GENERATED from tokens/controls.tokens.json by tools/gen_controls.py. Do not edit.
-// controls v1.0.0. Distances in logical px at 100% host scale; values as fractions of the normalised range.
+// controls v1.0.1. Distances in logical px at 100% host scale; values as fractions of the normalised range.
 #pragma once
 namespace four::ui::controls {
-inline constexpr const char* kVersion = "1.0.0";
+inline constexpr const char* kVersion = "1.0.1";
 inline constexpr double kDragFullTravelPx = 250.0;
 inline constexpr double kFineFactor = 0.1;
 inline constexpr double kWheelPerNotch = 0.01;
