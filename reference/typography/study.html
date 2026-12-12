@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>4 panel typography study</title>
+<!-- Panel typography study (round 15). Same mock face, four candidate typefaces, three plates. Private study page.
+     The knobs are neutral placeholders: only the print is being compared. -->
+<style>
+@font-face{font-family:AN;font-weight:500;src:url(fonts/ArchivoNarrow-500.woff2)}@font-face{font-family:AN;font-weight:600;src:url(fonts/ArchivoNarrow-600.woff2)}@font-face{font-family:AN;font-weight:700;src:url(fonts/ArchivoNarrow-700.woff2)}
+@font-face{font-family:AR;font-weight:500;src:url(fonts/Archivo-500.woff2)}@font-face{font-family:AR;font-weight:600;src:url(fonts/Archivo-600.woff2)}@font-face{font-family:AR;font-weight:700;src:url(fonts/Archivo-700.woff2)}
+@font-face{font-family:BS;font-weight:500;src:url(fonts/BarlowSC-500.woff2)}@font-face{font-family:BS;font-weight:600;src:url(fonts/BarlowSC-600.woff2)}@font-face{font-family:BS;font-weight:700;src:url(fonts/BarlowSC-700.woff2)}
+@font-face{font-family:PS;font-weight:500;src:url(fonts/PlexSC-500.woff2)}@font-face{font-family:PS;font-weight:600;src:url(fonts/PlexSC-600.woff2)}@font-face{font-family:PS;font-weight:700;src:url(fonts/PlexSC-700.woff2)}
+body{margin:0;background:#18181a}
+.row{white-space:nowrap}
+.h{font:bold 16px sans-serif;color:#fff;padding:16px 18px 6px}
+.face{display:inline-block;vertical-align:top;width:520px;height:250px;position:relative;color:var(--ink);text-shadow:var(--ts);font-family:var(--ff);text-transform:uppercase}
+.sec{position:absolute;left:24px;right:24px;top:18px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:13px;letter-spacing:.18em}
+.sec::before,.sec::after{content:"";flex:1;height:1px;background:var(--ink);opacity:.5}
+.k{position:absolute;top:58px;width:120px;display:flex;flex-direction:column;align-items:center}
+.lab{font-weight:600;font-size:11.5px;letter-spacing:.12em;margin-bottom:8px}
+.knob{width:57px;height:57px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#3a3a3e,#111 70%);box-shadow:2px 3px 4px rgba(0,0,0,.45);position:relative}
+.knob::after{content:"";position:absolute;left:27px;top:6px;width:3px;height:18px;background:#e8e2d6;transform-origin:1.5px 22.5px;transform:rotate(var(--a))}
+.rng{display:flex;justify-content:space-between;width:96px;margin-top:6px;font-weight:500;font-size:9.5px;letter-spacing:.06em}
+.rng span{text-transform:none}
+.sw{position:absolute;left:24px;bottom:22px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:11.5px;letter-spacing:.12em}
+.sw i{display:inline-block;width:26px;height:12px;border-radius:6px;background:rgba(0,0,0,.45);box-shadow:inset 1px 1px 2px rgba(0,0,0,.6);position:relative}
+.sw i::after{content:"";position:absolute;right:1px;top:1px;width:10px;height:10px;border-radius:50%;background:#ddd}
+.note{position:absolute;right:24px;bottom:22px;font-weight:500;font-size:9.5px;letter-spacing:.06em;opacity:.8}
+</style></head><body><div id="root"></div>
+<script>
+const FACES = [['AN', 'T1  ARCHIVO NARROW (the top bar\'s typeface)'], ['AR', 'T2  ARCHIVO, normal width (same family as the bar, wider)'],
+               ['BS', 'T3  BARLOW SEMI CONDENSED (already in Anbu, Kural, Neethi)'], ['PS', 'T4  IBM PLEX SANS CONDENSED (sister of the preset-name font)']];
+const PLATES = [['#7a1c1c', '#ffffff', '0 1px 1px rgba(0,0,0,.35)'], ['#3d55c9', '#ffffff', '0 1px 1px rgba(0,0,0,.35)'], ['#e8edf1', '#111111', '0 1px 0 rgba(255,255,255,.4)']];
+const root = document.getElementById('root');
+for (const [ff, title] of FACES) {
+  const h = document.createElement('div'); h.className = 'h'; h.textContent = title; root.appendChild(h);
+  const row = document.createElement('div'); row.className = 'row';
+  for (const [plate, ink, ts] of PLATES) {
+    const f = document.createElement('div'); f.className = 'face'; f.style.cssText = `background:${plate};--ink:${ink};--ts:${ts};--ff:${ff}`;
+    f.innerHTML = `<div class="sec">Filter</div>
+      <div class="k" style="left:20px"><div class="lab">Frequency</div><div class="knob" style="--a:-40deg"></div><div class="rng"><span>20 Hz</span><span>20 kHz</span></div></div>
+      <div class="k" style="left:200px"><div class="lab">Resonance</div><div class="knob" style="--a:20deg"></div><div class="rng">MIN<span></span>MAX</div></div>
+      <div class="k" style="left:380px"><div class="lab">Drive</div><div class="knob" style="--a:90deg"></div><div class="rng">0<span></span>10</div></div>
+      <div class="sw">Hold <i></i> Follow</div><div class="note">Oversampling 4×</div>`;
+    row.appendChild(f);
+  }
+  root.appendChild(row);
+}
+document.fonts.ready.then(() => document.body.dataset.ready = '1');
+</script></body></html>

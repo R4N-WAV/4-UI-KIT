@@ -64,6 +64,8 @@ Status values: confirmed · proposed · rejected · unresolved. Appearance and b
 
 | 2026-12-12 | Readouts | "what if i dont want readouts in some plugins…" then "i think this exact thing about readouts shouldn't be standardized. each plugin should choose on its own." | Readouts are not a family rule: presence, timing and look are per product. The formatter and style studies stay as an optional toolkit. Typed entry no longer depends on a readout (Return on focus, or the host's type-in). | Family | Appearance + behaviour | confirmed | Supersedes the readout draft v0.1.0 and the 'value shown on hover' line of control behaviour v1.0.0 |
 
+| 2026-12-12 | Panel typography | (after comparing Soundtoys and UAD) "1. Soundtoys-style." | Functional print on every face (control labels, range labels, section headings) uses one shared typeface system; product wordmarks and display/screen text stay free per product. | Family | Appearance | confirmed (principle; typeface to choose) | Makes proposed P8 concrete |
+
 ## Open items (see CLAUDE.md for the current list)
 - Bar style: in the faces' own language, or a neutral software strip (`round3b_bars.png`).
 - The family knob: Cry's alone, or Cry's body with Anbu's lit arc?
