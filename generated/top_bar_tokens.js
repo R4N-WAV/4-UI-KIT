@@ -3,8 +3,8 @@ window.TOPBAR = {
  "$schema_note": "4 UI KIT top bar tokens. The ONLY source of values for the bar. Units: logical px at 100% host scale unless stated. Generated outputs: tools/gen_top_bar.py.",
  "component": "top_bar",
  "name": "Silkscreen",
- "version": "1.1.0",
- "status": "approved 2026-12-12 (T2). v1.1.0: BYPASS key, ink modes for light plates, Learn removed (owner, 2026-12-12)",
+ "version": "1.1.1",
+ "status": "approved 2026-12-12 (T2). v1.1.0: BYPASS key, ink modes for light plates, Learn removed (owner, 2026-12-12); v1.1.1: long preset names truncate with an ellipsis (found in the preset-menu study)",
  "geometry": {
   "barHeight": 40,
   "padX": 10,
@@ -168,5 +168,13 @@ window.TOPBAR = {
  "compact": {
   "preset": "fills the space left between the last key before it and the next item; never narrower than compactPresetMinWidth",
   "spacer": "collapsed"
+ },
+ "presetName": {
+  "overflow": "ellipsis at the end of the name",
+  "neverTruncated": [
+   "edited mark \" *\"",
+   "▼ arrow"
+  ],
+  "check": "reference/top_bar/fitcheck.js tests a long name at every width"
  }
 };

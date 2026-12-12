@@ -1,8 +1,8 @@
 // GENERATED from tokens/top_bar.tokens.json by tools/gen_top_bar.py. Do not edit.
-// top_bar Silkscreen v1.1.0. Units: logical px at 100% host scale.
+// top_bar Silkscreen v1.1.1. Units: logical px at 100% host scale.
 #pragma once
 namespace four::ui::topbar {
-inline constexpr const char* kVersion = "1.1.0";
+inline constexpr const char* kVersion = "1.1.1";
 inline constexpr float kBarHeight = 40.0f;
 inline constexpr float kPadX = 10.0f;
 inline constexpr float kItemGap = 6.0f;

@@ -1,8 +1,8 @@
-# 4 top bar — "Silkscreen" — build specification v1.1.0
+# 4 top bar — "Silkscreen" — build specification v1.1.1
 
 **Status:** approved 2026-12-12. The owner chose study T2 and said it must "always stay the exact same in every plugin."
 **v1.1.0 (same day, owner):** the power key is BYPASS; lighter plugins get a dark-ink version of the bar; Learn is removed.
-**Authoritative values:** `tokens/top_bar.tokens.json` (v1.1.0). This document explains them; it never overrides them.
+**Authoritative values:** `tokens/top_bar.tokens.json` (v1.1.1). This document explains them; it never overrides them.
 **Reference implementation:** `reference/top_bar/index.html`. It reads only the generated tokens. If a plugin differs from the reference, the plugin is wrong.
 **Generated constants:** `generated/TopBarTokens.h` (C++) and `generated/top_bar_tokens.js` (reference page), made by `tools/gen_top_bar.py`.
 
@@ -46,6 +46,7 @@ Every key, the preset window, the separators and the power LED are **parallelogr
 - Width = 25 % of the bar width, capped at 270 (`presetWidthFraction`, `presetMaxWidth`).
 - Compact mode: 22 % of the width, at least 120.
 - Inner padding 16. The ▼ sits at the right edge at 9 px, 70 % opacity.
+- **A long preset name truncates with "…"** at the end. The edited mark " *" and the ▼ are never truncated (v1.1.1). `fitcheck.js` tests a long name at every width.
 
 ## 3. Contents and order (fixed)
 `4 · PRODUCT NAME │ ◀ ▶ · [preset name ▼] · save · revert │ A B · Copy Paste ……… settings · ⋯ · BYPASS`

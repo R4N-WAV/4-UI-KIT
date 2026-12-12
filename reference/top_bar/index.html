@@ -94,8 +94,11 @@ function preset() {
   const pw = compact ? `flex:1 1 0;min-width:${G.compactPresetMinWidth}px` : `width:${Math.min(G.presetMaxWidth, W * G.presetWidthFraction)}px`;
   el.style.cssText = `height:${G.controlHeight}px;${pw};padding:0 ${G.presetPadX}px;justify-content:space-between`;
   const lab = document.createElement('span'); lab.className = 'lab';
-  lab.style.cssText = `width:100%;justify-content:space-between;font:${Y.preset.weight} ${Y.preset.size}px/1 "${Y.preset.family}";letter-spacing:${Y.preset.trackingEm}em;text-transform:none`;
-  lab.innerHTML = `<span>${(q.get('preset') || 'Default')}${q.get('edited') ? T.labels.presetEdited : ''}</span><span style="font-size:${Y.presetArrowSize}px;opacity:${Y.presetArrowOpacity}">${T.labels.presetArrow}</span>`;
+  lab.style.cssText = `width:100%;min-width:0;justify-content:flex-start;gap:0;font:${Y.preset.weight} ${Y.preset.size}px/1 "${Y.preset.family}";letter-spacing:${Y.preset.trackingEm}em;text-transform:none`;
+  // the name truncates with an ellipsis; the edited mark and the arrow never do
+  lab.innerHTML = `<span class="pname" style="flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${(q.get('preset') || 'Default')}</span>`
+    + `<span style="flex:none;white-space:pre">${q.get('edited') ? T.labels.presetEdited : ''}</span>`
+    + `<span style="flex:1"></span><span style="flex:none;margin-left:6px;font-size:${Y.presetArrowSize}px;opacity:${Y.presetArrowOpacity}">${T.labels.presetArrow}</span>`;
   el.appendChild(lab); return el;
 }
 
@@ -121,5 +124,8 @@ for (const id of T.order) {
   bar.appendChild(el);
 }
 document.fonts.ready.then(() => { frames.forEach(f => frame(...f)); document.body.dataset.ready = '1';
-  const last = bar.lastElementChild.getBoundingClientRect(); document.body.dataset.fits = (last.right <= W - G.padX + 0.5) ? '1' : '0'; });
+  const last = bar.lastElementChild.getBoundingClientRect(); const pr = bar.querySelector('[data-id=preset]'), nxt = pr && pr.nextElementSibling;
+  const presetOk = !pr || (pr.querySelector('.lab').getBoundingClientRect().right <= pr.getBoundingClientRect().right - G.presetPadX + 6.5
+    && (!nxt || pr.getBoundingClientRect().right <= nxt.getBoundingClientRect().left));
+  document.body.dataset.fits = (last.right <= W - G.padX + 0.5 && presetOk) ? '1' : '0'; });
 </script></body></html>
