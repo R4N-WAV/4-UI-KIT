@@ -9,12 +9,13 @@ This repo holds the **design system for every plugin made under the 4** (R4N's b
 | Brand, logo, names | `rules/BRAND.md` | confirmed |
 | **Top bar** (identical in every plugin) | `rules/TOP_BAR_SPEC.md`; values in `tokens/top_bar.tokens.json` | confirmed v1.1.1 |
 | **Preset menu** ("Browser sheet", opens from the bar) | `rules/PRESET_MENU_SPEC.md`; values in `tokens/preset_menu.tokens.json` | confirmed v1.0.0 (two small items proposed) |
+| Control behaviour (drag, fine, reset, wheel, keys, typed entry) | `rules/CONTROL_BEHAVIOUR_SPEC.md`; values in `tokens/controls.tokens.json` | draft v0.1.0, owner questions §9 |
 | **Rendering and lighting** ("4 Studio", rig L1) | `rules/RENDERING_GUIDE.md`; values in `tokens/render.tokens.json` | confirmed v1.0.0 |
 | Product facts and the owner's preferences | `products/PRODUCT_NOTES.md` | per product |
 | Every decision, in the owner's words | `review/DECISION_LOG.md` | log |
 
 - **Token files are the only source of numbers.** Docs explain them and never override them.
-- Generated code (`generated/`) comes from tokens via `tools/gen_top_bar.py` and `tools/gen_preset_menu.py`. Never edit it by hand.
+- Generated code (`generated/`) comes from tokens via `tools/gen_top_bar.py`, `tools/gen_preset_menu.py` and `tools/gen_controls.py`. Never edit it by hand.
 
 ## Rules for a session that works on this kit or on a plugin
 1. **Read the decision log first.** Don't ask the owner again about anything marked confirmed. Silence is never approval: proposed stays proposed.
@@ -61,6 +62,14 @@ node reference/preset_menu/render.js
 Renders the reference menu (arrow-key audition, search, light plugin, small and large windows) to `reference/preset_menu/out/`.
 
 ```bash
+python3 tools/gen_controls.py
+```
+```bash
+node reference/controls/behaviour_test.js
+```
+Regenerates the control-behaviour constants, then operates the reference controls and checks 23 rules. Must print `PASS`.
+
+```bash
 node reference/top_bar/render.js
 ```
 Renders the bar's states, ink modes and scales to `reference/top_bar/out/`. The product shots need private captures.
@@ -91,6 +100,7 @@ Requirements: python3 with numpy, scipy and pillow; g++ (C++17); node with Playw
 6. **Verify** at 100/125/150/200 % and in FL Studio on Windows when possible, and log what was and wasn't tested.
 
 ## Open items (owner has not decided)
+- Control behaviour: drag speed, reset gestures, typed entry, centre detent (`CONTROL_BEHAVIOUR_SPEC.md` §9).
 - Preset menu: the proposed unsaved-edits row and Esc / click-outside behaviour (`PRESET_MENU_SPEC.md` §8).
 - Whether and how the 4 is also stamped on the face (`BRAND.md` B8).
 - Proposed principles P6–P8.

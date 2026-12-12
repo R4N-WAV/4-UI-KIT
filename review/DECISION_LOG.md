@@ -58,6 +58,8 @@ Status values: confirmed · proposed · rejected · unresolved. Appearance and b
 | 2026-12-12 | Preset menu actions | "the first ones you mentioned." | Save as…, Rename, Delete, Show folder. No import/export, default or sort. | Family | Behaviour | confirmed | – |
 | 2026-12-12 | Preset audition | "arrow keys should load presets without closing the menu. a single click should load presets and close menu as usual." | Arrow keys load immediately and keep the menu open; a single click loads and closes. | Family | Behaviour | confirmed | – |
 
+| 2026-12-12 | Next specs | "do control behaviour, readouts and panel typography next. one by one." | Order: control behaviour → readouts → panel typography. | Kit | – | confirmed | – |
+
 ## Open items (see CLAUDE.md for the current list)
 - Bar style: in the faces' own language, or a neutral software strip (`round3b_bars.png`).
 - The family knob: Cry's alone, or Cry's body with Anbu's lit arc?
