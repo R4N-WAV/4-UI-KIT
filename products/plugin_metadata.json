@@ -1,0 +1,28 @@
+{
+  "$schema_note": "Per-plugin metadata that DAWs read to name, group and sort plugins. Vendor and codes come from tokens/brand.json. Generated into CMake args (JUCE) and C++ headers (VST3 SDK) by tools/gen_metadata.py; checked against product repos by tools/check_metadata.py.",
+  "version": "1.0.0",
+  "status": "categories proposed 2026-12-12 from each product's function and current settings; 'confirm' marks a choice the product session should confirm with the owner",
+
+  "vst3SubcategoryVocabulary": ["Fx", "Instrument", "Analyzer", "Delay", "Distortion", "Drum", "Dynamics", "EQ", "External", "Filter", "Generator", "Mastering", "Modulation", "Network", "Piano", "Pitch Shift", "Restoration", "Reverb", "Sampler", "Spatial", "Surround", "Synth", "Tools", "Up-Downmix", "Mono", "Stereo"],
+  "clapFeatureVocabulary": ["instrument", "audio-effect", "note-effect", "analyzer", "synthesizer", "sampler", "drum", "drum-machine", "filter", "phaser", "equalizer", "de-esser", "phase-vocoder", "granular", "frequency-shifter", "pitch-shifter", "distortion", "transient-shaper", "compressor", "expander", "gate", "limiter", "flanger", "chorus", "delay", "reverb", "tremolo", "glitch", "utility", "pitch-correction", "restoration", "multi-effects", "mixing", "mastering", "mono", "stereo", "surround", "ambisonic"],
+
+  "products": {
+    "Anbu":    { "code": "Anb1", "kind": "effect", "vst3": ["Fx", "Dynamics"],           "au": "aufx", "clap": ["audio-effect", "compressor", "limiter", "mixing"], "midiIn": false, "flStudio": "Effects", "note": "vocal leveller / compressor" },
+    "Cry":     { "code": "CrY1", "kind": "effect", "vst3": ["Fx", "Pitch Shift"],        "au": "aufx", "clap": ["audio-effect", "pitch-shifter"], "midiIn": false, "flStudio": "Effects", "note": "automation-driven pitch shifter; code proposed (today: own FUIDs)" },
+    "X":       { "code": "XBss", "kind": "instrument", "vst3": ["Instrument", "Synth"],  "au": "aumu", "clap": ["instrument", "synthesizer"], "midiIn": true, "flStudio": "Generators", "note": "bass instrument" },
+    "MQ-5":    { "code": "MQ51", "kind": "effect", "vst3": ["Fx", "EQ", "Dynamics"],     "au": "aufx", "clap": ["audio-effect", "equalizer", "compressor", "mixing"], "midiIn": false, "flStudio": "Effects", "note": "multiband EQ / dynamics; adds Dynamics (today Fx|EQ); code proposed (today: own CIDs)" },
+    "IH1":     { "code": "Ih1x", "kind": "effect", "vst3": ["Fx", "Modulation", "Delay", "Reverb"], "au": "aufx", "clap": ["audio-effect", "multi-effects", "granular", "delay", "reverb"], "midiIn": true, "flStudio": "Effects", "note": "creative effect chain; today only Fx (confirm)" },
+    "Neethi":  { "code": "Nee1", "kind": "effect", "vst3": ["Fx", "EQ", "Mastering"],    "au": "aufx", "clap": ["audio-effect", "equalizer", "mastering"], "midiIn": false, "flStudio": "Effects", "note": "tonal balance / matching EQ" },
+    "Kural":   { "code": "Krl1", "kind": "effect", "vst3": ["Fx", "Pitch Shift"],        "au": "aumf", "clap": ["audio-effect", "pitch-correction", "pitch-shifter"], "midiIn": true, "flStudio": "Effects", "note": "vocal tuning + harmony; takes MIDI, so AU music effect (aumf)" },
+    "Isai":    { "code": "Isa1", "kind": "instrument", "vst3": ["Instrument", "Synth"],  "au": "aumu", "clap": ["instrument", "synthesizer"], "midiIn": true, "flStudio": "Generators", "note": "synth" },
+    "Thudi":   { "code": "Thdi", "kind": "instrument", "vst3": ["Instrument", "Drum", "Synth"], "au": "aumu", "clap": ["instrument", "drum-machine", "synthesizer"], "midiIn": true, "flStudio": "Generators", "note": "drum synth" },
+    "Atelier": { "code": "Atlr", "kind": "effect", "vst3": ["Fx", "Analyzer", "Tools"],  "au": "aufx", "clap": ["audio-effect", "analyzer", "utility"], "midiIn": false, "flStudio": "Effects", "note": "internal workbench (adds Tools)" }
+  },
+
+  "daws": {
+    "FL Studio": "Places a plugin under Generators (instruments) or Effects from its VST3 class/category (Instrument vs Fx) and shows the vendor name from the factory info. Finer grouping by VST3 subcategory in FL's Plugin Manager/database: to verify on Windows.",
+    "Ableton Live": "Plug-Ins browser groups by vendor (VST3 vendor / AU manufacturer name).",
+    "Bitwig / Studio One / Cubase / Reaper": "Use VST3 subcategories (and CLAP features in Bitwig/Reaper) for category browsing.",
+    "Logic (AU)": "Groups by AU manufacturer name and AU type (aufx effect, aumf MIDI-controlled effect, aumu instrument)."
+  }
+}

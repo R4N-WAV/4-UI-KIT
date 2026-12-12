@@ -27,4 +27,4 @@ Product-specific preferences live in `products/PRODUCT_NOTES.md`, not here.
 | P7 | **State is readable without colour alone:** every on/off or mode state also changes shape, position, light or text. | proposed |
 | P8 | **One panel typeface system, shipped with every plugin:** Archivo Expanded for all functional print on faces, stepping to Archivo / Archivo Narrow only when space is tight; the top bar uses Archivo Narrow. Wordmarks, screens and readouts are free. See `PANEL_TYPOGRAPHY_SPEC.md`. Never a system font. | confirmed |
 | P9 | **Dense tools** may follow MQ-5's proportions as a model: a header, one large display, a row of identical modules. | confirmed as a reference, not a template |
-| P10 | **Identity codes never change:** parameter IDs, ranges, defaults, saved state, manufacturer and plugin codes stay as they are through any redesign. | confirmed |
+| P10 | **No backward compatibility with the R4N versions** (owner, 2026-12-12): parameter IDs, codes, paths and state may change in the 4 Audio versions. Within the 4 Audio versions, once released, IDs and codes stay stable. | confirmed |

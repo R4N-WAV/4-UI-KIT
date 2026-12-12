@@ -1,0 +1,29 @@
+{
+  "$schema_note": "The ONE place the maker's name lives. Every plugin, installer, preset path and About screen reads it (via tools/gen_metadata.py). Renaming the maker = editing this file. The logo is referenced by a stable asset key, never by the name.",
+  "version": "1.0.0",
+  "status": "vendor confirmed by the owner 2026-12-12 (\"make sure that the vendor is 4 Audio\"); manufacturerCode proposed, owner to confirm",
+
+  "vendorName": "4 Audio",
+  "vendorSpoken": "Four Audio",
+  "vendorFolder": "4 Audio",
+  "vendorUrl": "",
+  "vendorEmail": "",
+  "bundleIdPrefix": "com.fouraudio",
+  "copyright": "© 4 Audio",
+  "logoAssetKey": "brand.mark.4",
+
+  "manufacturerCode": {
+    "value": "FrAu",
+    "status": "proposed: one code for every plugin (today: R4Nx, R4Nw, R4nW, R4Nn, XAud). 4 characters, at least one capital (Apple's rule for AU). Once released it never changes.",
+    "approved": false
+  },
+
+  "paths": {
+    "windowsProgramFiles": "{commonpf64}\\4 Audio\\{product}",
+    "userPresets": "Documents/4 Audio/{product}/Presets",
+    "userSettings": "{appdata}/4 Audio/{product}",
+    "vst3": "standard VST3 folder (Common Files\\VST3), bundle named after the product"
+  },
+
+  "compatibility": "none required: the 4 Audio versions replace the R4N versions (owner 2026-12-12)"
+}

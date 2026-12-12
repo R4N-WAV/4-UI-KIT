@@ -13,6 +13,7 @@ This repo holds the **design system for every plugin made under the 4** (R4N's b
 | Readouts | `rules/READOUT_SPEC.md` | **not a family rule**: each product decides; optional formatter and style ideas |
 | **Panel typography** (all functional print on faces) | `rules/PANEL_TYPOGRAPHY_SPEC.md`; values in `tokens/typography.tokens.json` | confirmed v1.0.0 (typeface by delegation) |
 | **Rendering and lighting** ("4 Studio", rig L1), incl. **all face text is print in the render** (faces only; not the bar or menu) | `rules/RENDERING_GUIDE.md`; values in `tokens/render.tokens.json` | confirmed v1.1.0 |
+| **Vendor, codes, DAW categories** | `products/METADATA.md`; values in `tokens/brand.json` + `products/plugin_metadata.json` | confirmed v1.0.0 (manufacturer code proposed) |
 | Product facts and the owner's preferences | `products/PRODUCT_NOTES.md` | per product |
 | Every decision, in the owner's words | `review/DECISION_LOG.md` | log |
 
@@ -21,7 +22,7 @@ This repo holds the **design system for every plugin made under the 4** (R4N's b
 
 ## Rules for a session that works on this kit or on a plugin
 1. **Read the decision log first.** Don't ask the owner again about anything marked confirmed. Silence is never approval: proposed stays proposed.
-2. **One plugin at a time.** Read-only inspection of product repos unless the owner authorises edits to that repo. Preserve parameter IDs, ranges, defaults, saved state and manufacturer/plugin codes.
+2. **One plugin at a time.** Read-only inspection of product repos unless the owner authorises edits to that repo. No backward compatibility with the R4N versions is needed (P10); within the 4 Audio versions, keep IDs stable once released.
 3. **Never redraw the 4.** Colour versions come only from `tools/make_mark_variants.py`.
 4. **Exceptions** to a family rule need the owner's explicit approval, logged with reason and scope (rendering guide §10). A plugin never carries a silent exception.
 5. **Report honestly:** a browser or Linux render is not an FL Studio or Windows test. Say which one you ran.
@@ -85,6 +86,14 @@ node reference/typography/fitcheck.js
 Regenerates the panel-typography constants, then checks the width ladder (Archivo Expanded → Archivo → Archivo Narrow) and that no label overflows its slot. Must print `PASS`.
 
 ```bash
+python3 tools/gen_metadata.py
+```
+```bash
+python3 tools/check_metadata.py --all <dir with the product repos>
+```
+Generates each plugin's vendor/category build settings, then lists what each product repo still has to change.
+
+```bash
 node reference/top_bar/render.js
 ```
 Renders the bar's states, ink modes and scales to `reference/top_bar/out/`. The product shots need private captures.
@@ -108,6 +117,7 @@ Requirements: python3 with numpy, scipy and pillow; g++ (C++17); node with Playw
 
 ## How to redesign a plugin with this kit (checklist)
 1. Read `products/PRODUCT_NOTES.md` for the product: what the owner wants kept, known issues, which branch is current.
+   Apply `generated/metadata/<Product>.cmake` (or `.h`) and run `tools/check_metadata.py` until it prints `OK`: vendor 4 Audio, categories, paths.
 2. **Top bar:**
    - Build the bar from `generated/TopBarTokens.h` (C++) following `TOP_BAR_SPEC.md`: order, cut, states, compact mode, BYPASS, ink mode.
    - Remove preset/bypass controls from the face (P6: ask first).
@@ -125,6 +135,8 @@ Requirements: python3 with numpy, scipy and pillow; g++ (C++17); node with Playw
 6. **Verify** at 100/125/150/200 % and in FL Studio on Windows when possible, and log what was and wasn't tested.
 
 ## Open items (owner has not decided)
+- The single 4 Audio manufacturer code (proposed `FrAu`, `tokens/brand.json`).
+- IH1's DAW category (`products/METADATA.md`).
 - Preset menu: the proposed unsaved-edits row and Esc / click-outside behaviour (`PRESET_MENU_SPEC.md` §8).
 - Whether and how the 4 is also stamped on the face (`BRAND.md` B8).
 - Proposed principles P6–P7.

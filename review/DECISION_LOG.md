@@ -72,6 +72,11 @@ Status values: confirmed · proposed · rejected · unresolved. Appearance and b
 
 | 2026-12-12 | Bar vs face rules | "no the top bar has to always remain seperate from the face rules. that can remain exactly as we already agreed upon." | The top bar (and its preset menu) are exempt from all face rules, including the print rule; they stay exactly as specified. | Family | Appearance | confirmed | Reverts the bar part of the print-rule entry above |
 
+| 2026-12-12 | Next work | "Lets do 6, 7, 8, and somewhat 10." | Blender light panel, face check tool, shared JUCE code for bar + menu, and plugin metadata. | Kit | – | confirmed | – |
+| 2026-12-12 | Vendor | "make sure that the vendor is 4 Audio." | Vendor name in every plugin, installer and DAW listing is 4 Audio. | Family | – | confirmed | BRAND N1 'provisional' → vendor confirmed |
+| 2026-12-12 | Categories | "make sure that each plugin is categorized so that they appear where they belong in the different DAW's sorting algorithms. E.g. FL Studio." | Each plugin declares correct VST3 subcategories, instrument/effect type, AU type and CLAP features from one metadata file. | Family | Behaviour | confirmed | – |
+| 2026-12-12 | No backward compatibility | "stop caring about previous projects and user presets and this and that. when we are finished with everything i plan to clean up everything so that the old R4N versions gets replaced by the 4 audio ones." | The 4 Audio versions replace R4N cleanly: vendor folders, preset paths, bundle IDs and installers may all change; old projects/presets need not load. Codes may be unified (owner to confirm the code). | Family | – | confirmed | Supersedes P10 / BRAND N2 compatibility clauses |
+
 ## Open items (see CLAUDE.md for the current list)
 - Bar style: in the faces' own language, or a neutral software strip (`round3b_bars.png`).
 - The family knob: Cry's alone, or Cry's body with Anbu's lit arc?

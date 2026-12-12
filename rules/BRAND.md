@@ -32,8 +32,8 @@ python3 -I tools/make_mark_variants.py assets/private/4_master.png reference/top
 ## Names
 | # | Rule | Status |
 |---|---|---|
-| N1 | **4 Audio** (spoken "Four Audio") is a **provisional** company name, used only in design studies and About screens. | confirmed (provisional) |
-| N2 | The provisional name never appears in namespaces, build targets, preset paths, product IDs or plugin codes. Manufacturer codes and plugin IDs never change. | confirmed |
+| N1 | **4 Audio** (spoken "Four Audio") is the **vendor name** of every plugin, installer and DAW listing (owner, 2026-12-12). It lives only in `tokens/brand.json`. | confirmed |
+| N2 | No backward compatibility with the R4N versions is needed: the 4 Audio versions replace them (owner, 2026-12-12). Vendor folders, preset paths and bundle IDs follow `tokens/brand.json`. A single manufacturer code is proposed there (owner to confirm). Code namespaces and build targets never hard-code the name. | confirmed |
 | N3 | The repository is **4 UI KIT**. | confirmed |
 | N4 | Each product's name gets its own space and never merges into the 4. In the top bar it is set in the bar's type. On the face, each product keeps its own wordmark (e.g. Tamil marks, Cry's stencil). | confirmed |
 
