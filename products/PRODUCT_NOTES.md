@@ -10,7 +10,7 @@ These are facts and the owner's confirmed preferences per product, collected dur
 |---|---|---|---|---|
 | Anbu | R4N-WAV/anbu | clever-knuth → e57fd34 | JUCE 8.0.8, pre-rendered bitmaps (`tools/hw`, own height-field renderer) | its renderer is the basis of `tools/light_panel` |
 | Cry | R4N-WAV/cry-vst | hopeful-planck → 08a6bbb (v1.6.0) | VST3 SDK + VSTGUI, Blender 4.2 assets | two version lines: default branch admiring-wright is v1.0.0 |
-| X | R4N-WAV/xbass | clever-knuth → e7ded83 | JUCE 9.0.6, Blender 3D unit | X's 3D cabinet is not frontal: needs an exception or a redesign (rendering guide §1, §9) |
+| X | R4N-WAV/xbass | clever-knuth → e7ded83 | JUCE 9.0.6, Blender 3D unit | X's 3D cabinet is not frontal: needs an exception or a redesign (rendering guide §1, §10) |
 | MQ-5 | R4N-WAV/MQ-5 | elegant-pasteur → fa737a0 (0.3.0-beta.2) | VST3 SDK, native Win32/GDI+ editor, Blender assets | default branch is v0.1.x |
 | IH1 | R4N-WAV/ih1 | clever-knuth → bad885d | JUCE 9.0.5, OpenGL | |
 | Neethi | R4N-WAV/Neethi (private) | clever-knuth → 5e73ba9 | JUCE 8.0.8, vector | |
@@ -19,6 +19,7 @@ These are facts and the owner's confirmed preferences per product, collected dur
 | Thudi | R4N-WAV/thudi | clever-knuth → f05e26f | JUCE 8.0.4, Blender assets, live LCD | |
 | Atelier | R4N-WAV/Sonic-Lab | clever-knuth → 7fd3cbb | JUCE 8.0.9, vector | internal workbench; light UI → dark-ink top bar |
 
+- **Print rule (2026-12-12):** Neethi, Kural, IH1 and Atelier draw their faces as vector graphics today, and Isai's labels are live text. Under `RENDERING_GUIDE.md` §7 their face text must become print in a rendered face (static) or go through print-response maps (changing). Plan for a render pipeline in those sessions.
 - The baseline audit PDFs are on each repo's `claude/blissful-fermat-h1ueeg` branch under `audit/2026-12-baseline/`.
 - **No product has been tested in FL Studio by these sessions.**
 

@@ -12,7 +12,7 @@ This repo holds the **design system for every plugin made under the 4** (R4N's b
 | Control behaviour (drag, fine, reset, wheel, keys, typed entry) | `rules/CONTROL_BEHAVIOUR_SPEC.md`; values in `tokens/controls.tokens.json` | confirmed v1.0.0 (by delegation; retune after first FL test) |
 | Readouts | `rules/READOUT_SPEC.md` | **not a family rule**: each product decides; optional formatter and style ideas |
 | **Panel typography** (all functional print on faces) | `rules/PANEL_TYPOGRAPHY_SPEC.md`; values in `tokens/typography.tokens.json` | confirmed v1.0.0 (typeface by delegation) |
-| **Rendering and lighting** ("4 Studio", rig L1) | `rules/RENDERING_GUIDE.md`; values in `tokens/render.tokens.json` | confirmed v1.0.0 |
+| **Rendering and lighting** ("4 Studio", rig L1), incl. **all face text is print in the render** | `rules/RENDERING_GUIDE.md`; values in `tokens/render.tokens.json` | confirmed v1.1.0 |
 | Product facts and the owner's preferences | `products/PRODUCT_NOTES.md` | per product |
 | Every decision, in the owner's words | `review/DECISION_LOG.md` | log |
 
@@ -23,7 +23,7 @@ This repo holds the **design system for every plugin made under the 4** (R4N's b
 1. **Read the decision log first.** Don't ask the owner again about anything marked confirmed. Silence is never approval: proposed stays proposed.
 2. **One plugin at a time.** Read-only inspection of product repos unless the owner authorises edits to that repo. Preserve parameter IDs, ranges, defaults, saved state and manufacturer/plugin codes.
 3. **Never redraw the 4.** Colour versions come only from `tools/make_mark_variants.py`.
-4. **Exceptions** to a family rule need the owner's explicit approval, logged with reason and scope (rendering guide §9). A plugin never carries a silent exception.
+4. **Exceptions** to a family rule need the owner's explicit approval, logged with reason and scope (rendering guide §10). A plugin never carries a silent exception.
 5. **Report honestly:** a browser or Linux render is not an FL Studio or Windows test. Say which one you ran.
 6. **Private material stays out of git:**
    - product screenshots: `review/originals`, `review/baseline`, `review/project_captures`
@@ -99,6 +99,11 @@ tools/light_panel/run.sh
 ```
 Builds the renderer, renders the 4 light test panel in rig L1 and checks it against `reference/light_panel/`. Must print `PASS`.
 
+```bash
+python3 tools/light_panel/print_check.py
+```
+Proves the print layer: text composited through the print-response maps matches text baked into the render. Must print `PASS`.
+
 Requirements: python3 with numpy, scipy and pillow; g++ (C++17); node with Playwright (Chromium).
 
 ## How to redesign a plugin with this kit (checklist)
@@ -111,7 +116,8 @@ Requirements: python3 with numpy, scipy and pillow; g++ (C++17); node with Playw
 4. **Rendering:** render the face in the 4 Studio rig.
    - Pass the light test panel with that pipeline first; a Blender pipeline needs a scene that builds the same panel.
    - Declare the product's wear level (0, 1 or 2).
-5. **Live-drawn parts** follow the same light (rendering guide §7).
+   - **All face text is printed in the render** (labels, headings, scales, wordmark, the bar's fixed lettering). Changing text (preset name, on-states) goes through the print-response maps D and S. No text typed on top of the face (rendering guide §7).
+5. **Live-drawn parts** (meters, needles, lamps) follow the same light (rendering guide §8).
    **Controls** behave per `CONTROL_BEHAVIOUR_SPEC.md`, built from `generated/ControlTokens.h`.
    **Panel print** (headings, control/range/switch labels, notes) follows `PANEL_TYPOGRAPHY_SPEC.md`, built from `generated/TypographyTokens.h`; wordmarks and screens stay free.
    **Readouts** are the product's own choice (the optional toolkit is in `READOUT_SPEC.md`); record the choice in `PRODUCT_NOTES.md`.

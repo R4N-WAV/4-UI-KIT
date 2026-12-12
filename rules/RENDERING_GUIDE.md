@@ -1,4 +1,4 @@
-# 4 rendering and lighting guide — "4 Studio" v1.0.0
+# 4 rendering and lighting guide — "4 Studio" v1.1.0
 
 **Status:** approved 2026-12-12. The owner chose rig **L1 Studio 45** and decided that **each product picks its own wear level**.
 **Authoritative values:** `tokens/render.tokens.json`. This guide explains them and never overrides them.
@@ -19,7 +19,7 @@ This guide covers rendered faces (Blender, the height-field renderer, any future
 | Physical scale | **4 px = 1 mm at 100 %** host scale. Parts are modelled at their real size |
 | Render | at 2× (8 px/mm), supersampled 2×, delivered at **1× and 2×** (add 3× only if a host needs it) |
 
-A product that wants a non-frontal view needs an approved exception (section 9).
+A product that wants a non-frontal view needs an approved exception (section 10).
 
 ## 2. Light: rig L1 "Studio 45"
 | Light | Setting |
@@ -68,13 +68,32 @@ A product that wants a non-frontal view needs an approved exception (section 9).
 - **Lamps and LEDs:** one amber family (lamp #FFB341, top-bar LED #FFB347). Light spills onto the plate as two Gaussians, 2.2 mm and 7 mm.
 - **Displays behind glass** glow faintly. They may light their own bezel, never the whole panel.
 
-## 7. Live-drawn UI
-Everything drawn at run time (the top bar, LCDs, meters, vector controls) obeys the same light:
+## 7. Print: all face text is part of the render (v1.1.0)
+**Owner's rule (2026-12-12):** "any UI text on the face of the plugin HAS to be apart of the 3d render and not some 2d thing typed on top. it has to look like it was actually printed on top."
+
+| Kind | Examples | How it is made |
+|---|---|---|
+| **Static print** | labels, headings, scales, range labels, notes, the product wordmark, the top bar's fixed lettering, outlines, the 4 and its rule | **printed in the 3D render** as ink on the plate (0.005 mm ink, roughness 0.42, takes the plate's grain and the product's wear, registration within 0.05 mm) |
+| **Changing print** | the preset name, A/B and BYPASS "on" stamps, hover and focus fills | drawn at run time **through the face's print-response maps**, so it takes exactly the same light, fall-off and sheen as baked ink |
+| **Displays** | LCDs, lit value windows, screens | physical displays **behind glass**: emissive, under the glass, never floating on the plate |
+
+**Print-response maps:** each face ships two maps per delivered scale, rendered from the bare plate with two flat test colours:
+- **D**, diffuse light: the key light, fall-off and ambient occlusion
+- **S**, sheen: the specular part, the same for any ink colour
+
+Changing ink is drawn as `inkColour × D + S`.
+
+**Proven** (`tools/light_panel/print_check.py`): text composited this way matches text baked into the render within mean ΔE2000 0.24–0.46 on red, blue and light plates, against a limit of 3.0. The first attempt (one light map) failed at 3–8, which is why there are two maps.
+
+**Forbidden:** vector or system text drawn on top of a face, text with no lighting, text that ignores the plate's grain, fall-off or wear.
+
+## 8. Live-drawn parts (non-text)
+Anything else drawn at run time (meters, moving needles, glowing lamps) follows the same light:
 - highlights on upper-left edges
 - shadow offsets to the lower right (1 px at 100 %)
-- nothing that contradicts the rendered face (no top-down glow, no light from the right)
+- nothing that contradicts the rendered face
 
-## 8. The light test panel (calibration)
+## 9. The light test panel (calibration)
 **The panel holds one of every surface type a face uses:**
 - a knurled knob with a lit light ring
 - a faceted knob
@@ -93,10 +112,10 @@ The knobs on it are **test objects, not standard parts**: each product still des
 
 **Tested:** the L1 reference passes. Renders of the same panel under the rejected rigs L3 and L4 fail (L3: GREY 18 = 137, ΔE up to 8; L4: GREY 18 = 106).
 
-## 9. Exceptions
+## 10. Exceptions
 A product may break a rule only with the owner's explicit approval, recorded in `review/DECISION_LOG.md` with the reason and scope. The rule then names the exception. There are no silent exceptions.
 
-## 10. Changing this guide
+## 11. Changing this guide
 1. Change `tokens/render.tokens.json` and bump its version.
 2. Re-render with `tools/light_panel/run.sh`.
 3. If the owner approves the new look: `python3 tools/light_panel/compare.py tools/light_panel/out/light_panel.png --write-reference`, and replace `reference/light_panel/light_panel_L1.png`.

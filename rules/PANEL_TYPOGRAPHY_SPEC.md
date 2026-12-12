@@ -64,5 +64,5 @@ Print uses the product's panel ink and must reach **4.5 : 1** contrast against t
 
 ## 6. In a plugin
 - Fonts ship inside the plugin: Archivo in its Expanded, normal and Narrow widths, weights 500–700, SIL Open Font License (fetched by `tools/fetch_fonts.sh`). Never a system font.
-- Rendered faces (Blender, the height-field renderer) print labels with the same tokens: same font, size, tracking and colour, so rendered and live-drawn text match.
+- **All panel print is part of the 3D render** (owner's rule; `RENDERING_GUIDE.md` §7): labels are printed as ink in the render with these tokens, never typed on top of the face. Text that changes at run time goes through the face's print-response maps.
 - Size and tracking scale with the host scale.
