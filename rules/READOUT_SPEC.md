@@ -15,7 +15,7 @@ A product session that adopts them should say so in `products/PRODUCT_NOTES.md`.
 
 **Values:** `tokens/readouts.tokens.json` → `generated/readouts_tokens.js` via `tools/gen_readouts.py`.
 **Reference:**
-- `reference/readouts/format.js`, the formatter every plugin's readouts must match
+- `reference/readouts/format.js`, the optional formatter (a product that adopts it matches it exactly)
 - `reference/readouts/format_test.js`, 44 checks; must print `PASS`
 - the style study `reference/readouts/style_study.html` (images: `review/round14_readout_styles.png`)
 
