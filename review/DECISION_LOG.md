@@ -53,6 +53,11 @@ Status values: confirmed · proposed · rejected · unresolved. Appearance and b
 
 | 2026-12-12 | Preset menu | "Preset menu" → (after M1/M2/M3 study) "M2 is beautiful." | The preset menu is M2 "Browser sheet": search, source tabs, category column, two-column preset list, footer actions, on dark smoked glass in the bar's type, ink and 75° cut. | Family | Appearance | confirmed (direction) | M1, M3 not chosen |
 
+| 2026-12-12 | Preset menu size | "make it proportionally okay for small plugins. it cannot extend past the edge." | The sheet always stays inside the plugin window and scales to it (max 960 x 420; min window 580 x 240 still shows 3 rows). | Family | Appearance | confirmed | Replaces the proposed detached window |
+| 2026-12-12 | Preset menu surface | "idk, make it contextually correct." | The menu follows the bar's ink mode: dark glass + white ink on dark plugins, light frosted glass + black ink on light plugins. | Family | Appearance | confirmed (delegated) | – |
+| 2026-12-12 | Preset menu actions | "the first ones you mentioned." | Save as…, Rename, Delete, Show folder. No import/export, default or sort. | Family | Behaviour | confirmed | – |
+| 2026-12-12 | Preset audition | "arrow keys should load presets without closing the menu. a single click should load presets and close menu as usual." | Arrow keys load immediately and keep the menu open; a single click loads and closes. | Family | Behaviour | confirmed | – |
+
 ## Open items (see CLAUDE.md for the current list)
 - Bar style: in the faces' own language, or a neutral software strip (`round3b_bars.png`).
 - The family knob: Cry's alone, or Cry's body with Anbu's lit arc?

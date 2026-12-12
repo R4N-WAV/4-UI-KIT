@@ -8,13 +8,13 @@ This repo holds the **design system for every plugin made under the 4** (R4N's b
 | Family principles | `rules/DESIGN_PRINCIPLES.md` | confirmed / proposed per line |
 | Brand, logo, names | `rules/BRAND.md` | confirmed |
 | **Top bar** (identical in every plugin) | `rules/TOP_BAR_SPEC.md`; values in `tokens/top_bar.tokens.json` | confirmed v1.1.1 |
-| **Preset menu** ("Browser sheet", opens from the bar) | `rules/PRESET_MENU_SPEC.md`; values in `tokens/preset_menu.tokens.json` | direction confirmed, details §8 open (v0.1.0) |
+| **Preset menu** ("Browser sheet", opens from the bar) | `rules/PRESET_MENU_SPEC.md`; values in `tokens/preset_menu.tokens.json` | confirmed v1.0.0 (two small items proposed) |
 | **Rendering and lighting** ("4 Studio", rig L1) | `rules/RENDERING_GUIDE.md`; values in `tokens/render.tokens.json` | confirmed v1.0.0 |
 | Product facts and the owner's preferences | `products/PRODUCT_NOTES.md` | per product |
 | Every decision, in the owner's words | `review/DECISION_LOG.md` | log |
 
 - **Token files are the only source of numbers.** Docs explain them and never override them.
-- Generated code (`generated/`) comes from tokens via `tools/gen_top_bar.py`. Never edit it by hand.
+- Generated code (`generated/`) comes from tokens via `tools/gen_top_bar.py` and `tools/gen_preset_menu.py`. Never edit it by hand.
 
 ## Rules for a session that works on this kit or on a plugin
 1. **Read the decision log first.** Don't ask the owner again about anything marked confirmed. Silence is never approval: proposed stays proposed.
@@ -46,6 +46,21 @@ node reference/top_bar/fitcheck.js
 Must print `all fit`: 10 product names × 6 widths × 2 ink modes.
 
 ```bash
+python3 tools/gen_preset_menu.py
+```
+Checks the preset-menu tokens (including that the smallest window still fits) and regenerates `generated/preset_menu_tokens.js` and `generated/PresetMenuTokens.h`.
+
+```bash
+node reference/preset_menu/fitcheck.js
+```
+Must print `all fit`: the menu stays inside 7 window sizes, from 580 × 240 to 1600 × 1000, in both ink modes.
+
+```bash
+node reference/preset_menu/render.js
+```
+Renders the reference menu (arrow-key audition, search, light plugin, small and large windows) to `reference/preset_menu/out/`.
+
+```bash
 node reference/top_bar/render.js
 ```
 Renders the bar's states, ink modes and scales to `reference/top_bar/out/`. The product shots need private captures.
@@ -67,6 +82,7 @@ Requirements: python3 with numpy, scipy and pillow; g++ (C++17); node with Playw
 2. **Top bar:**
    - Build the bar from `generated/TopBarTokens.h` (C++) following `TOP_BAR_SPEC.md`: order, cut, states, compact mode, BYPASS, ink mode.
    - Remove preset/bypass controls from the face (P6: ask first).
+   - The preset window opens the Browser sheet, built from `generated/PresetMenuTokens.h` following `PRESET_MENU_SPEC.md`.
 3. **Face layout:** the plate reaches the top edge, the top 40 px are clear, and the bar zone passes the contrast rule. Choose the ink mode by measurement.
 4. **Rendering:** render the face in the 4 Studio rig.
    - Pass the light test panel with that pipeline first; a Blender pipeline needs a scene that builds the same panel.
@@ -75,7 +91,7 @@ Requirements: python3 with numpy, scipy and pillow; g++ (C++17); node with Playw
 6. **Verify** at 100/125/150/200 % and in FL Studio on Windows when possible, and log what was and wasn't tested.
 
 ## Open items (owner has not decided)
-- Preset menu details: own-window behaviour, surface on light plugins, actions, arrow-key audition (`PRESET_MENU_SPEC.md` §8).
+- Preset menu: the proposed unsaved-edits row and Esc / click-outside behaviour (`PRESET_MENU_SPEC.md` §8).
 - Whether and how the 4 is also stamped on the face (`BRAND.md` B8).
 - Proposed principles P6–P8.
 - Whether private review material may ever be committed.
