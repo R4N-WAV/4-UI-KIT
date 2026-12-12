@@ -6,3 +6,5 @@ review/extract/
 review/originals/
 review/logo/
 review/*.png
+# Third-party reference images: private research, never in this repo
+review/research/supplied/
