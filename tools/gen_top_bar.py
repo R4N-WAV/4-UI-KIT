@@ -12,6 +12,9 @@ import math
 import os
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from cpp_css import twins, str_list, cstr  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "tokens", "top_bar.tokens.json")
 OUT = os.path.join(ROOT, "generated")
@@ -82,6 +85,7 @@ def main():
                 out.append(f"inline constexpr unsigned {n} = 0xFF{v[1:].upper()}u;  // ARGB")
             else:
                 out.append(f'inline constexpr const char* {n} = "{v}";')
+                out += twins(n, v)
         return out
     for mode, vals in t["inkModes"].items():
         lines.append(f"namespace {mode}Ink {{")
@@ -94,13 +98,21 @@ def main():
             lines.append(f"inline constexpr unsigned {cpp_name(k)} = 0xFF{v[1:].upper()}u;  // ARGB")
         else:
             lines.append(f'inline constexpr const char* {cpp_name(k)} = "{v}";')
+            lines += twins(cpp_name(k), v)
     for k, v in t["type"].items():
         if isinstance(v, dict):
             n = k[0].upper() + k[1:]
             lines += [f'inline constexpr const char* kFont{n}Family = "{v["family"]}";',
                       f"inline constexpr int kFont{n}Weight = {v['weight']};",
                       f"inline constexpr float kFont{n}Size = {float(v['size'])}f;",
-                      f"inline constexpr float kFont{n}TrackingEm = {float(v['trackingEm'])}f;"]
+                      f"inline constexpr float kFont{n}TrackingEm = {float(v['trackingEm'])}f;",
+                      f"inline constexpr bool kFont{n}Upper = {'true' if v.get('case') == 'upper' else 'false'};"]
+        else:
+            lines.append(f"inline constexpr float kFont{k[0].upper() + k[1:]} = {float(v)}f;")
+    # structure: order, pairs, compact mode, labels (a C++ bar must use these, not its own copy)
+    lines += str_list("kOrder", t["order"]) + str_list("kCompactHidden", t["compactHidden"])
+    lines += str_list("kPairs", [x for p in t["pairs"] for x in p])
+    lines += str_list("kLabelIds", list(t["labels"])) + str_list("kLabels", list(t["labels"].values()))
     for k, v in t["plate"].items():
         if isinstance(v, (int, float)):
             lines.append(f"inline constexpr float kPlate{k[0].upper() + k[1:]} = {float(v)}f;")

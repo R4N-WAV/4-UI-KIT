@@ -28,3 +28,6 @@ tools/light_panel/fonts/
 reference/preset_menu/out/
 reference/typography/fonts/
 tools/light_panel/work_print/
+reference/juce_compare/out/
+reference/juce_compare/build/
+juce/snapshot/build/

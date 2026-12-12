@@ -23,6 +23,10 @@ These are facts and the owner's confirmed preferences per product, collected dur
 - The baseline audit PDFs are on each repo's `claude/blissful-fermat-h1ueeg` branch under `audit/2026-12-baseline/`.
 - **No product has been tested in FL Studio by these sessions.**
 
+## Shared bar and menu code (2026-12-12)
+- JUCE products (Anbu 8.0.8, Thudi 8.0.4, X 9.0.6, and the other JUCE repos) use the `four_ui` module (`juce/README.md`). It is tested only with JUCE 8.0.8 on Linux, so building it in each product is its first test with that product's JUCE version.
+- Cry (VSTGUI) and MQ-5 (Win32/GDI+) need a port of `four_ui` to their framework, checked against `reference/juce_compare/cases.json`.
+
 ## The owner's confirmed preferences
 | Product | Keep (owner's words) | Known issues / to decide in that product's session |
 |---|---|---|

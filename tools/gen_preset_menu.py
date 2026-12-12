@@ -8,6 +8,9 @@ import json
 import os
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from cpp_css import twins, str_list  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T = json.load(open(os.path.join(ROOT, "tokens", "preset_menu.tokens.json")))
 BAR = json.load(open(os.path.join(ROOT, "tokens", "top_bar.tokens.json")))
@@ -63,7 +66,11 @@ def main():
                 L.append(f"inline constexpr unsigned k{k[0].upper()}{k[1:]} = 0xFF{v[1:].upper()}u;  // ARGB")
             else:
                 L.append(f'inline constexpr const char* k{k[0].upper()}{k[1:]} = "{v}";')
+                L += twins(f"k{k[0].upper()}{k[1:]}", v)
         L.append("}")
+    L.append(f"inline constexpr float kSurfacesBackdropBlur = {float(T['surfaces']['backdropBlur'])}f;")
+    L += str_list("kLayoutTabs", T["layout"]["tabs"]) + str_list("kLayoutFooterActions", T["layout"]["footerActions"])
+    L.append(f"inline constexpr bool kLayoutFooterAlignRight = {'true' if T['layout']['footerAlign'] == 'right' else 'false'};")
     L.append("}  // namespace four::ui::presetmenu")
     with open(os.path.join(out, "PresetMenuTokens.h"), "w") as f:
         f.write("\n".join(L) + "\n")

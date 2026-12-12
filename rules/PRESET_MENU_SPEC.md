@@ -11,6 +11,8 @@ Lines marked *(proposed)* still need the owner.
 - If a plugin differs from it, the plugin is wrong.
 - Checked by `reference/preset_menu/fitcheck.js`, which must print `all fit`.
 
+**JUCE implementation:** the `four_ui` module (`juce/README.md`), compared with the reference by `reference/juce_compare/run.sh`.
+
 **Separate from the face rules (owner, 2026-12-12):** like the top bar it opens from, the menu is not part of the face. The face print, typography and rendering rules don't apply to it.
 
 ## 1. What it is

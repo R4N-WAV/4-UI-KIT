@@ -18,7 +18,8 @@ This repo holds the **design system for every plugin made under the 4** (R4N's b
 | Every decision, in the owner's words | `review/DECISION_LOG.md` | log |
 
 - **Token files are the only source of numbers.** Docs explain them and never override them.
-- Generated code (`generated/`) comes from tokens via `tools/gen_top_bar.py`, `tools/gen_preset_menu.py`, `tools/gen_controls.py`, `tools/gen_readouts.py` and `tools/gen_typography.py`. Never edit it by hand.
+- Generated code (`generated/`) comes from tokens via `tools/gen_top_bar.py`, `tools/gen_preset_menu.py`, `tools/gen_controls.py`, `tools/gen_readouts.py` and `tools/gen_typography.py`, plus the embedded bar fonts via `tools/gen_juce_fonts.py`. Never edit it by hand.
+- **Shared JUCE code** for the top bar and preset menu: the `four_ui` module in `juce/` (`juce/README.md`).
 
 ## Rules for a session that works on this kit or on a plugin
 1. **Read the decision log first.** Don't ask the owner again about anything marked confirmed. Silence is never approval: proposed stays proposed.
@@ -63,6 +64,11 @@ Must print `all fit`: the menu stays inside 7 window sizes, from 580 × 240 to 1
 node reference/preset_menu/render.js
 ```
 Renders the reference menu (arrow-key audition, search, light plugin, small and large windows) to `reference/preset_menu/out/`.
+
+```bash
+reference/juce_compare/run.sh
+```
+Builds the `four_ui` JUCE module's snapshot app (JUCE 8.0.8; set `FOUR_JUCE_DIR` to a checkout to skip the download), runs its 28 behaviour checks, renders 13 shared bar and menu cases in JUCE and in the browser, and compares every item's box. Must print `PASS`.
 
 ```bash
 python3 tools/gen_controls.py
@@ -128,13 +134,13 @@ python3 tools/light_panel/print_check.py
 ```
 Proves the print layer: text composited through the print-response maps matches text baked into the render. Must print `PASS`.
 
-Requirements: python3 with numpy, scipy and pillow; g++ (C++17); node with Playwright (Chromium); for the Blender check, python3.11 (or a Blender 4.2 `bpy`).
+Requirements: python3 with numpy, scipy and pillow; g++ (C++17); node with Playwright (Chromium); for the Blender check, python3.11 (or a Blender 4.2 `bpy`); for the JUCE check, cmake, xvfb-run and JUCE's Linux packages (listed in `reference/juce_compare/run.sh`).
 
 ## How to redesign a plugin with this kit (checklist)
 1. Read `products/PRODUCT_NOTES.md` for the product: what the owner wants kept, known issues, which branch is current.
    Apply `generated/metadata/<Product>.cmake` (or `.h`) and run `tools/check_metadata.py` until it prints `OK`: vendor 4 Audio, categories, paths.
 2. **Top bar:**
-   - Build the bar from `generated/TopBarTokens.h` (C++) following `TOP_BAR_SPEC.md`: order, cut, states, compact mode, BYPASS, ink mode.
+   - JUCE products use the `four_ui` module (`juce/README.md`) for the bar and the menu. Other frameworks build them from `generated/TopBarTokens.h` following `TOP_BAR_SPEC.md` (order, cut, states, compact mode, BYPASS, ink mode) and check against `reference/juce_compare/cases.json`.
    - Remove preset/bypass controls from the face (P6: ask first).
    - The preset window opens the Browser sheet, built from `generated/PresetMenuTokens.h` following `PRESET_MENU_SPEC.md`.
 3. **Face layout:** the plate reaches the top edge, the top 40 px are clear, and the bar zone passes the contrast rule. Choose the ink mode by measurement.

@@ -7,6 +7,7 @@
 **Separate from the face rules (owner, 2026-12-12):** the bar is not part of the face. Face rules (rendering guide print rule, panel typography, face rendering) do not apply to it. It is built exactly as this spec says.
 
 **Generated constants:** `generated/TopBarTokens.h` (C++) and `generated/top_bar_tokens.js` (reference page), made by `tools/gen_top_bar.py`.
+**JUCE implementation:** the `four_ui` module (`juce/README.md`), compared with the reference by `reference/juce_compare/run.sh`.
 
 Units are logical px at 100 % host scale. Angles are measured from horizontal.
 

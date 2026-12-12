@@ -1,0 +1,89 @@
+#pragma once
+
+namespace four::ui
+{
+/** The 4 top bar, "Silkscreen" (rules/TOP_BAR_SPEC.md). Identical in every 4 plugin.
+
+    Put it at the top of the editor, full width, kBarHeight tall, over the product's own plate (the bar has no
+    surface of its own). The product supplies its name, preset name, plate colour, ink mode and the two 4 images
+    made by tools/make_mark_variants.py; everything else is fixed.
+*/
+class TopBar : public juce::Component
+{
+public:
+    TopBar();
+    ~TopBar() override;
+
+    // -- what the product supplies ----------------------------------------------------------------------------
+    void setInkMode (InkMode);
+    InkMode getInkMode() const noexcept                  { return ink; }
+    /** The product's plateBase colour: the label colour of an "on" key (TOP_BAR_SPEC §6.4). */
+    void setPlateBase (juce::Colour);
+    void setProductName (const juce::String&);
+    /** The 4, white for light ink and black (the master) for dark ink. Never redrawn: images only. */
+    void setMarkImages (juce::Image white, juce::Image black);
+
+    // -- state shown by the bar --------------------------------------------------------------------------------
+    void setPresetName (const juce::String& name, bool edited);
+    void setActiveSlot (int slot);                       // 0 = A, 1 = B
+    void setBypassed (bool);
+    void setPasteEnabled (bool);
+    /** Optional: drive BYPASS from the host bypass parameter (one click = one automation gesture). */
+    void attachBypassParameter (juce::RangedAudioParameter&, juce::UndoManager* = nullptr);
+
+    // -- what the bar asks the product to do (all on the message thread) -----------------------------------------
+    std::function<void()> onPrevPreset, onNextPreset, onOpenPresetMenu, onSavePreset, onRevertPreset;
+    std::function<void (int slot)> onSelectSlot;
+    std::function<void()> onCopySlot, onPasteSlot, onSettings, onMenu;
+    std::function<void (bool bypassed)> onBypassChanged;   // only used when no parameter is attached
+
+    /** In compact mode Revert, Copy, Paste and Settings live in the ... menu: call this from onMenu to add them
+        (wired to the callbacks above) before the product's own items. Adds nothing in full mode. */
+    void addCompactItemsTo (juce::PopupMenu&);
+
+    /** Where the preset menu must open: the preset window's bounds in this component. */
+    juce::Rectangle<int> getPresetWindowBounds() const;
+
+    // -- layout, for tests and for products that place things relative to the bar --------------------------------
+    struct Item { juce::String id; juce::Rectangle<float> bounds; };
+    /** Every item of the bar in order, as laid out for the current width (spacers included). */
+    const std::vector<Item>& getItems() const noexcept { return items; }
+    bool isCompact() const noexcept { return compact; }
+    /** True when everything fits inside the padding and the preset window does not collide (the fit check). */
+    bool fits() const;
+
+    /** Reference snapshots only: show an item hovered, pressed or focused without a mouse. */
+    void setForcedState (const juce::String& hoverId, const juce::String& pressedId, const juce::String& focusId);
+
+    /** TOP_BAR_SPEC §6.3: which ink the top 40 px of a face allows (shade applied, 95 % of pixels at 4.5:1).
+        Returns false when neither passes: the plate must change, never the bar. */
+    static bool chooseInkMode (const juce::Image& barZone, InkMode& result);
+
+    void paint (juce::Graphics&) override;
+    void paintOverChildren (juce::Graphics&) override;
+    void resized() override;
+
+private:
+    class Key;
+    friend class Key;
+    InkMode ink = InkMode::light;
+    juce::Colour plateBase { 0xff202020 };
+    juce::String productName { "PRODUCT" }, presetName { "Default" };
+    bool presetEdited = false, bypassed = false, compact = false;
+    int activeSlot = 0;
+    juce::Image markWhite, markBlack;
+    std::vector<Item> items;
+    std::map<juce::String, std::unique_ptr<Key>> keys;
+    juce::String forcedHover, forcedPressed, forcedFocus;
+    std::unique_ptr<juce::ParameterAttachment> bypassAttachment;
+
+    void layoutItems();
+    float markWidth() const;
+    void keyClicked (const juce::String& id);
+    juce::Colour inkColour() const { return Style::ink (ink); }
+    static juce::String labelFor (const juce::String& id);
+    static juce::String accessibleName (const juce::String& id);
+
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (TopBar)
+};
+} // namespace four::ui
