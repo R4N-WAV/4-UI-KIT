@@ -8,3 +8,7 @@ review/logo/
 review/*.png
 # Third-party reference images: private research, never in this repo
 review/research/supplied/
+review/bar_study/out/
+review/bar_study/faces/
+review/bar_study/fonts/
+review/bar_study/*.png

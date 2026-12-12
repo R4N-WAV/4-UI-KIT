@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- 4 top bar design study. Local, private. Not production code.
+     URL params: v=1|2|3  face=anbu|cry|mq5|thudi|none  w=<px>  name=<product>  state=default|bypass|edited -->
+<style>
+@font-face{font-family:B5;src:url(fonts/barlow500.ttf)}
+@font-face{font-family:B6;src:url(fonts/barlow600.ttf)}
+@font-face{font-family:B7;src:url(fonts/barlow700.ttf)}
+@font-face{font-family:LCD;src:url(fonts/VT323-Regular.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#111;display:inline-block}
+.wrap{width:var(--w)}
+.face img{display:block;width:var(--w)}
+.bar{height:38px;display:flex;align-items:center;gap:6px;padding:0 8px;position:relative;
+     font:600 11px/1 B6;letter-spacing:.09em;text-transform:uppercase}
+.grp{display:flex;align-items:center;height:26px}
+.spacer{flex:1}
+.mark{height:24px;display:block}
+.name{font:700 13px/1 B7;letter-spacing:.16em;margin:0 6px 0 2px;white-space:nowrap}
+.sep{width:1px;height:20px;margin:0 4px}
+.k{height:26px;min-width:26px;padding:0 9px;display:flex;align-items:center;justify-content:center;gap:6px;
+   white-space:nowrap;position:relative}
+.k svg{width:14px;height:14px;display:block}
+.lcd{height:26px;display:flex;align-items:center;justify-content:space-between;padding:0 8px;position:relative;
+     font:400 20px/1 LCD;letter-spacing:.02em;text-transform:none;overflow:hidden;white-space:nowrap}
+.lcd .tri{font:600 9px/1 B6}
+.led{width:6px;height:6px;border-radius:50%}
+.compact .full{display:none}
+
+/* ---------- V1  MACHINED: the bar is part of the instrument ---------- */
+.v1 .bar{color:#d9d2c4;
+  background:
+   repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,rgba(0,0,0,.025) 1px 2px),
+   linear-gradient(180deg,#3a3936 0%,#2a2927 55%,#232220 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(0,0,0,.6),0 2px 3px rgba(0,0,0,.55)}
+.v1 .sep{background:linear-gradient(90deg,rgba(0,0,0,.6) 50%,rgba(255,255,255,.08) 50%)}
+.v1 .k{color:#2b2925;border-radius:3px;
+  background:linear-gradient(160deg,#d8d2c6 0%,#bdb6a9 55%,#a8a194 100%);
+  box-shadow:inset 1px 1px 0 rgba(255,255,255,.55),inset -1px -1px 0 rgba(0,0,0,.18),1.5px 2px 2px rgba(0,0,0,.6)}
+.v1 .k.on{background:linear-gradient(160deg,#cfc9bc,#b2ab9e);box-shadow:inset 1px 1px 2px rgba(0,0,0,.35),.5px .5px 0 rgba(255,255,255,.1)}
+.v1 .seg .k{border-radius:0}.v1 .seg .k:first-child{border-radius:3px 0 0 3px}.v1 .seg .k:last-child{border-radius:0 3px 3px 0}
+.v1 .seg .k+.k{margin-left:1px}
+.v1 .k .led{background:#3b1d0c;box-shadow:inset 0 0 1px #000}
+.v1 .k.lit .led{background:#ffb14a;box-shadow:0 0 5px 1px rgba(255,170,60,.8)}
+.v1 .k.dim{color:#7d776c}
+
+/* ---------- V2  STUDIO: neutral software strip ---------- */
+.v2 .bar{color:#e7e5e1;background:#2c2d30;box-shadow:inset 0 -1px 0 #1b1c1e}
+.v2 .sep{background:#44464a}
+.v2 .k,.v2 .lcd{background:#3a3b3f;border-radius:4px;color:#e7e5e1}
+.v2 .seg{background:#3a3b3f;border-radius:4px}
+.v2 .seg .k{background:none}
+.v2 .k.on,.v2 .k.lit{color:#f2c14e}
+.v2 .k.dim{color:#77797e}
+.v2 .lcd{font:600 12px/1 B6;letter-spacing:.04em;text-transform:none;justify-content:center}
+.v2 .lcd .txt{flex:1;text-align:center}
+.v2 .led{display:none}
+
+/* ---------- V3  HYBRID: studio structure, instrument light + display ---------- */
+.v3 .bar{color:#dcd6ca;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0 1px,transparent 1px 3px),
+             linear-gradient(180deg,#323133,#28272a);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 -1px 0 rgba(0,0,0,.55)}
+.v3 .sep{background:rgba(0,0,0,.45)}
+.v3 .k,.v3 .seg{border-radius:3px;background:linear-gradient(160deg,#47464a,#3a393d);
+  box-shadow:inset 1px 1px 0 rgba(255,255,255,.08),1px 1.5px 1.5px rgba(0,0,0,.5)}
+.v3 .seg .k{background:none;box-shadow:none}
+.v3 .seg .k+.k{border-left:1px solid rgba(0,0,0,.35)}
+.v3 .k.on{color:#ffcf7a}
+.v3 .k.lit{color:#ffcf7a}
+.v3 .k .led{background:#3b2a12}
+.v3 .k.lit .led{background:#ffb14a;box-shadow:0 0 4px rgba(255,170,60,.7)}
+.v3 .k.dim{color:#7a776f}
+
+/* LCD window shared by V1 and V3: Thudi-style pixel grid under glass */
+.v1 .lcd,.v3 .lcd{color:#e9f1ff;border-radius:2px;
+  background:
+    linear-gradient(170deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,0) 40%),
+    repeating-linear-gradient(0deg,rgba(0,0,40,.22) 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(90deg,rgba(0,0,40,.22) 0 1px,transparent 1px 3px),
+    #1f47d6;
+  box-shadow:inset 1.5px 1.5px 3px rgba(0,0,0,.65),0 0 0 1px #0c0c0e,.5px 1px 0 1px rgba(255,255,255,.06);
+  text-shadow:0 0 3px rgba(200,220,255,.45)}
+.v1 .lcd .tri,.v3 .lcd .tri{color:#b7c8ff}
+.bypassed .face img{filter:saturate(.35) brightness(.6)}
+</style></head>
+<body>
+<div class="wrap" id="wrap">
+ <div class="bar" id="bar">
+  <img class="mark" id="mark">
+  <span class="name" id="name"></span>
+  <span class="sep"></span>
+  <div class="grp seg">
+    <span class="k" title="previous"><svg viewBox="0 0 14 14"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
+    <span class="k" title="next"><svg viewBox="0 0 14 14"><path d="m5 2 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
+  </div>
+  <div class="lcd" id="lcd"><span class="txt" id="preset"></span><span class="tri">▼</span></div>
+  <span class="k" title="save"><svg viewBox="0 0 14 14"><path d="M2 2h8l2 2v8H2z M4.5 2v3.5h5V2 M4 12V8.5h6V12" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span>
+  <span class="k full" title="revert"><svg viewBox="0 0 14 14"><path d="M3.5 4.5A4.5 4.5 0 1 1 2.6 8.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1.5 1.8v3.6h3.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+  <span class="sep"></span>
+  <div class="grp seg"><span class="k" id="kA">A</span><span class="k" id="kB">B</span></div>
+  <div class="grp seg full"><span class="k">Copy</span><span class="k dim">Paste</span></div>
+  <span class="spacer"></span>
+  <span class="k full">Learn</span>
+  <span class="k full" title="settings"><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M7 1v2.2M7 10.8V13M1 7h2.2M10.8 7H13M2.8 2.8l1.6 1.6M9.6 9.6l1.6 1.6M2.8 11.2l1.6-1.6M9.6 4.4l1.6-1.6" stroke="currentColor" stroke-width="1.4"/></svg></span>
+  <span class="k" title="menu"><svg viewBox="0 0 14 14"><circle cx="3" cy="7" r="1.3" fill="currentColor"/><circle cx="7" cy="7" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/></svg></span>
+  <span class="k" id="kIn"><span class="led"></span>In</span>
+ </div>
+ <div class="face" id="face"></div>
+</div>
+<script>
+const q=new URLSearchParams(location.search);
+const v=q.get('v')||'1', face=q.get('face')||'none', w=+(q.get('w')||1000), st=q.get('state')||'default';
+document.body.className='v'+v;
+const wrap=document.getElementById('wrap'); wrap.style.setProperty('--w',w+'px');
+if(w<760) wrap.classList.add('compact');
+document.getElementById('mark').src = v==='2' ? '4_cream_PROPOSED.png' : '4_cream_PROPOSED.png';
+document.getElementById('name').textContent=q.get('name')||'';
+document.getElementById('preset').textContent=(q.get('preset')||'Default')+(st==='edited'?' *':'');
+const A=document.getElementById('kA'),Bk=document.getElementById('kB'),IN=document.getElementById('kIn');
+(st==='edited'?Bk:A).classList.add('on');
+if(st!=='bypass') IN.classList.add('lit','on'); else wrap.classList.add('bypassed');
+if(face!=='none'){const i=document.createElement('img');i.src='faces/'+face+'.png';document.getElementById('face').appendChild(i);}
+// LCD width: take what is left, within limits
+const lcd=document.getElementById('lcd'); lcd.style.width=(w<760?Math.max(150,w*0.30):Math.min(300,w*0.26))+'px';
+</script>
+</body></html>
