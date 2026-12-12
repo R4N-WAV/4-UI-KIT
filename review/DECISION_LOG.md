@@ -33,6 +33,9 @@ Status values: confirmed · proposed · rejected · unresolved. Appearance and b
 | 2026-12-12 | Bar typography | "the logo itself is a blackletter version font. use fonts and design that compliments the logo. this bar would decide a lot of our design principles" | Bar type and shapes must be chosen for how they relate to the 4; the bar sets brand principles. | Family | Appearance | confirmed | – |
 | 2026-12-12 | Round 5, direction B "Crossbar" | "I liked B the best in this round." | Develop B: narrow grotesk, keys and windows cut at the 4's 75° crossbar angle. A, C–F parked (not rejected). | Family bar | Appearance | confirmed (as direction to develop) | – |
 
+| 2026-12-12 | Round 6: B1, B4, B6 | "I liked B1, B4 but also B6. Commence more like this." | Keep exploring: quiet amber active state + 75° LEDs (B1), group-level cuts with 75° dividers (B4), cut outlines on flat black (B6). | Family bar | Appearance | confirmed (as direction) | – |
+| 2026-12-12 | Transparent bar | "Try out some transparent designs. So that the backplate of the plugins continue into under the bar." | Study bars that let the faceplate continue underneath. | Family bar | Appearance | proposed (owner's idea, to evaluate) | – |
+
 ## Open after round 3
 - Bar style: in the faces' own language, or a neutral software strip (`round3b_bars.png`).
 - The family knob: Cry's alone, or Cry's body with Anbu's lit arc?

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- 4 top bar, round 7. N1-N4: opaque mixes of B1/B4/B6. T1-T4: transparent, the faceplate continues under the bar.
+     Local design study, private. Params: v=N1..N4|T1..T4 face=anbu|cry|mq5|thudi|none w name preset state -->
+<style>
+@font-face{font-family:ARN;src:url(fonts/archn600.woff2)}
+@font-face{font-family:PLX;src:url(fonts/plexm500.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#111;display:inline-block}
+.wrap{width:var(--w);position:relative}
+.face img{display:block;width:var(--w)}
+.T .bar{position:absolute;left:0;right:0;top:0;z-index:2}
+.bar{height:40px;display:flex;align-items:center;padding:0 10px;white-space:nowrap;color:var(--ink);
+     font:600 11.5px/1 ARN;text-transform:uppercase;letter-spacing:.1em}
+.in{display:flex;align-items:center;gap:6px;flex:1;height:100%}
+.grp{display:flex;align-items:center;height:26px;position:relative}
+.spacer{flex:1}
+.mark{height:26px;display:block;margin-right:2px}
+.name{font:600 14px/1 ARN;letter-spacing:.18em;margin:0 4px}
+.sep{width:9px;height:26px;clip-path:polygon(0 0,1.4px 0,8.4px 100%,7px 100%);margin:0 2px;background:currentColor;opacity:.35}
+.cut{clip-path:polygon(0 0,calc(100% - 7px) 0,100% 100%,7px 100%)}
+.k,.lcd{height:26px;min-width:28px;padding:0 11px;display:flex;align-items:center;justify-content:center;gap:7px;position:relative}
+.k svg{width:14px;height:14px;display:block}
+.lcd{justify-content:space-between;padding:0 16px;overflow:hidden;font:500 13px/1 PLX;letter-spacing:0;text-transform:none}
+.lcd .tri{font:9px/1 sans-serif;opacity:.7}
+.led{width:9px;height:5px;clip-path:polygon(0 0,7.6px 0,9px 100%,1.4px 100%);display:inline-block;background:rgba(0,0,0,.45)}
+.k.lit .led{background:#ffb347;box-shadow:0 0 5px #ffa82e}
+.k.dim{opacity:.42}
+.compact .full{display:none}
+.bypassed .face img{filter:saturate(.35) brightness(.6)}
+/* amber active: text + slanted underline */
+.ul .k.on{color:#ffc46b}
+.ul .k.on::after{content:"";position:absolute;left:11px;right:11px;bottom:3px;height:2px;background:#ffb347;clip-path:polygon(0 0,calc(100% - .5px) 0,100% 100%,.5px 100%)}
+/* group dividers at 75 degrees */
+.div .grp .k+.k::before{content:"";position:absolute;left:-4.5px;top:0;width:9px;height:100%;background:var(--divc);clip-path:polygon(0 0,1.2px 0,8.2px 100%,7px 100%)}
+/* outline helper: element background = line colour, ::after-free inner fill via a pseudo layer */
+.ol{isolation:isolate}
+.ol::before{content:"";position:absolute;inset:1px 1.3px;background:var(--fill);z-index:-1;clip-path:polygon(0 0,calc(100% - 6.7px) 0,100% 100%,6.7px 100%)}
+
+/* N1 SEGMENTED REFINED = B4 grouping + B1 active state */
+.vN1{--ink:#e3e1dc;--divc:#202023}
+.vN1 .bar{background:linear-gradient(180deg,#2f2f32,#232326);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),inset 0 -1px 0 #0d0d0e}
+.vN1 .box{background:linear-gradient(170deg,#424247,#36363a)}
+.vN1 .lcd{background:#131315;color:#f0ece4}
+
+/* N2 SEGMENTED OUTLINE = B4 grouping drawn as B6 outlines, amber active */
+.vN2{--ink:#ece4d3;--divc:#7b7569;--fill:#121212}
+.vN2 .bar{background:#121212;box-shadow:inset 0 -1px 0 #000}
+.vN2 .box{background:#7b7569}
+.vN2 .lcd{color:#ece4d3}
+
+/* N3 OUTLINE STAMP = B6 outlines; active key is a solid cream stamp */
+.vN3{--ink:#ece4d3;--fill:#121212}
+.vN3 .bar{background:#121212;box-shadow:inset 0 -1px 0 #000}
+.vN3 .k,.vN3 .lcd{background:#7b7569}
+.vN3 .grp{gap:3px}
+.vN3 .k.on{background:#ece4d3;color:#141414}.vN3 .k.on::before{background:#ece4d3}
+.vN3 .lcd{color:#ece4d3}
+
+/* N4 HAIRLINE = no key shapes at all, only 75-degree hairlines between items; amber active */
+.vN4{--ink:#e3e1dc;--divc:#55555b}
+.vN4 .bar{background:linear-gradient(180deg,#2b2b2e,#222225);box-shadow:inset 0 -1px 0 #0d0d0e}
+.vN4 .in>.k+.k::before,.vN4 .in>.lcd+.k::before{content:"";position:absolute;left:-7.5px;top:0;width:9px;height:100%;background:var(--divc);clip-path:polygon(0 0,1.2px 0,8.2px 100%,7px 100%)}
+.vN4 .lcd{background:rgba(0,0,0,.35);color:#f0ece4}
+
+/* T1 SMOKED: dark tinted glass, blurred plate behind; B1 keys */
+.vT1{--ink:#ece9e2;--divc:rgba(0,0,0,.45)}
+.vT1 .bar{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0) 60%),rgba(10,10,12,.55);
+  backdrop-filter:blur(3px) saturate(.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 1px 0 rgba(255,255,255,.08)}
+.vT1 .box{background:rgba(255,255,255,.10)}
+.vT1 .lcd{background:rgba(0,0,0,.55);color:#f0ece4}
+
+/* T2 SILKSCREEN: no bar surface; B6 outlines printed straight onto the plate in the plate's own ink */
+.vT2{--fill:transparent}
+.vT2 .bar{background:linear-gradient(180deg,rgba(0,0,0,.10),rgba(0,0,0,0));text-shadow:0 1px 1px rgba(0,0,0,.35)}
+.vT2 .bar::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:1px;background:var(--ink);opacity:.45}
+.vT2 .ol{isolation:auto}.vT2 .ol::before{display:none}.vT2 .cut{clip-path:none}
+.vT2 .grp{gap:3px}
+.vT2 .lcd{color:var(--ink)}
+
+
+/* T3 ENGRAVED POCKETS: keys are pockets cut into the plate; light from the upper left */
+.vT3{--divc:rgba(0,0,0,.35)}
+.vT3 .bar{background:transparent}
+.vT3 .box,.vT3 .lcd{background:rgba(0,0,0,.30);box-shadow:inset 2px 2px 2px rgba(0,0,0,.55),inset -1px -1px 0 rgba(255,255,255,.14)}
+.vT3 .lcd{background:rgba(0,0,0,.6);color:#f0ece4}
+.vT3 .bar{text-shadow:0 1px 1px rgba(0,0,0,.4)}
+
+/* T4 TINTED PLATE: the bar is a darker tint of the same plate; segmented keys */
+.vT4{--divc:rgba(0,0,0,.28)}
+.vT4 .bar{background:rgba(0,0,0,.38);box-shadow:inset 0 -1px 0 rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.12)}
+.vT4 .box{background:rgba(0,0,0,.28)}
+.vT4 .lcd{background:rgba(0,0,0,.55);color:#f0ece4}
+</style></head>
+<body>
+<div class="wrap" id="wrap">
+ <div class="bar" id="bar"><div class="in">
+  <img class="mark" src="4_cream_PROPOSED.png"><span class="name" id="name"></span><span class="sep"></span>
+  <div class="grp box cut ol">
+    <span class="k"><svg viewBox="0 0 14 14"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
+    <span class="k"><svg viewBox="0 0 14 14"><path d="m5 2 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
+  </div>
+  <div class="lcd cut ol" id="lcd"><span id="preset"></span><span class="tri">▼</span></div>
+  <span class="k box cut ol"><svg viewBox="0 0 14 14"><path d="M2 2h8l2 2v8H2z M4.5 2v3.5h5V2 M4 12V8.5h6V12" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span>
+  <span class="k box cut ol full"><svg viewBox="0 0 14 14"><path d="M3.5 4.5A4.5 4.5 0 1 1 2.6 8.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1.5 1.8v3.6h3.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+  <span class="sep"></span>
+  <div class="grp box cut ol"><span class="k" id="kA">A</span><span class="k" id="kB">B</span></div>
+  <div class="grp box cut ol full"><span class="k">Copy</span><span class="k dim">Paste</span></div>
+  <span class="spacer"></span>
+  <span class="k box cut ol full">Learn</span>
+  <span class="k box cut ol full"><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M7 1v2.2M7 10.8V13M1 7h2.2M10.8 7H13M2.8 2.8l1.6 1.6M9.6 9.6l1.6 1.6M2.8 11.2l1.6-1.6M9.6 4.4l1.6-1.6" stroke="currentColor" stroke-width="1.4"/></svg></span>
+  <span class="k box cut ol"><svg viewBox="0 0 14 14"><circle cx="3" cy="7" r="1.3" fill="currentColor"/><circle cx="7" cy="7" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/></svg></span>
+  <span class="k box cut ol" id="kIn"><span class="led"></span>In</span>
+ </div></div>
+ <div class="face" id="face"></div>
+</div>
+<script>
+const q=new URLSearchParams(location.search);
+const v=q.get('v')||'N1', face=q.get('face')||'none', w=+(q.get('w')||1000), st=q.get('state')||'default';
+const T=v[0]==='T';
+const cls=['v'+v]; if(T) cls.push('T');
+if(['N1','N2','N4','T1','T3','T4'].includes(v)) cls.push('ul');
+if(['N1','N2','T1','T3','T4'].includes(v)) cls.push('div');
+document.body.className=cls.join(' ');
+// outlines only in N2, N3, T2: elsewhere drop the outline layer
+if(!['N2','N3','T2'].includes(v)) document.querySelectorAll('.ol').forEach(e=>e.classList.remove('ol'));
+// N2: only groups are outlined (keys inside are plain); N3/T2: every key and window outlined, groups not
+if(v==='N2'){document.querySelectorAll('.grp .k').forEach(e=>e.classList.remove('ol'));}
+if(v==='N3'||v==='T2'){document.querySelectorAll('.grp.box').forEach(g=>{g.classList.remove('box','cut','ol');g.querySelectorAll('.k').forEach(k=>k.classList.add('cut','ol'))});}
+// N1, T1, T3, T4: groups are filled + cut, keys inside are plain; N4: no fills at all
+if(v==='N4'){document.querySelectorAll('.box').forEach(e=>e.classList.remove('box'));document.querySelectorAll('.grp').forEach(g=>g.classList.remove('cut'));}
+const inks={anbu:['#eadcbc','#7a1c1c'],cry:['#eef2ff','#3d55c9'],mq5:['#e2e2e2','#151515'],thudi:['#d8d8d8','#1e1e1e'],none:['#e8e4dc','#2a2a2a']};
+const [ink,plate]=inks[face]||inks.none;
+document.body.style.setProperty('--ink',T?ink:getComputedStyle(document.body).getPropertyValue('--ink')||ink);
+if(T) document.body.style.setProperty('--plate',plate);
+const wrap=document.getElementById('wrap'); wrap.style.setProperty('--w',w+'px'); if(w<760) wrap.classList.add('compact');
+document.getElementById('name').textContent=q.get('name')||'';
+document.getElementById('preset').textContent=(q.get('preset')||'Default')+(st==='edited'?' *':'');
+const A=document.getElementById('kA'),Bk=document.getElementById('kB'),IN=document.getElementById('kIn');
+(st==='edited'?Bk:A).classList.add('on');
+if(st!=='bypass') IN.classList.add('lit','on'); else wrap.classList.add('bypassed');
+if(face!=='none'){const i=document.createElement('img');i.src=(T?'faces_ext/':'faces/')+face+'.png';document.getElementById('face').appendChild(i);}
+// T2: draw hollow 75-degree outlines as SVG sized to each element (the plate shows through)
+function outlines(){ if(v!=='T2') return;
+  document.querySelectorAll('.ol').forEach(e=>{const r=e.getBoundingClientRect(),W=r.width,H=r.height,c=7*H/26,isL=e.classList.contains('lcd');
+    const svg=`<svg xmlns='http://www.w3.org/2000/svg' width='${W}' height='${H}'><polygon points='.6,.6 ${W-c-.4},.6 ${W-.6},${H-.6} ${c+.4},${H-.6}' fill='${isL?'rgba(0,0,0,.45)':(e.classList.contains('on')?ink:'none')}' stroke='${ink}' stroke-width='1.1'/></svg>`;
+    e.style.background=`url("data:image/svg+xml,${encodeURIComponent(svg)}")`; if(e.classList.contains('on')) e.style.color=plate;});}
+document.getElementById('lcd').style.width=(w<760?Math.max(120,w*0.22):Math.min(270,w*0.25))+'px';
+outlines();</script></body></html>
