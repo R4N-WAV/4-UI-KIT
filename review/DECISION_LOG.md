@@ -39,6 +39,10 @@ Status values: confirmed · proposed · rejected · unresolved. Appearance and b
 | 2026-12-12 | Top bar = T2 "Silkscreen" | "I liked T2 the best. That is the winner. Now cement down the rules for how it is supposed to be built, so that it always stays the exact same in every plugin." | T2 is the 4 top bar. Built only from `tokens/top_bar.tokens.json` per `rules/TOP_BAR_SPEC.md`; identical in every plugin. | Family bar | Appearance + behaviour | confirmed | Supersedes the opaque bar studies (V1–V3, A–F, B1–B8, N1–N4, T1, T3, T4) |
 | 2026-12-12 | 4 colour | "The 4 logo can be white, btw, the same colour as the rest of the text." | A white version of the 4 (same artwork and alpha, colour only) is approved for the bar, in the bar's ink colour. Bar ink = white for every plugin. | Brand / bar | Appearance | confirmed | Replaces the "cream PROPOSED" version for the bar |
 
+| 2026-12-12 | Power key | "BYPASS button." | The bar's power key is BYPASS; lit (solid ink + amber LED) while bypassed. | Family bar | Appearance + behaviour | confirmed | Replaces "IN" in v1.0.0 |
+| 2026-12-12 | Light plugins | "change color for lighter plugins." | Interpreted as: the bar's ink turns black on light plates (the 4 in its original black). Chosen by measured plate luminance. | Family bar | Appearance | confirmed (interpretation stated to owner) | – |
+| 2026-12-12 | Learn | "learn is useless yes." | Learn removed from the bar. | Family bar | Behaviour | confirmed | v1.0.0 Learn key |
+
 ## Open after round 3
 - Bar style: in the faces' own language, or a neutral software strip (`round3b_bars.png`).
 - The family knob: Cry's alone, or Cry's body with Anbu's lit arc?

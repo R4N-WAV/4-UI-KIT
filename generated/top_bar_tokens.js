@@ -3,8 +3,8 @@ window.TOPBAR = {
  "$schema_note": "4 UI KIT top bar tokens. The ONLY source of values for the bar. Units: logical px at 100% host scale unless stated. Generated outputs: tools/gen_top_bar.py.",
  "component": "top_bar",
  "name": "Silkscreen",
- "version": "1.0.0",
- "status": "approved 2026-12-12 (owner chose T2); values below are the approved study values",
+ "version": "1.1.0",
+ "status": "approved 2026-12-12 (T2). v1.1.0: BYPASS key, ink modes for light plates, Learn removed (owner, 2026-12-12)",
  "geometry": {
   "barHeight": 40,
   "padX": 10,
@@ -28,23 +28,16 @@ window.TOPBAR = {
   "presetWidthFraction": 0.25,
   "presetMaxWidth": 270,
   "presetPadX": 16,
-  "compactBreakpoint": 760,
-  "compactPresetFraction": 0.22,
-  "compactPresetMinWidth": 120,
+  "compactBreakpoint": 940,
+  "compactPresetMinWidth": 84,
   "ledWidth": 9,
   "ledHeight": 5,
   "focusOffset": 2,
-  "activeUnderlineInset": 11
+  "minWindowWidth": 580
  },
  "colour": {
-  "ink": "#FFFFFF",
   "led": "#FFB347",
   "ledGlowBlur": 5,
-  "ledOff": "rgba(0,0,0,0.45)",
-  "presetFill": "rgba(0,0,0,0.45)",
-  "shadeTop": "rgba(0,0,0,0.10)",
-  "shadeBottom": "rgba(0,0,0,0)",
-  "textShadow": "0 1px 1px rgba(0,0,0,0.35)",
   "separatorOpacity": 0.35,
   "ruleOpacity": 0.45,
   "disabledOpacity": 0.42,
@@ -78,16 +71,19 @@ window.TOPBAR = {
   "presetArrowOpacity": 0.7
  },
  "mark": {
-  "assetKey": "brand.mark.4.white",
-  "source": "brand.mark.4 (master artwork, as supplied)",
-  "rule": "colour change only: same pixels and alpha as the master, RGB set to colour.ink"
+  "assetKeys": {
+   "brand.mark.4": "master artwork as supplied (black)",
+   "brand.mark.4.white": "colour change only, by tools/make_mark_variants.py"
+  },
+  "rule": "the 4 always takes the ink colour of the active ink mode"
  },
  "plate": {
   "zoneHeight": 40,
   "minContrastWithInk": 4.5,
   "coverage": 0.95,
-  "maxLuminance": 0.183,
-  "note": "measured on the plate WITH the bar's shade applied, over the whole bar zone"
+  "maxLuminanceForLightInk": 0.183,
+  "minLuminanceForDarkInk": 0.175,
+  "rule": "pick the ink mode whose contrast rule the bar zone meets (95% of pixels, shade applied). If neither, the plate must change, not the bar."
  },
  "order": [
   "mark",
@@ -104,10 +100,9 @@ window.TOPBAR = {
   "copy",
   "paste",
   "spacer",
-  "learn",
   "settings",
   "menu",
-  "power"
+  "bypass"
  ],
  "pairs": [
   [
@@ -127,7 +122,6 @@ window.TOPBAR = {
   "revert",
   "copy",
   "paste",
-  "learn",
   "settings"
  ],
  "labels": {
@@ -135,8 +129,6 @@ window.TOPBAR = {
   "b": "B",
   "copy": "Copy",
   "paste": "Paste",
-  "learn": "Learn",
-  "power": "In",
   "prev": "icon:chevron-left",
   "next": "icon:chevron-right",
   "save": "icon:disk",
@@ -144,6 +136,37 @@ window.TOPBAR = {
   "settings": "icon:gear",
   "menu": "icon:dots",
   "presetArrow": "▼",
-  "presetEdited": " *"
+  "presetEdited": " *",
+  "bypass": "Bypass"
+ },
+ "inkModes": {
+  "light": {
+   "use": "dark plates (luminance <= 0.183 over the bar zone)",
+   "ink": "#FFFFFF",
+   "mark": "brand.mark.4.white",
+   "ledOff": "rgba(0,0,0,0.45)",
+   "presetFill": "rgba(0,0,0,0.45)",
+   "shadeTop": "rgba(0,0,0,0.10)",
+   "shadeBottom": "rgba(0,0,0,0)",
+   "textShadow": "0 1px 1px rgba(0,0,0,0.35)"
+  },
+  "dark": {
+   "use": "light plates (luminance >= 0.175 over the bar zone)",
+   "ink": "#000000",
+   "mark": "brand.mark.4",
+   "ledOff": "rgba(0,0,0,0.25)",
+   "presetFill": "rgba(255,255,255,0.45)",
+   "shadeTop": "rgba(255,255,255,0.10)",
+   "shadeBottom": "rgba(255,255,255,0)",
+   "textShadow": "0 1px 0 rgba(255,255,255,0.35)"
+  }
+ },
+ "behaviour": {
+  "bypass": "host bypass parameter; key is ON (solid ink) and its LED is lit amber while the plugin is BYPASSED; off = processing",
+  "learn": "not in the bar (removed 2026-12-12)"
+ },
+ "compact": {
+  "preset": "fills the space left between the last key before it and the next item; never narrower than compactPresetMinWidth",
+  "spacer": "collapsed"
  }
 };

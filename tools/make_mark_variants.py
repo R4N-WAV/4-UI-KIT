@@ -4,7 +4,7 @@
 usage: python3 -I tools/make_mark_variants.py <master.png> <out_dir>
 The master is never modified. Every output keeps the master's exact alpha channel and size
 (cropped to the glyph's alpha bounding box); only RGB is replaced. The script verifies that.
-Approved versions: white (top bar ink, 2026-12-12). Black = the master itself.
+Approved versions: white (top bar, light ink) and black (= the master's own colour, dark ink), 2026-12-12.
 """
 import json
 import os
@@ -12,7 +12,8 @@ import sys
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VARIANTS = {"4_white.png": json.load(open(os.path.join(ROOT, "tokens", "top_bar.tokens.json")))["colour"]["ink"]}
+_T = json.load(open(os.path.join(ROOT, "tokens", "top_bar.tokens.json")))
+VARIANTS = {"4_white.png": _T["inkModes"]["light"]["ink"], "4_black.png": _T["inkModes"]["dark"]["ink"]}
 
 
 def main(master, out):

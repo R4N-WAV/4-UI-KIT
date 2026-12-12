@@ -1,8 +1,8 @@
 // GENERATED from tokens/top_bar.tokens.json by tools/gen_top_bar.py. Do not edit.
-// top_bar Silkscreen v1.0.0. Units: logical px at 100% host scale.
+// top_bar Silkscreen v1.1.0. Units: logical px at 100% host scale.
 #pragma once
 namespace four::ui::topbar {
-inline constexpr const char* kVersion = "1.0.0";
+inline constexpr const char* kVersion = "1.1.0";
 inline constexpr float kBarHeight = 40.0f;
 inline constexpr float kPadX = 10.0f;
 inline constexpr float kItemGap = 6.0f;
@@ -25,21 +25,34 @@ inline constexpr float kRuleThickness = 1.0f;
 inline constexpr float kPresetWidthFraction = 0.25f;
 inline constexpr float kPresetMaxWidth = 270.0f;
 inline constexpr float kPresetPadX = 16.0f;
-inline constexpr float kCompactBreakpoint = 760.0f;
-inline constexpr float kCompactPresetFraction = 0.22f;
-inline constexpr float kCompactPresetMinWidth = 120.0f;
+inline constexpr float kCompactBreakpoint = 940.0f;
+inline constexpr float kCompactPresetMinWidth = 84.0f;
 inline constexpr float kLedWidth = 9.0f;
 inline constexpr float kLedHeight = 5.0f;
 inline constexpr float kFocusOffset = 2.0f;
-inline constexpr float kActiveUnderlineInset = 11.0f;
+inline constexpr float kMinWindowWidth = 580.0f;
+namespace lightInk {
+inline constexpr const char* kUse = "dark plates (luminance <= 0.183 over the bar zone)";
 inline constexpr unsigned kInk = 0xFFFFFFFFu;  // ARGB
-inline constexpr unsigned kLed = 0xFFFFB347u;  // ARGB
-inline constexpr float kLedGlowBlur = 5.0f;
+inline constexpr const char* kMark = "brand.mark.4.white";
 inline constexpr const char* kLedOff = "rgba(0,0,0,0.45)";
 inline constexpr const char* kPresetFill = "rgba(0,0,0,0.45)";
 inline constexpr const char* kShadeTop = "rgba(0,0,0,0.10)";
 inline constexpr const char* kShadeBottom = "rgba(0,0,0,0)";
 inline constexpr const char* kTextShadow = "0 1px 1px rgba(0,0,0,0.35)";
+}
+namespace darkInk {
+inline constexpr const char* kUse = "light plates (luminance >= 0.175 over the bar zone)";
+inline constexpr unsigned kInk = 0xFF000000u;  // ARGB
+inline constexpr const char* kMark = "brand.mark.4";
+inline constexpr const char* kLedOff = "rgba(0,0,0,0.25)";
+inline constexpr const char* kPresetFill = "rgba(255,255,255,0.45)";
+inline constexpr const char* kShadeTop = "rgba(255,255,255,0.10)";
+inline constexpr const char* kShadeBottom = "rgba(255,255,255,0)";
+inline constexpr const char* kTextShadow = "0 1px 0 rgba(255,255,255,0.35)";
+}
+inline constexpr unsigned kLed = 0xFFFFB347u;  // ARGB
+inline constexpr float kLedGlowBlur = 5.0f;
 inline constexpr float kSeparatorOpacity = 0.35f;
 inline constexpr float kRuleOpacity = 0.45f;
 inline constexpr float kDisabledOpacity = 0.42f;
@@ -61,6 +74,6 @@ inline constexpr float kFontPresetTrackingEm = 0.0f;
 inline constexpr float kPlateZoneHeight = 40.0f;
 inline constexpr float kPlateMinContrastWithInk = 4.5f;
 inline constexpr float kPlateCoverage = 0.95f;
-inline constexpr float kPlateMaxLuminance = 0.183f;
-inline constexpr const char* kMarkAssetKey = "brand.mark.4.white";
+inline constexpr float kPlateMaxLuminanceForLightInk = 0.183f;
+inline constexpr float kPlateMinLuminanceForDarkInk = 0.175f;
 }  // namespace four::ui::topbar

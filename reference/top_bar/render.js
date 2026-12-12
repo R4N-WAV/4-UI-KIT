@@ -17,9 +17,14 @@ const shot = async (p, q, file, clipH) => {
   for (const [f, w, n, pr, pb] of products)
     await shot(p2, `w=${w}&name=${encodeURIComponent(n)}&preset=${encodeURIComponent(pr)}&face=${FX}${f}.png&plateBase=${encodeURIComponent(pb)}`, `product_${f}.png`, 150);
   const S = [['default', ''], ['hover-save', '&hover=save'], ['pressed-next', '&pressed=next'], ['focus-b', '&focus=b'],
-             ['edited-b-on', '&edited=1&on=b,power'], ['bypassed', '&on=a'], ['copy-disabled', '&disabled=copy,paste']];
+             ['edited-b-on', '&edited=1&on=b'], ['bypassed', '&on=a,bypass'], ['copy-disabled', '&disabled=copy,paste']];
   for (const [s, extra] of S)
     await shot(p2, `w=1000&name=ANBU&preset=${encodeURIComponent('Lead Vocal – Smooth')}&plate=%237a1c1c&plateBase=%237a1c1c&h=40${extra}`, `state_${s}.png`);
+  // light plates: dark ink mode (plate colours sampled from Kural and Atelier captures)
+  for (const [n, col] of [['kural', '#e8edf1'], ['atelier', '#ece6d8']])
+    for (const [s, extra] of [['default', ''], ['edited-b-on', '&edited=1&on=b'], ['bypassed', '&on=a,bypass'], ['focus-b', '&focus=b']])
+      await shot(p2, `ink=dark&w=1000&name=${n.toUpperCase()}&preset=Default&plate=${encodeURIComponent(col)}&plateBase=${encodeURIComponent(col)}&h=40${extra}`, `dark_${n}_${s}.png`);
+  await shot(p2, `ink=dark&w=580&name=KURAL&preset=Default&plate=%23e8edf1&plateBase=%23e8edf1&h=40`, `dark_kural_compact.png`);
   for (const sc of [1, 1.25, 1.5, 2]) {
     const p = await br.newPage({ deviceScaleFactor: sc, viewport: { width: 1100, height: 400 } });
     await shot(p, `w=1000&name=MQ-5&preset=Air%20Lift&plate=%23151515&plateBase=%23151515&h=40`, `scale_${sc * 100}.png`);

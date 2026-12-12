@@ -3,8 +3,8 @@
 <title>4 top bar - reference</title>
 <!-- Reference implementation of rules/TOP_BAR_SPEC.md. Every number comes from window.TOPBAR
      (generated/top_bar_tokens.js). If this page and a plugin differ, the plugin is wrong.
-     Params: w=<px>  name=<PRODUCT>  preset=<text>  edited=1  plate=<css colour>  plateBase=<css colour>  face=<image path>
-             on=a,power  hover=<id>  pressed=<id>  focus=<id>  disabled=paste  -->
+     Params: ink=light|dark  w=<px>  name=<PRODUCT>  preset=<text>  edited=1  plate=<css colour>  plateBase=<css colour>  face=<image path>
+             on=a,bypass  hover=<id>  pressed=<id>  focus=<id>  disabled=paste  -->
 <script src="../../generated/top_bar_tokens.js"></script>
 <style>
 @font-face{font-family:"Archivo Narrow";font-weight:600;src:url(fonts/ArchivoNarrow-600.woff2)}
@@ -21,12 +21,14 @@ body{background:#111;display:inline-block}
 </style></head>
 <body><div id="wrap"><div id="plate"></div><div id="bar"></div></div>
 <script>
-const T = window.TOPBAR, G = T.geometry, C = T.colour, Y = T.type;
+const T = window.TOPBAR, G = T.geometry, Y = T.type;
+const q0 = new URLSearchParams(location.search), MODE = q0.get('ink') === 'dark' ? 'dark' : 'light';
+const C = Object.assign({}, T.colour, T.inkModes[MODE]);  // shared colours + the active ink mode
 const q = new URLSearchParams(location.search);
 const W = +(q.get('w') || 1000);
 const compact = W < G.compactBreakpoint;
 const list = s => (q.get(s) || '').split(',').filter(Boolean);
-const on = new Set(list('on').length ? list('on') : ['a', 'power']);
+const on = new Set(list('on').length ? list('on') : ['a']);  // bypass is ON only when the plugin is bypassed
 const hover = q.get('hover'), pressed = q.get('pressed'), focus = q.get('focus');
 const disabled = new Set(list('disabled').length ? list('disabled') : ['paste']);
 const plateBase = q.get('plateBase') || '#202020';
@@ -75,8 +77,8 @@ function key(id) {
   el.style.cssText = `height:${G.controlHeight}px;min-width:${G.keyMinWidth}px;padding:0 ${G.keyPadX}px`;
   const lab = document.createElement('span'); lab.className = 'lab';
   const L = T.labels[id] || id;
-  if (id === 'power') { const led = document.createElement('span');
-    const lit = on.has('power');
+  if (id === 'bypass') { const led = document.createElement('span');
+    const lit = on.has('bypass');
     led.style.cssText = `width:${G.ledWidth}px;height:${G.ledHeight}px;display:inline-block;background:${lit ? C.led : C.ledOff};
       clip-path:polygon(0 0,${G.ledWidth - G.ledHeight * G.cutOffset / G.controlHeight}px 0,100% 100%,${G.ledHeight * G.cutOffset / G.controlHeight}px 100%);
       ${lit ? `filter:drop-shadow(0 0 ${C.ledGlowBlur}px ${C.led})` : ''}`;
@@ -89,8 +91,8 @@ function key(id) {
 
 function preset() {
   const el = document.createElement('div'); el.className = 'item'; el.dataset.id = 'preset';
-  const pw = compact ? Math.max(G.compactPresetMinWidth, W * G.compactPresetFraction) : Math.min(G.presetMaxWidth, W * G.presetWidthFraction);
-  el.style.cssText = `height:${G.controlHeight}px;width:${pw}px;padding:0 ${G.presetPadX}px;justify-content:space-between`;
+  const pw = compact ? `flex:1 1 0;min-width:${G.compactPresetMinWidth}px` : `width:${Math.min(G.presetMaxWidth, W * G.presetWidthFraction)}px`;
+  el.style.cssText = `height:${G.controlHeight}px;${pw};padding:0 ${G.presetPadX}px;justify-content:space-between`;
   const lab = document.createElement('span'); lab.className = 'lab';
   lab.style.cssText = `width:100%;justify-content:space-between;font:${Y.preset.weight} ${Y.preset.size}px/1 "${Y.preset.family}";letter-spacing:${Y.preset.trackingEm}em;text-transform:none`;
   lab.innerHTML = `<span>${(q.get('preset') || 'Default')}${q.get('edited') ? T.labels.presetEdited : ''}</span><span style="font-size:${Y.presetArrowSize}px;opacity:${Y.presetArrowOpacity}">${T.labels.presetArrow}</span>`;
@@ -102,14 +104,14 @@ let lastPair = null;
 for (const id of T.order) {
   if (compact && T.compactHidden.includes(id)) continue;
   let el;
-  if (id === 'mark') { el = document.createElement('img'); el.src = 'private/4_white.png';
+  if (id === 'mark') { el = document.createElement('img'); el.src = MODE === 'dark' ? 'private/4_black.png' : 'private/4_white.png';
     el.style.cssText = `height:${G.markHeight}px;margin-right:${G.markGapRight}px;display:block;flex:none`; }
   else if (id === 'name') { el = document.createElement('span'); el.textContent = q.get('name') || 'PRODUCT';
     el.style.cssText = `font:${Y.name.weight} ${Y.name.size}px/1 "${Y.name.family}";letter-spacing:${Y.name.trackingEm}em;margin:0 ${G.nameGapX}px;flex:none`; }
   else if (id === 'separator') { el = document.createElement('span');
     el.style.cssText = `width:${G.separatorBox}px;height:${G.controlHeight}px;flex:none;background:${C.ink};opacity:${C.separatorOpacity};
       clip-path:polygon(0 0,${G.separatorStroke}px 0,${G.cutOffset + G.separatorStroke}px 100%,${G.cutOffset}px 100%)`; }
-  else if (id === 'spacer') { el = document.createElement('span'); el.className = 'spacer'; }
+  else if (id === 'spacer') { el = document.createElement('span'); el.className = 'spacer'; if (compact) el.style.flex = '0 0 0'; }
   else if (id === 'preset') { el = preset(); frames.push([el, id, 'preset']); }
   else { el = key(id); frames.push([el, id, 'key']); }
   // keys that form a pair sit closer together
@@ -118,5 +120,6 @@ for (const id of T.order) {
   lastPair = id;
   bar.appendChild(el);
 }
-document.fonts.ready.then(() => { frames.forEach(f => frame(...f)); document.body.dataset.ready = '1'; });
+document.fonts.ready.then(() => { frames.forEach(f => frame(...f)); document.body.dataset.ready = '1';
+  const last = bar.lastElementChild.getBoundingClientRect(); document.body.dataset.fits = (last.right <= W - G.padX + 0.5) ? '1' : '0'; });
 </script></body></html>

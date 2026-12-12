@@ -1,7 +1,8 @@
-# 4 top bar — "Silkscreen" — build specification v1.0.0
+# 4 top bar — "Silkscreen" — build specification v1.1.0
 
 **Status:** approved 2026-12-12. The owner chose study T2 and said it must "always stay the exact same in every plugin."
-**Authoritative values:** `tokens/top_bar.tokens.json` (v1.0.0). This document explains them; it never overrides them.
+**v1.1.0 (same day, owner):** the power key is BYPASS; lighter plugins get a dark-ink version of the bar; Learn is removed.
+**Authoritative values:** `tokens/top_bar.tokens.json` (v1.1.0). This document explains them; it never overrides them.
 **Reference implementation:** `reference/top_bar/index.html`. It reads only the generated tokens. If a plugin differs from the reference, the plugin is wrong.
 **Generated constants:** `generated/TopBarTokens.h` (C++) and `generated/top_bar_tokens.js` (reference page), made by `tools/gen_top_bar.py`.
 
@@ -11,11 +12,11 @@ Units are logical px at 100 % host scale. Angles are measured from horizontal.
 
 ## 1. What it is
 The bar is **silkscreen printed onto the plugin's own faceplate**. It has no surface of its own. The faceplate runs under it, and the bar adds only:
-1. white ink (text, icons, the 4, 1 px outlines)
+1. one ink colour for text, icons, the 4 and 1 px outlines: **white** on dark plates, **black** on light plates (§4)
 2. a faint legibility shade
 3. one bottom rule
 
-It is identical in every 4 plugin: same height, contents, order, type, ink, angles and behaviour. A product changes only its name, its preset name and the colour that shows *through* the bar (its own plate).
+It is identical in every 4 plugin: same height, contents, order, type, ink, angles and behaviour. A product changes only its name, its preset name and the colour that shows *through* the bar (its own plate). The ink colour is not a choice: it follows from the plate's brightness (§6).
 
 ## 2. Geometry
 | Item | Value | Token |
@@ -47,24 +48,30 @@ Every key, the preset window, the separators and the power LED are **parallelogr
 - Inner padding 16. The ▼ sits at the right edge at 9 px, 70 % opacity.
 
 ## 3. Contents and order (fixed)
-`4 · PRODUCT NAME │ ◀ ▶ · [preset name ▼] · save · revert │ A B · Copy Paste ……… Learn · settings · ⋯ · IN`
+`4 · PRODUCT NAME │ ◀ ▶ · [preset name ▼] · save · revert │ A B · Copy Paste ……… settings · ⋯ · BYPASS`
 
 - Order comes from `tokens.order`. No plugin may add, remove or reorder items.
 - Product-specific functions go on the face or in the ⋯ menu, never in the bar.
-- **Compact mode** applies when the window is narrower than **760 px** (`compactBreakpoint`). Revert, Copy, Paste, Learn and settings move into ⋯. Everything else stays where it is.
-- The power key reads **IN**: lit means the plugin is processing. *Open: the owner hasn't yet chosen between IN and BYPASS. Until then IN is used.*
+- **Compact mode** applies when the window is narrower than **940 px** (`compactBreakpoint`).
+  - Revert, Copy, Paste and settings move into ⋯. Everything else stays where it is.
+  - The preset window takes the space left, at least 84 px.
+  - The narrowest supported window is 580 px (`minWindowWidth`).
+  - `reference/top_bar/fitcheck.js` proves every product name fits in both ink modes at 580, 677, 939, 940, 1000 and 1600 px.
+  - 940 is measured: the full bar with the longest name (ATELIER) needs about 925 px.
+- The power key reads **BYPASS** (owner, 2026-12-12). It is **on** (solid ink, LED lit) while the plugin is bypassed, and off while it's processing.
+- **Learn is not in the bar** (owner: "learn is useless"). MIDI learn, where a product has it, lives on the controls or in the ⋯ menu.
 
 ## 4. Ink, type and the 4
 | Item | Value |
 |---|---|
-| Ink | **#FFFFFF** for all text, icons, outlines, the rule and the 4 (`colour.ink`) |
+| Ink | **light mode #FFFFFF** on dark plates; **dark mode #000000** on light plates (`inkModes`). One ink per bar: all text, icons, outlines, the rule and the 4 use it |
 | UI labels | Archivo Narrow 600, 11.5 px, UPPERCASE, tracking 0.10 em |
 | Product name | Archivo Narrow 600, 14 px, UPPERCASE, tracking 0.18 em |
 | Preset name | IBM Plex Mono 500, 13 px, as typed, tracking 0. A modified preset adds " *" |
-| Text shadow | 0 1 px 1 px, black at 35 % (helps over textured plates) |
-| The 4 | `brand.mark.4.white`, 26 px tall, at the far left, 2 px gap to the name |
+| Text shadow | light mode: 0 1 px 1 px black at 35 %. Dark mode: 0 1 px 0 white at 35 % (a faint letterpress edge) |
+| The 4 | 26 px tall, at the far left, 2 px gap to the name. Light mode: `brand.mark.4.white`. Dark mode: `brand.mark.4`, the master in its original black |
 
-- **The white 4** is made only by `tools/make_mark_variants.py`: colour change only. The master's alpha and proportions are copied exactly, and the script refuses to write a file if the alpha differs.
+- **The white 4 (and the black crop used by the reference)** is made only by `tools/make_mark_variants.py`: colour change only. The master's alpha and proportions are copied exactly, and the script refuses to write a file if the alpha differs.
 - It's never redrawn, outlined, shadowed differently from the text, or replaced by a font glyph.
 - **Fonts ship with the plugin.** Both are under the SIL Open Font License; `tools/fetch_fonts.sh` fetches them. A system font is never acceptable.
 - **At 100 % scale, 11.5 px is the smallest text in the bar.** It is never reduced to make content fit. Compact mode exists for that.
@@ -78,11 +85,11 @@ Every key, the preset window, the separators and the power LED are **parallelogr
 | On (A or B selected, IN lit) | solid ink fill. The label takes the product's plate colour (`plateBase`), so it reads as cut out of the stamp | – |
 | Keyboard focus | a second 75° outline 2 px outside the key, ink at 70 % | `focusOffset`, `focusOpacity` |
 | Disabled (e.g. Paste with nothing copied) | whole key at 42 % opacity, no hover | `disabledOpacity` |
-| Preset window | outline + black fill at 45 % | `presetFill` |
-| Power LED | 9 × 5 px parallelogram (75°). Amber #FFB347 with a 5 px glow when processing; black at 45 % when bypassed | `led`, `ledOff` |
+| Preset window | outline + fill: black at 45 % (light mode) or white at 45 % (dark mode) | `inkModes.*.presetFill` |
+| BYPASS LED | 9 × 5 px parallelogram (75°). **Amber #FFB347 with a 5 px glow while bypassed** (a warning, in both modes); otherwise black at 45 % (light mode) or 25 % (dark mode) | `led`, `inkModes.*.ledOff` |
 
-- Only A/B and IN have an "on" state.
-- Copy, Paste, Learn and settings act once, or open something; they never stay lit.
+- Only A/B and BYPASS have an "on" state.
+- Copy, Paste and settings act once, or open something; they never stay lit.
 
 ## 6. What the faceplate must provide (rules for every product's face)
 The bar never changes to suit a face. The face has to suit the bar:
@@ -93,8 +100,11 @@ The bar never changes to suit a face. The face has to suit the bar:
 2. **Keep the bar zone clear.**
    - Nothing else may be drawn in the top 40 px: no screws, labels, artwork, product wordmark or highlights stronger than the plate's own texture.
    - Screws and the product wordmark go below the bar zone.
-3. **Contrast.**
-   - Measured over the bar zone *with the shade applied*, at least 95 % of pixels must give white **4.5 : 1** contrast or more. That means relative luminance 0.183 or below (`plate.*`).
+3. **Contrast decides the ink.**
+   - Measured over the bar zone *with the shade applied*, at least 95 % of pixels must meet **4.5 : 1** with the ink.
+   - **Light ink (white):** plate luminance 0.183 or below.
+   - **Dark ink (black):** plate luminance 0.175 or above.
+   - The product uses whichever mode its plate passes. A plate that passes neither (mixed or mid-tone) must change; the bar never does.
    - Measured on the study captures (without the shade):
 
      | Product | Contrast | Result |
@@ -103,10 +113,9 @@ The bar never changes to suit a face. The face has to suit the bar:
      | MQ-5 | 17 : 1 | passes |
      | Thudi | 9 : 1 | passes |
      | Cry | 4.1 : 1 on average, brightest 5 % at 2.0 : 1 | **fails**: its top-left highlight must be toned down in the bar zone |
-     | Atelier | 1.3 : 1 | **fails**: light UI |
-     | Kural | not measured yet | light UI, likely fails |
+     | Atelier | 1.3 : 1 with white | light plate → **dark ink** |
+     | Kural | not measured yet | light plate → **dark ink** (expected) |
 
-   - **Open:** what light-themed products do (Kural, Atelier) is not decided. See §9.
 4. **`plateBase`.** Each product declares one plate colour, used for the label of an "on" key. It's a product token, not a bar token.
 
 ## 7. Scaling and rendering
@@ -114,27 +123,27 @@ The bar never changes to suit a face. The face has to suit the bar:
 - **Outlines and the rule are snapped to whole device pixels:** 1 px at 100 %, 1 px at 125 %, 2 px at 150 % and 200 %. The 125 % and 150 % study renders show soft lines without snapping.
 - Polygon corners are positioned on the half-pixel so the lines stay crisp.
 - The white 4 is drawn from the master-resolution white asset, scaled down. It's never stored at bar size.
-- The bar is drawn by the UI thread only. It never reads audio data except the IN state and the preset name.
+- The bar is drawn by the UI thread only. It reads no audio data; only the bypass state and the preset name.
 
 ## 8. Behaviour (same in every plugin)
 - **◀ ▶** step through presets in the current list order. **Preset window click** opens the preset menu. **Save** opens Save As. **Revert** reloads the stored preset and clears "*".
 - **A / B:** two complete states held in memory. Clicking the other letter switches. **Copy** copies the active slot; **Paste** pastes into it.
-- **IN:** the host-bypass parameter. A click toggles it, and the change is recorded as one automation gesture.
+- **BYPASS:** the host bypass parameter. A click toggles it, and the change is recorded as one automation gesture. Lit = bypassed.
 - **Keyboard:** Tab or Shift-Tab moves the focus in bar order; Space or Return activates; ◀ ▶ also respond to the arrow keys while the preset window has focus.
-- **Accessibility:** every key has an accessible name, such as "Previous preset", "Save preset", "Compare slot A" or "Plugin on".
+- **Accessibility:** every key has an accessible name, such as "Previous preset", "Save preset", "Compare slot A" or "Bypass plugin".
 
-*To be verified in a working build: drag-free clicks, FL Studio host shortcuts, automation recording of IN.*
+*To be verified in a working build: drag-free clicks, FL Studio host shortcuts, automation recording of BYPASS.*
 
-## 9. Open items (not decided; nothing here may be assumed)
-1. **IN or BYPASS** as the power label and meaning.
-2. **Light-themed products** (Kural, Atelier) under a white-ink bar. Options:
-   - their plates go darker
-   - a darker bar zone is allowed only on light plates
-   - a black-ink version of the bar for light plates (the 4 in its original black)
-3. Whether Learn stays in the bar for products without MIDI-learnable parameters (it would show disabled).
-4. Final preset-menu design (not part of this bar spec).
+## 9. Decisions and open items
+Decided on 2026-12-12 by the owner:
+1. The power key is **BYPASS**.
+2. Lighter plugins **change the bar's colour**: dark-ink mode.
+3. **Learn** is removed.
+
+Still open:
+- The final preset-menu design (not part of this bar spec).
 
 ## 10. Changing this spec
 - Any change starts in `tokens/top_bar.tokens.json`: bump `version`, then run `python3 tools/gen_top_bar.py`, which re-checks the tokens.
-- Re-render `reference/top_bar` (`node reference/top_bar/render.js`) and compare.
+- Re-render `reference/top_bar` (`node reference/top_bar/render.js`), run `node reference/top_bar/fitcheck.js` (must say "all fit"), and compare.
 - Log the owner's words in `review/DECISION_LOG.md`. A plugin never carries its own exception to the bar.

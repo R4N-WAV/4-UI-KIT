@@ -29,9 +29,18 @@ def check(t):
     if t["plate"]["zoneHeight"] != g["barHeight"]:
         errs.append("plate.zoneHeight must equal barHeight")
     p = t["plate"]
-    maxL = 1.05 / p["minContrastWithInk"] - 0.05
-    if abs(maxL - p["maxLuminance"]) > 0.002:
-        errs.append(f"plate.maxLuminance {p['maxLuminance']} != 1.05/minContrast - 0.05 = {maxL:.4f}")
+    maxL = 1.05 / p["minContrastWithInk"] - 0.05          # white ink
+    minL = 0.05 * p["minContrastWithInk"] - 0.05          # black ink
+    if abs(maxL - p["maxLuminanceForLightInk"]) > 0.002:
+        errs.append(f"plate.maxLuminanceForLightInk != {maxL:.4f}")
+    if abs(minL - p["minLuminanceForDarkInk"]) > 0.002:
+        errs.append(f"plate.minLuminanceForDarkInk != {minL:.4f}")
+    if set(t["inkModes"]["light"]) != set(t["inkModes"]["dark"]):
+        errs.append("ink modes must define the same keys")
+    if t["inkModes"]["light"]["ink"].upper() != "#FFFFFF" or t["inkModes"]["dark"]["ink"].upper() != "#000000":
+        errs.append("ink modes: light = #FFFFFF, dark = #000000 (owner decisions)")
+    if "learn" in t["order"]:
+        errs.append("Learn was removed from the bar (owner, 2026-12-12)")
     for k in t["compactHidden"]:
         if k not in t["order"]:
             errs.append(f"compactHidden item {k} not in order")
@@ -63,6 +72,21 @@ def main():
              f'inline constexpr const char* kVersion = "{t["version"]}";']
     for k, v in t["geometry"].items():
         lines.append(f"inline constexpr float {cpp_name(k)} = {float(v)}f;")
+    def colour_lines(items, prefix=""):
+        out = []
+        for k, v in items:
+            n = cpp_name(prefix + k[0].upper() + k[1:] if prefix else k)
+            if isinstance(v, (int, float)):
+                out.append(f"inline constexpr float {n} = {float(v)}f;")
+            elif v.startswith("#"):
+                out.append(f"inline constexpr unsigned {n} = 0xFF{v[1:].upper()}u;  // ARGB")
+            else:
+                out.append(f'inline constexpr const char* {n} = "{v}";')
+        return out
+    for mode, vals in t["inkModes"].items():
+        lines.append(f"namespace {mode}Ink {{")
+        lines += colour_lines([(k, v) for k, v in vals.items()])
+        lines.append("}")
     for k, v in t["colour"].items():
         if isinstance(v, (int, float)):
             lines.append(f"inline constexpr float {cpp_name(k)} = {float(v)}f;")
@@ -80,7 +104,6 @@ def main():
     for k, v in t["plate"].items():
         if isinstance(v, (int, float)):
             lines.append(f"inline constexpr float kPlate{k[0].upper() + k[1:]} = {float(v)}f;")
-    lines.append(f'inline constexpr const char* kMarkAssetKey = "{t["mark"]["assetKey"]}";')
     lines.append("}  // namespace four::ui::topbar")
     with open(os.path.join(OUT, "TopBarTokens.h"), "w") as f:
         f.write("\n".join(lines) + "\n")
