@@ -1,0 +1,8 @@
+# Review material held back from this public repo until the owner decides
+# (includes captures from private product repos and the unpublished logo).
+review/baseline/
+review/project_captures/
+review/extract/
+review/originals/
+review/logo/
+review/*.png
