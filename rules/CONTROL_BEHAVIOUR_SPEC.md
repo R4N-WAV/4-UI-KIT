@@ -1,7 +1,7 @@
-# 4 control behaviour — spec v0.1.0 (DRAFT)
+# 4 control behaviour — spec v1.0.0
 
 **Goal:** every 4 plugin *feels* the same in the hand. The same drag distance, fine key, reset, wheel, keyboard and typed entry apply to every knob, slider, selector and button, whatever it looks like.
-**Status:** draft 2026-12-12. Values are proposed; the owner's questions are in §9.
+**Status:** approved 2026-12-12 **by delegation**. The owner said "i honestly dont know", so the recommended values below were adopted. They are retuned after the first hands-on test in FL Studio (§9).
 **Values:** `tokens/controls.tokens.json` → `generated/ControlTokens.h` (C++) and `generated/controls_tokens.js` via `tools/gen_controls.py`.
 **Reference and test:**
 - `reference/controls/index.html` is a working knob, frequency knob, bipolar knob and stepped selector built from the tokens. The drawings are placeholders; only the behaviour counts.
@@ -91,8 +91,17 @@ The cursor stays visible while dragging. No pointer warping.
 
 **Not covered:** FL Studio's own handling of modifier keys. Verify in FL on Windows that Ctrl+click and Shift+drag reach the plugin and aren't taken by FL.
 
-## 9. Questions for the owner
-1. **Drag speed:** 250 px for the full range? Today's plugins range from 220 px (fast) to 600 px (MQ-5, slow).
-2. **Reset:** double-click **and** Ctrl+click, or only one of them?
-3. **Typed entry:** double-click the number to type, while double-clicking the knob resets. OK?
-4. **Centre detent** on bipolar knobs (±dB, pan): yes or no?
+## 9. Decisions and tuning
+Adopted on the owner's delegation (2026-12-12):
+
+| Question | Decision | Why |
+|---|---|---|
+| Drag speed | 250 px for the full range | between today's fastest (220 px) and Anbu's 320 px; MQ-5's 600 px felt slow |
+| Reset | double-click **and** Ctrl+click | double-click is what 7 of the 10 plugins already do; Ctrl+click is MQ-5's and a common habit |
+| Typed entry | double-click the readout; double-clicking the knob resets | the two gestures never collide |
+| Centre detent | yes, 6 px, on bipolar parameters only | makes 0 dB / centre easy to find; Shift-drag skips it |
+
+**Tuning rule:**
+- The first plugin built with this spec is tested by the owner in FL Studio on Windows.
+- If drag speed, fine factor, wheel step or detent width feel wrong, they change in `tokens/controls.tokens.json` (bump the version) and apply to every plugin.
+- They are never tuned per plugin.

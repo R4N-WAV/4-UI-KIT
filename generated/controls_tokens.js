@@ -2,8 +2,8 @@
 window.CONTROLS = {
  "$schema_note": "4 UI KIT control behaviour tokens: how every knob, slider, selector and button responds to mouse, wheel and keyboard. Explained in rules/CONTROL_BEHAVIOUR_SPEC.md. Tested by reference/controls/behaviour_test.js. Distances in logical px at 100 % (they scale with the host scale).",
  "component": "controls",
- "version": "0.1.0",
- "status": "draft 2026-12-12: proposed values, owner questions in the spec §9",
+ "version": "1.0.0",
+ "status": "approved 2026-12-12 by delegation: the owner said \"i honestly dont know\", so Claude's recommended values were adopted (250 px drag, double-click and Ctrl+click reset, typed entry on the readout, centre detent on bipolar parameters). Retune after the first test in FL Studio on Windows; the owner may override any value.",
  "continuous": {
   "dragAxes": "both: up or right increases, down or left decreases",
   "dragFullTravelPx": 250,
