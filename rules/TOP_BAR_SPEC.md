@@ -82,7 +82,7 @@ Every key, the preset window, the separators and the power LED are **parallelogr
 | Default | 1 px ink outline, no fill | – |
 | Hover | outline + ink fill at 12 % | `hoverFillOpacity` |
 | Pressed | outline + ink fill at 24 % | `pressedFillOpacity` |
-| On (A or B selected, IN lit) | solid ink fill. The label takes the product's plate colour (`plateBase`), so it reads as cut out of the stamp | – |
+| On (A or B selected; BYPASS while bypassed) | solid ink fill. The label takes the product's plate colour (`plateBase`), so it reads as cut out of the stamp | – |
 | Keyboard focus | a second 75° outline 2 px outside the key, ink at 70 % | `focusOffset`, `focusOpacity` |
 | Disabled (e.g. Paste with nothing copied) | whole key at 42 % opacity, no hover | `disabledOpacity` |
 | Preset window | outline + fill: black at 45 % (light mode) or white at 45 % (dark mode) | `inkModes.*.presetFill` |
