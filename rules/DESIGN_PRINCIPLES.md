@@ -1,0 +1,28 @@
+# 4 design principles (family-wide)
+
+**Status per line:**
+- **confirmed** means the owner decided it.
+- **proposed** means it's recommended, but a product session must ask the owner before relying on it.
+
+Product-specific preferences live in `products/PRODUCT_NOTES.md`, not here.
+
+## The specs these principles point to
+| Area | Document | Status |
+|---|---|---|
+| Brand, logo, names | `rules/BRAND.md` | confirmed |
+| Top bar (identical in every plugin) | `rules/TOP_BAR_SPEC.md` + `tokens/top_bar.tokens.json` | confirmed v1.1.0 |
+| Rendering and lighting | `rules/RENDERING_GUIDE.md` + `tokens/render.tokens.json` | confirmed v1.0.0 |
+
+## Principles
+| # | Principle | Status |
+|---|---|---|
+| P1 | **Same maker, own personality.** Products are recognisably from one maker because of the shared frame (top bar), the shared studio (rendering guide) and the 4, not because their faces look alike. Layout, plate colour, controls, wordmark and the main feature belong to each product. | confirmed |
+| P2 | **Hierarchy:** every face has one obvious main control or display. No rows of identical small controls. (Owner on Isai: "never felt tempted to use Isai because of its billion identical tiny knobs.") | confirmed |
+| P3 | **No default parts.** There is no standard knob library: each product designs its own parts, and the rendering guide makes them look made in the same studio. (The parked parts study is in `rules/PARTS_CATALOGUE_DRAFT.md`.) | confirmed |
+| P4 | **Analog, honest, not AI-looking:** real materials, real scale, small real imperfections, one light. See rendering guide sections 4–5. | confirmed |
+| P5 | **Faces must make room for the top bar:** the plate runs up to the top edge, the top 40 px stay clear, and the bar zone passes the contrast rule. See top-bar spec §6. | confirmed (follows from the bar) |
+| P6 | **No preset controls inside a face.** Presets, A/B and bypass live only in the top bar. | proposed |
+| P7 | **State is readable without colour alone:** every on/off or mode state also changes shape, position, light or text. | proposed |
+| P8 | **One typeface system per product, always shipped with the plugin.** Never a system font. The top bar uses Archivo Narrow and IBM Plex Mono for every product. | proposed (bar part confirmed) |
+| P9 | **Dense tools** may follow MQ-5's proportions as a model: a header, one large display, a row of identical modules. | confirmed as a reference, not a template |
+| P10 | **Identity codes never change:** parameter IDs, ranges, defaults, saved state, manufacturer and plugin codes stay as they are through any redesign. | confirmed |

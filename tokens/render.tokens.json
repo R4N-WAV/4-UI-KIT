@@ -1,0 +1,71 @@
+{
+  "$schema_note": "4 UI KIT rendering and lighting tokens: the ONLY source of render settings for every 4 plugin face. Explained in rules/RENDERING_GUIDE.md. Checked by tools/light_panel.",
+  "component": "render",
+  "name": "4 Studio",
+  "version": "1.0.0",
+  "status": "approved 2026-12-12: owner chose rig L1 'Studio 45'; wear level is chosen per product",
+
+  "camera": {
+    "projection": "orthographic",
+    "view": "along the panel normal, no tilt, no perspective",
+    "pxPerMm": 4,
+    "renderScale": 2,
+    "deliverScales": [1, 2],
+    "supersample": 2
+  },
+
+  "rig": {
+    "id": "L1",
+    "name": "Studio 45",
+    "key": { "azimuthDeg": 135, "elevationDeg": 45, "angularRadiusRad": 0.11, "gain": 3.2,
+             "reflectionColour": [1.0, 0.96, 0.90], "diffuseColour": [1.0, 1.0, 1.0], "diffuseGain": 0.92 },
+    "fill": { "gain": 0.34, "colour": [1.0, 1.0, 1.0], "type": "hemisphere from above-front with ambient occlusion" },
+    "rim": { "gain": 1.1, "direction": "low from the right" },
+    "overheadOnCameraAxis": false,
+    "panelFalloff": { "brightestAt": "upper left", "lowerRightFactor": 0.85 },
+    "shadows": "soft; ambient occlusion in creases; never hard black",
+    "azimuthNote": "0 = from the right, 90 = from above (screen up); 135 = upper left. Shadows fall to the lower right."
+  },
+
+  "colour": {
+    "workflow": "author in sRGB, render linear, output 8-bit sRGB",
+    "toneCurve": { "linearUpTo": 0.82, "rolloff": "tanh to 1.0" },
+    "exposureCheck": { "patch": "GREY 18", "targetSrgb": 118, "tolerance": 3, "note": "measured on the light test panel" },
+    "gradingPerProduct": false
+  },
+
+  "materials": {
+    "albedoSrgbRange": [20, 235],
+    "roughness": { "flockOrSand": 0.8, "paintOrPlate": [0.55, 0.7], "satinAnodised": 0.4, "glossPlasticOrGlass": [0.06, 0.2] },
+    "plateDerivedColours": "darks, lights and metals on a face are derived from the plate colour"
+  },
+
+  "imperfection": {
+    "plateAlbedoVariationMax": 0.03,
+    "plateHeightVariationMaxMm": 0.01,
+    "partOffCentreMaxMm": 0.1,
+    "partRotationMaxDeg": 1.0,
+    "wearLevels": { "0": "clean", "1": "handled: fine dust, slightly chipped pointer paint", "2": "used: stains, edge wear" },
+    "wearRule": "each product declares exactly one wear level for its whole face",
+    "forbidden": ["random grime", "scratches over printing", "glow added for effect"]
+  },
+
+  "emitters": {
+    "lampAmber": "#FFB341",
+    "barLedAmber": "#FFB347",
+    "spillGaussiansMm": [2.2, 7.0],
+    "displays": "glow faintly; may light their own bezel, never the whole panel"
+  },
+
+  "liveDrawn": {
+    "rule": "vector-drawn UI (top bar, LCDs, meters) follows the same light",
+    "highlightEdges": "upper left",
+    "shadowOffsetPx": [1, 1]
+  },
+
+  "calibration": {
+    "scene": "tools/light_panel/light_panel.py",
+    "reference": "reference/light_panel/reference_swatches.json",
+    "maxDeltaE2000": 3.0
+  }
+}

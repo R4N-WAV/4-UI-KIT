@@ -1,0 +1,80 @@
+# 4 UI KIT — start here
+
+This repo holds the **design system for every plugin made under the 4** (R4N's blackletter 4; working company name "4 Audio", provisional). Future sessions use it while redesigning the plugins **one at a time**.
+
+## Authoritative files (read before touching a plugin's UI)
+| What | File | Status |
+|---|---|---|
+| Family principles | `rules/DESIGN_PRINCIPLES.md` | confirmed / proposed per line |
+| Brand, logo, names | `rules/BRAND.md` | confirmed |
+| **Top bar** (identical in every plugin) | `rules/TOP_BAR_SPEC.md`; values in `tokens/top_bar.tokens.json` | confirmed v1.1.0 |
+| **Rendering and lighting** ("4 Studio", rig L1) | `rules/RENDERING_GUIDE.md`; values in `tokens/render.tokens.json` | confirmed v1.0.0 |
+| Product facts and the owner's preferences | `products/PRODUCT_NOTES.md` | per product |
+| Every decision, in the owner's words | `review/DECISION_LOG.md` | log |
+
+- **Token files are the only source of numbers.** Docs explain them and never override them.
+- Generated code (`generated/`) comes from tokens via `tools/gen_top_bar.py`. Never edit it by hand.
+
+## Rules for a session that works on this kit or on a plugin
+1. **Read the decision log first.** Don't ask the owner again about anything marked confirmed. Silence is never approval: proposed stays proposed.
+2. **One plugin at a time.** Read-only inspection of product repos unless the owner authorises edits to that repo. Preserve parameter IDs, ranges, defaults, saved state and manufacturer/plugin codes.
+3. **Never redraw the 4.** Colour versions come only from `tools/make_mark_variants.py`.
+4. **Exceptions** to a family rule need the owner's explicit approval, logged with reason and scope (rendering guide §9). A plugin never carries a silent exception.
+5. **Report honestly:** a browser or Linux render is not an FL Studio or Windows test. Say which one you ran.
+6. **Private material stays out of git:**
+   - product screenshots: `review/originals`, `review/baseline`, `review/project_captures`
+   - third-party references: `review/research/supplied`
+   - the logo master: `assets/private/`
+
+   These folders are gitignored because the repo is public.
+
+## Commands
+```bash
+tools/fetch_fonts.sh
+```
+Fetches the open-licence fonts for the top-bar reference and the light test panel.
+
+```bash
+python3 tools/gen_top_bar.py
+```
+Checks the top-bar tokens and regenerates `generated/TopBarTokens.h` and `generated/top_bar_tokens.js`. It fails on inconsistent tokens.
+
+```bash
+node reference/top_bar/fitcheck.js
+```
+Must print `all fit`: 10 product names × 6 widths × 2 ink modes.
+
+```bash
+node reference/top_bar/render.js
+```
+Renders the bar's states, ink modes and scales to `reference/top_bar/out/`. The product shots need private captures.
+
+```bash
+python3 -I tools/make_mark_variants.py assets/private/4_master.png reference/top_bar/private
+```
+Makes the white and black versions of the 4 (colour only, alpha verified).
+
+```bash
+tools/light_panel/run.sh
+```
+Builds the renderer, renders the 4 light test panel in rig L1 and checks it against `reference/light_panel/`. Must print `PASS`.
+
+Requirements: python3 with numpy, scipy and pillow; g++ (C++17); node with Playwright (Chromium).
+
+## How to redesign a plugin with this kit (checklist)
+1. Read `products/PRODUCT_NOTES.md` for the product: what the owner wants kept, known issues, which branch is current.
+2. **Top bar:**
+   - Build the bar from `generated/TopBarTokens.h` (C++) following `TOP_BAR_SPEC.md`: order, cut, states, compact mode, BYPASS, ink mode.
+   - Remove preset/bypass controls from the face (P6: ask first).
+3. **Face layout:** the plate reaches the top edge, the top 40 px are clear, and the bar zone passes the contrast rule. Choose the ink mode by measurement.
+4. **Rendering:** render the face in the 4 Studio rig.
+   - Pass the light test panel with that pipeline first; a Blender pipeline needs a scene that builds the same panel.
+   - Declare the product's wear level (0, 1 or 2).
+5. **Live-drawn parts** follow the same light (rendering guide §7).
+6. **Verify** at 100/125/150/200 % and in FL Studio on Windows when possible, and log what was and wasn't tested.
+
+## Open items (owner has not decided)
+- The preset menu design (what opens from the bar's preset window).
+- Whether and how the 4 is also stamped on the face (`BRAND.md` B8).
+- Proposed principles P6–P8.
+- Whether private review material may ever be committed.

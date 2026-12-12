@@ -1,6 +1,6 @@
 # 4 parts catalogue — PARKED (2026-12-12)
 
-> **Parked by the owner:** "maybe not create default knobs, but instead create rendering and lighting guidelines". Consistency is now handled by `RENDERING_GUIDE_DRAFT.md`. This file is kept as reference: the inch size series and the knob study may still be useful.
+> **Parked by the owner:** "maybe not create default knobs, but instead create rendering and lighting guidelines". Consistency is now handled by `RENDERING_GUIDE.md`. This file is kept as reference: the inch size series and the knob study may still be useful.
 
 ## Original draft (round 1)
 

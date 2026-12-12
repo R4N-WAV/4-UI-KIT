@@ -12,3 +12,13 @@ get() {  # family-query  output-file : take the latin subset
 }
 get 'Archivo+Narrow:wght@600' ArchivoNarrow-600.woff2
 get 'IBM+Plex+Mono:wght@500' IBMPlexMono-500.woff2
+
+# Light test panel (PIL needs TrueType: request without a browser user agent)
+OUT2=tools/light_panel/fonts; mkdir -p "$OUT2"
+getttf() {
+  local u; u=$(curl -fsS "https://fonts.googleapis.com/css2?family=$1" | grep -o 'https://fonts.gstatic.com[^)]*\.ttf' | head -1)
+  curl -fsS -o "$OUT2/$2" "$u"; echo "$2 $(wc -c <"$OUT2/$2") bytes"
+}
+getttf 'Barlow+Semi+Condensed:wght@500' BarlowSemiCondensed-500.ttf
+getttf 'Barlow+Semi+Condensed:wght@600' BarlowSemiCondensed-600.ttf
+getttf 'Barlow+Semi+Condensed:wght@700' BarlowSemiCondensed-700.ttf
