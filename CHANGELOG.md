@@ -1,5 +1,14 @@
 # 4 UI KIT versions
 
+## 1.2.0 (2026-12-12)
+Owner: "I should be able to make plugins slimmer than 580px width, and the top menu bar needs to scale accordingly. It's lazy work to just give up at minimum 580px. Find a solution." Then: "Nothing must lose its functionality. Everything must still be readable, and nothing should be hidden into the three dots; if possible though."
+- **Any plugin width.** The 580 px minimum is gone.
+- **Top bar 1.2.0: nothing is ever hidden.** Compact mode (Revert, Copy, Paste, settings into ⋯ below 940 px) is gone. Where one row doesn't fit, the bar **wraps onto more 40 px rows** in fixed groups, using the fewest rows and splitting them evenly. Text stays 11.5 px. Only below 170 px is the whole bar drawn scaled. The rule is one function, `reference/top_bar/layout.js`, ported step for step to the JUCE module.
+- **Preset menu 1.1.0:** sits under the wrapped bar; below 580 px one column, categories open in place, tabs and actions wrap. Nothing hidden.
+- **Faces:** the bar zone is the bar's height for the window width (`TopBar::getHeightForWidth`, face description `barRows`). The face check has no minimum width.
+- **Consequence:** windows narrower than about 840 px get a two-row bar (80 px), Cry's 580 px and Thudi's 677 px included. Cry's menu then needs a window at least 290 px tall.
+- Checks: bar fit at 16 widths, 1600 down to 120 px; menu fit with minimum heights per narrow width; JUCE: 34 behaviour checks, 21 cases matching the browser.
+
 ## 1.1.0 (2026-12-12)
 - **Manufacturer code `4Aud`** for every plugin (owner: "4Aud"), replacing R4Nx, R4Nw, R4nW, R4Nn and XAud. `tokens/brand.json` 1.1.0; the generated metadata now sets `PLUGIN_MANUFACTURER_CODE 4Aud`. Once released it never changes.
 - Open items now: IH1's DAW category; the preset menu's unsaved-edits row and Esc / click-outside closing; principles P6 and P7; whether private review material may ever be committed.

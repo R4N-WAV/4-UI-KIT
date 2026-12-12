@@ -37,10 +37,6 @@ public:
     std::function<void()> onCopySlot, onPasteSlot, onSettings, onMenu;
     std::function<void (bool bypassed)> onBypassChanged;   // only used when no parameter is attached
 
-    /** In compact mode Revert, Copy, Paste and Settings live in the ... menu: call this from onMenu to add them
-        (wired to the callbacks above) before the product's own items. Adds nothing in full mode. */
-    void addCompactItemsTo (juce::PopupMenu&);
-
     /** Where the preset menu must open: the preset window's bounds in this component. */
     juce::Rectangle<int> getPresetWindowBounds() const;
 
@@ -48,7 +44,13 @@ public:
     struct Item { juce::String id; juce::Rectangle<float> bounds; };
     /** Every item of the bar in order, as laid out for the current width (spacers included). */
     const std::vector<Item>& getItems() const noexcept { return items; }
-    bool isCompact() const noexcept { return compact; }
+    /** Rows in use: 1, or more when the window is too narrow for one (nothing is ever hidden; TOP_BAR_SPEC section 3). */
+    int getRows() const noexcept { return rows; }
+    /** Below kScaleBelowWidth the bar is laid out at that width and drawn scaled: this factor (else 1). */
+    float getScale() const noexcept { return uiScale; }
+    /** The bar's height in a window this wide (rows x kRowHeight, scaled below kScaleBelowWidth). Give the bar this
+        height in resized(); the face keeps this zone clear. */
+    int getHeightForWidth (int windowWidth) const;
     /** True when everything fits inside the padding and the preset window does not collide (the fit check). */
     bool fits() const;
 
@@ -69,15 +71,18 @@ private:
     InkMode ink = InkMode::light;
     juce::Colour plateBase { 0xff202020 };
     juce::String productName { "PRODUCT" }, presetName { "Default" };
-    bool presetEdited = false, bypassed = false, compact = false;
+    bool presetEdited = false, bypassed = false;
+    float uiScale = 1.0f;
+    int rows = 1;
     int activeSlot = 0;
     juce::Image markWhite, markBlack;
     std::vector<Item> items;
-    std::map<juce::String, std::unique_ptr<Key>> keys;
+    std::map<juce::String, std::unique_ptr<Key>> keys;   // every key, always shown
     juce::String forcedHover, forcedPressed, forcedFocus;
     std::unique_ptr<juce::ParameterAttachment> bypassAttachment;
 
     void layoutItems();
+    int layoutFor (float windowWidth, std::vector<Item>& out, float& scale) const;
     float markWidth() const;
     void keyClicked (const juce::String& id);
     juce::Colour inkColour() const { return Style::ink (ink); }

@@ -7,13 +7,6 @@ namespace
     constexpr float kArrowGap = 6.0f;        // preset name to the arrow
     constexpr float kArrowAdvanceEm = 0.78f; // width of the arrow glyph box, in em of its size
 
-    bool inList (const char* const* list, int n, const juce::String& id)
-    {
-        for (int i = 0; i < n; ++i)
-            if (id == list[i])
-                return true;
-        return false;
-    }
     bool isPairSecond (const juce::String& id, const juce::String& prev)
     {
         for (int i = 0; i + 1 < topbar::kPairsCount; i += 2)
@@ -90,6 +83,7 @@ public:
         const bool on = isOn();
         over = (over && isEnabled()) || bar.forcedHover == id;
         down = (down && isEnabled()) || bar.forcedPressed == id;
+        g.addTransform (juce::AffineTransform::scale (bar.uiScale));   // below kScaleBelowWidth everything is scaled
         const auto r = frame;
 
         juce::Colour fill = juce::Colours::transparentBlack;
@@ -153,7 +147,8 @@ public:
         Style::drawGlyph (g, 0x25BC, box, c.withMultipliedAlpha (topbar::kFontPresetArrowOpacity));
     }
 
-    /** The exact (fractional) item box in this component's coordinates: the component itself is whole pixels. */
+    /** The exact (fractional) item box in layout px, relative to this component's origin divided by the bar's scale:
+        the component itself sits on whole pixels. */
     juce::Rectangle<float> frame;
 
 private:
@@ -236,15 +231,12 @@ void TopBar::keyClicked (const juce::String& id)
     }
 }
 
-void TopBar::addCompactItemsTo (juce::PopupMenu& m)
+int TopBar::getHeightForWidth (int w) const
 {
-    if (! compact)
-        return;
-    m.addItem ("Revert preset", [this] { keyClicked ("revert"); });
-    m.addItem ("Copy slot", [this] { keyClicked ("copy"); });
-    m.addItem ("Paste slot", keys["paste"]->isEnabled(), false, [this] { keyClicked ("paste"); });
-    m.addItem ("Settings", [this] { keyClicked ("settings"); });
-    m.addSeparator();
+    std::vector<Item> tmp;
+    float sc = 1.0f;
+    const int r = layoutFor ((float) w, tmp, sc);
+    return juce::roundToInt ((float) r * topbar::kRowHeight * sc);
 }
 
 juce::Rectangle<int> TopBar::getPresetWindowBounds() const { return keys.at ("preset")->getBounds(); }
@@ -257,57 +249,187 @@ float TopBar::markWidth() const
     return topbar::kMarkHeight * (float) img.getWidth() / (float) img.getHeight();
 }
 
+// The wrap rule (TOP_BAR_SPEC section 3), step for step as reference/top_bar/layout.js.
+int TopBar::layoutFor (float realW, std::vector<Item>& out, float& scale) const
+{
+    using G = juce::String;
+    scale = realW < topbar::kScaleBelowWidth ? juce::jmax (0.01f, realW / topbar::kScaleBelowWidth) : 1.0f;
+    const float LW = realW / scale, avail = LW - 2.0f * topbar::kPadX;
+    auto margin = [] (const G& id) { return id == "name" ? std::pair<float, float> (topbar::kNameGapX, topbar::kNameGapX)
+                                          : id == "mark" ? std::pair<float, float> (0.0f, topbar::kMarkGapRight) : std::pair<float, float> (0.0f, 0.0f); };
+    auto height = [] (const G& id) { return id == "mark" ? topbar::kMarkHeight : id == "name" ? topbar::kFontNameSize : topbar::kControlHeight; };
+    auto widthOf = [this] (const G& id, float presetW)
+    {
+        if (id == "preset") return presetW;
+        if (id == "mark") return markWidth();
+        if (id == "name") return Style::nameText (productName).width();
+        return keys.at (id)->preferredWidth();
+    };
+    auto orderIndex = [] (const G& id) { for (int i = 0; i < topbar::kOrderCount; ++i) if (id == topbar::kOrder[i]) return i; return -1; };
+
+    struct Unit { juce::StringArray items; G before; int group; };
+    std::vector<Unit> groups;
+    for (int i = 0; i < topbar::kGroupItemsCount; ++i)
+    {
+        if (groups.empty() || groups.back().group != topbar::kGroupOf[i])
+            groups.push_back ({ {}, {}, topbar::kGroupOf[i] });
+        groups.back().items.add (topbar::kGroupItems[i]);
+    }
+    int spacerAt = -1;
+    for (size_t g = 1; g < groups.size(); ++g)
+    {
+        const int a = orderIndex (groups[g - 1].items[groups[g - 1].items.size() - 1]), b = orderIndex (groups[g].items[0]);
+        for (int k = a + 1; k < b; ++k)
+        {
+            if (G (topbar::kOrder[k]) == "spacer") groups[g].before = "spacer";
+            else if (G (topbar::kOrder[k]) == "separator" && groups[g].before.isEmpty()) groups[g].before = "separator";
+        }
+        if (groups[g].before == "spacer" && spacerAt < 0) spacerAt = (int) g;
+    }
+    auto groupW = [&] (const Unit& u, float presetW)
+    {
+        float w = 0;
+        for (int i = 0; i < u.items.size(); ++i)
+        {
+            const auto m = margin (u.items[i]);
+            w += widthOf (u.items[i], presetW) + m.first + m.second;
+            if (i) w += isPairSecond (u.items[i], u.items[i - 1]) ? topbar::kPairGap : topbar::kItemGap;
+        }
+        return w;
+    };
+    auto joinW = [] (const Unit& u) { return u.before == "separator" ? 2 * topbar::kItemGap + topbar::kSeparatorBox
+                                           : u.before == "spacer" ? 2 * topbar::kItemGap : topbar::kItemGap; };
+    auto rowW = [&] (const std::vector<Unit>& row, float presetW)
+    {
+        float w = 0;
+        for (size_t i = 0; i < row.size(); ++i) w += (i ? joinW (row[i]) : 0.0f) + groupW (row[i], presetW);
+        return w;
+    };
+    const float pmin = topbar::kPresetMinWidth;
+
+    std::vector<std::vector<Unit>> rowsOut { groups };
+    if (rowW (groups, pmin) > avail + 0.01f)
+    {
+        std::vector<Unit> units;
+        for (auto& g : groups)
+        {
+            const int k = g.items.indexOf ("preset");
+            if (k >= 0 && groupW (g, pmin) > avail + 0.01f)   // only this group may split
+            {
+                juce::StringArray a, c;
+                for (int i = 0; i < g.items.size(); ++i) (i < k ? a : c).add (g.items[i]);
+                c.remove (0);
+                if (! a.isEmpty()) units.push_back ({ a, g.before, -1 });
+                units.push_back ({ juce::StringArray { "preset" }, a.isEmpty() ? g.before : G(), -1 });
+                if (! c.isEmpty()) units.push_back ({ c, {}, -1 });
+            }
+            else
+                units.push_back (g);
+        }
+        // the fewest rows (greedy)...
+        rowsOut.clear();
+        std::vector<Unit> cur;
+        for (auto& u : units)
+        {
+            auto test = cur; test.push_back (u);
+            if (! cur.empty() && rowW (test, pmin) > avail + 0.01f) { rowsOut.push_back (cur); cur.clear(); }
+            cur.push_back (u);
+        }
+        rowsOut.push_back (cur);
+        // ...then the most even split, breaks away from a separator or the spacer costing kBreakPenalty
+        const int n = (int) units.size(), R = (int) rowsOut.size();
+        float bestCost = 1e30f;
+        std::vector<std::vector<Unit>> best;
+        std::function<void (int, int, std::vector<int>)> tryBreaks = [&] (int start, int left, std::vector<int> cuts)
+        {
+            if (left == 1)
+            {
+                std::vector<int> bounds { 0 };
+                bounds.insert (bounds.end(), cuts.begin(), cuts.end());
+                bounds.push_back (n);
+                std::vector<std::vector<Unit>> rs;
+                float widest = 0;
+                for (int r = 0; r < R; ++r)
+                {
+                    rs.emplace_back (units.begin() + bounds[(size_t) r], units.begin() + bounds[(size_t) r + 1]);
+                    widest = juce::jmax (widest, rowW (rs.back(), pmin));
+                }
+                if (widest > avail + 0.01f) return;
+                float cost = widest;
+                for (int c : cuts) if (units[(size_t) c].before.isEmpty()) cost += topbar::kBreakPenalty;
+                if (cost < bestCost - 0.001f) { bestCost = cost; best = rs; }
+                return;
+            }
+            for (int c = start + 1; c <= n - left + 1; ++c) { auto next = cuts; next.push_back (c); tryBreaks (c, left - 1, next); }
+        };
+        tryBreaks (0, R, {});
+        if (! best.empty()) rowsOut = best;
+    }
+
+    out.clear();
+    for (size_t r = 0; r < rowsOut.size(); ++r)
+    {
+        const auto& row = rowsOut[r];
+        bool hasPreset = false;
+        for (auto& u : row) hasPreset = hasPreset || u.items.contains ("preset");
+        float presetW = pmin, free = avail - rowW (row, pmin), spacerW = 0, lead = 0;
+        int firstPost = -1;
+        for (size_t i = 0; i < row.size() && firstPost < 0; ++i)
+            if (row[i].before == "spacer" || (spacerAt >= 0 && row[i].group > groups[(size_t) spacerAt].group))
+                firstPost = (int) i;
+        if (rowsOut.size() == 1)
+        {
+            const float pref = juce::jmin (topbar::kPresetMaxWidth, LW * topbar::kPresetWidthFraction);
+            presetW = juce::jmin (pref, pmin + free);
+            spacerW = juce::jmax (0.0f, free - (presetW - pmin));
+        }
+        else if (hasPreset) presetW += free;
+        else if (firstPost == 0) lead = free;
+        else if (firstPost > 0) spacerW = free;
+        float x = topbar::kPadX + lead;
+        const float cy = (float) r * topbar::kRowHeight + topbar::kBarHeight * 0.5f;
+        for (size_t gi = 0; gi < row.size(); ++gi)
+        {
+            const auto& u = row[gi];
+            if (gi)
+            {
+                if (u.before == "separator") { x += topbar::kItemGap; out.push_back ({ "separator", { x, cy - topbar::kControlHeight * 0.5f, topbar::kSeparatorBox, topbar::kControlHeight } }); x += topbar::kSeparatorBox; }
+                if (u.before == "spacer" || ((int) gi == firstPost && spacerW > 0)) { x += topbar::kItemGap; out.push_back ({ "spacer", { x, cy, spacerW, 0.0f } }); x += spacerW; }
+                x += topbar::kItemGap;
+            }
+            for (int i = 0; i < u.items.size(); ++i)
+            {
+                const auto& id = u.items[i];
+                if (i) x += isPairSecond (id, u.items[i - 1]) ? topbar::kPairGap : topbar::kItemGap;
+                const auto m = margin (id);
+                const float w = widthOf (id, presetW), h = height (id);
+                x += m.first;
+                out.push_back ({ id, { x, cy - h * 0.5f, w, h } });
+                x += w + m.second;
+            }
+        }
+    }
+    return (int) rowsOut.size();
+}
+
 void TopBar::layoutItems()
 {
-    const float W = (float) getWidth(), cy = topbar::kBarHeight * 0.5f;
-    compact = W < topbar::kCompactBreakpoint;
-    struct L { juce::String id; float w, ml, mr, h; };
-    std::vector<L> v;
-    juce::String prev;
-    for (int i = 0; i < topbar::kOrderCount; ++i)
-    {
-        const juce::String id (topbar::kOrder[i]);
-        if (compact && inList (topbar::kCompactHidden, topbar::kCompactHiddenCount, id))
-            continue;
-        L l { id, 0.0f, 0.0f, 0.0f, topbar::kControlHeight };
-        if (id == "mark")           { l.w = markWidth(); l.mr = topbar::kMarkGapRight; l.h = topbar::kMarkHeight; }
-        else if (id == "name")      { l.w = Style::nameText (productName).width(); l.ml = l.mr = topbar::kNameGapX; l.h = topbar::kFontNameSize; }
-        else if (id == "separator") { l.w = topbar::kSeparatorBox; }
-        else if (id == "spacer")    { l.h = 0.0f; }
-        else if (id == "preset")    { l.w = compact ? 0.0f : juce::jmin (topbar::kPresetMaxWidth, W * topbar::kPresetWidthFraction); }
-        else                        { l.w = keys[id]->preferredWidth(); }
-        if (isPairSecond (id, prev))
-            l.ml += topbar::kPairGap - topbar::kItemGap;
-        prev = id;
-        v.push_back (l);
-    }
-    float used = topbar::kItemGap * (float) (v.size() - 1);
-    for (auto& l : v) used += l.w + l.ml + l.mr;
-    const float free = W - 2.0f * topbar::kPadX - used;
-    for (auto& l : v)
-    {
-        if (! compact && l.id == "spacer") l.w = juce::jmax (0.0f, free);
-        if (compact && l.id == "preset")   l.w = juce::jmax (topbar::kCompactPresetMinWidth, free);
-    }
-    items.clear();
-    float x = topbar::kPadX;
-    for (auto& l : v)
-    {
-        x += l.ml;
-        items.push_back ({ l.id, { x, cy - l.h * 0.5f, l.w, l.h } });
-        x += l.w + l.mr + topbar::kItemGap;
-    }
+    rows = layoutFor ((float) getWidth(), items, uiScale);
 }
 
 bool TopBar::fits() const
 {
-    if (items.empty())
-        return true;
-    const float W = (float) getWidth();
-    bool ok = items.back().bounds.getRight() <= W - topbar::kPadX + 0.5f;
-    for (size_t i = 0; i + 1 < items.size(); ++i)
-        if (items[i].id == "preset")
-            ok = ok && items[i].bounds.getRight() <= items[i + 1].bounds.getX() + 0.01f;
+    const float W = (float) getWidth() / uiScale;
+    bool ok = true;
+    const Item* prev = nullptr;
+    for (auto& it : items)
+    {
+        if (it.id == "spacer") continue;
+        ok = ok && it.bounds.getX() >= topbar::kPadX - 0.5f && it.bounds.getRight() <= W - topbar::kPadX + 0.5f;
+        if (prev != nullptr && std::abs (prev->bounds.getCentreY() - it.bounds.getCentreY()) < 1.0f)
+            ok = ok && it.bounds.getX() >= prev->bounds.getRight() - 0.01f;
+        prev = &it;
+    }
     return ok;
 }
 
@@ -319,16 +441,17 @@ void TopBar::resized()
     for (auto& it : items)
         if (auto f = keys.find (it.id); f != keys.end())
         {
-            const auto ib = it.bounds.getSmallestIntegerContainer();
+            const auto ib = (it.bounds * uiScale).getSmallestIntegerContainer();
             f->second->setBounds (ib);
-            f->second->frame = it.bounds - ib.getPosition().toFloat();
+            f->second->frame = it.bounds - ib.getPosition().toFloat() / uiScale;
             f->second->setVisible (true);
         }
 }
 
 void TopBar::paint (juce::Graphics& g)
 {
-    const float W = (float) getWidth(), H = topbar::kBarHeight;
+    g.addTransform (juce::AffineTransform::scale (uiScale));
+    const float W = (float) getWidth() / uiScale, H = (float) rows * topbar::kRowHeight;
     const bool light = ink == InkMode::light;
     // the legibility shade (the bar has no surface of its own)
     g.setGradientFill (juce::ColourGradient (Style::argb (light ? topbar::lightInk::kShadeTopArgb : topbar::darkInk::kShadeTopArgb), 0, 0,
@@ -371,13 +494,14 @@ void TopBar::paint (juce::Graphics& g)
 
 void TopBar::paintOverChildren (juce::Graphics& g)
 {
+    g.addTransform (juce::AffineTransform::scale (uiScale));
     for (auto& k : keys)
     {
         if (! k.second->isVisible())
             continue;
         if (k.second->hasKeyboardFocus (false) || forcedFocus == k.first)
         {
-            const auto r = (k.second->frame + k.second->getPosition().toFloat()).expanded (topbar::kFocusOffset);
+            const auto r = (k.second->frame + k.second->getPosition().toFloat() / uiScale).expanded (topbar::kFocusOffset);
             Style::drawCutFrame (g, r, inkColour().withAlpha (topbar::kFocusOpacity), juce::Colours::transparentBlack, true);
         }
     }

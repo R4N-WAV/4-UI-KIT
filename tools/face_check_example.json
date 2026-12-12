@@ -1,13 +1,35 @@
 {
-  "product": "Example",
-  "inkMode": "light",
-  "plateBase": "#3d55c9",
-  "wearLevel": 1,
-  "renderPipeline": "blender-4.2 (light panel scene)",
-  "lightPanel": "PASS",
-  "texts": [
-    {"text": "PITCH", "role": "controlLabel", "family": "Archivo Expanded", "size": 11.5, "weight": 600, "kind": "print"},
-    {"text": "−12", "role": "rangeLabel", "family": "Archivo Expanded", "size": 9.5, "weight": 500, "kind": "print"},
-    {"text": "FORMANT", "role": "sectionHeading", "family": "Archivo Expanded", "size": 13, "weight": 700, "kind": "print"}
-  ]
+ "product": "Example",
+ "inkMode": "light",
+ "barRows": 1,
+ "plateBase": "#3d55c9",
+ "wearLevel": 1,
+ "renderPipeline": "blender-4.2 (light panel scene)",
+ "lightPanel": "PASS",
+ "texts": [
+  {
+   "text": "PITCH",
+   "role": "controlLabel",
+   "family": "Archivo Expanded",
+   "size": 11.5,
+   "weight": 600,
+   "kind": "print"
+  },
+  {
+   "text": "−12",
+   "role": "rangeLabel",
+   "family": "Archivo Expanded",
+   "size": 9.5,
+   "weight": 500,
+   "kind": "print"
+  },
+  {
+   "text": "FORMANT",
+   "role": "sectionHeading",
+   "family": "Archivo Expanded",
+   "size": 13,
+   "weight": 700,
+   "kind": "print"
+  }
+ ]
 }

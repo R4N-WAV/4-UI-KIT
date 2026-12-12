@@ -14,12 +14,10 @@ const out = path.join(__dirname, 'out'); fs.mkdirSync(out, { recursive: true });
     for (const k of ['hover', 'pressed', 'focus']) if (c[k]) q.set(k, c[k]);
     await p.goto(`${bar}?${q}`); await p.waitForSelector('body[data-ready="1"]');
     const r = await p.evaluate(() => {
-      const T = window.TOPBAR, W = document.getElementById('wrap').getBoundingClientRect();
-      const compact = W.width < T.geometry.compactBreakpoint;
-      const ids = T.order.filter(id => !(compact && T.compactHidden.includes(id)));
-      const kids = [...document.getElementById('bar').children].slice(1);   // the first child is the rule
+      const W = document.getElementById('wrap').getBoundingClientRect();
       const box = (e, o) => { const r = e.getBoundingClientRect(); return [r.left - o.left, r.top - o.top, r.width, r.height]; };
-      return { items: kids.map((k, i) => ({ id: ids[i], box: box(k, W) })), fits: document.body.dataset.fits === '1', compact };
+      const items = [...document.querySelectorAll('#bar [data-id]')].map(k => ({ id: k.dataset.id, box: box(k, W) }));
+      return { items, fits: document.body.dataset.fits === '1', rows: +document.body.dataset.rows };
     });
     if (c.menu) {
       await p.addScriptTag({ path: path.join(__dirname, '..', '..', 'generated', 'preset_menu_tokens.js') });
@@ -28,22 +26,9 @@ const out = path.join(__dirname, 'out'); fs.mkdirSync(out, { recursive: true });
         const fit = window.drawPresetMenu(o);
         const sheet = document.getElementById('presetSheet'), S = sheet.getBoundingClientRect();
         const box = e => { const r = e.getBoundingClientRect(); return [r.left - S.left, r.top - S.top, r.width, r.height]; };
-        const out = [{ kind: 'sheet', label: '', box: box(sheet) }];
-        const [hdr, body, foot] = sheet.children;
-        const hk = [...hdr.children].filter(e => e.style.flexGrow !== '1');
-        out.push({ kind: 'search', label: '', box: box(hk[0]) });
-        hk.slice(1, -1).forEach(e => out.push({ kind: 'tab', label: e.textContent, box: box(e) }));
-        out.push({ kind: 'close', label: '✕', box: box(hk[hk.length - 1]) });
-        [...foot.children].forEach(e => out.push({ kind: 'action', label: e.textContent, box: box(e) }));
-        const [cats, list] = body.children;
-        const ci = cats.firstElementChild.children;
-        out.push({ kind: 'head', label: ci[0].textContent, box: box(ci[0]) });
-        [...ci].slice(1).forEach(e => out.push({ kind: 'category', label: e.textContent, box: box(e) }));
-        const li = list.firstElementChild.children;
-        out.push({ kind: 'head', label: li[0].textContent, box: box(li[0]) });
-        const grid = li[li.length - 1];
-        [...grid.children].forEach(e => out.push({ kind: 'preset', label: [...e.children].find(k => k.tagName === 'DIV').textContent.replace(/ \*$/, ''), box: box(e) }));
-        return { boxes: out, fit: fit.inside && fit.header && fit.footer && fit.rows, visRows: fit.visRows };
+        const parts = [...sheet.querySelectorAll('[data-kind]')].filter(e => e.dataset.kind !== 'unsaved');
+        return { boxes: [{ kind: 'sheet', label: '', box: box(sheet) }, ...parts.map(e => ({ kind: e.dataset.kind, label: e.dataset.label, box: box(e) }))],
+                 fit: fit.inside && fit.header && fit.footer && fit.rows, visRows: fit.visRows };
       }, c.menu);
       r.menu = m.boxes; r.menuFit = m.fit; r.visibleRows = m.visRows;
     }

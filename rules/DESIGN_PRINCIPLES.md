@@ -22,7 +22,7 @@ Product-specific preferences live in `products/PRODUCT_NOTES.md`, not here.
 | P2 | **Hierarchy:** every face has one obvious main control or display. No rows of identical small controls. (Owner on Isai: "never felt tempted to use Isai because of its billion identical tiny knobs.") | confirmed |
 | P3 | **No default parts.** There is no standard knob library: each product designs its own parts, and the rendering guide makes them look made in the same studio. (The parked parts study is in `rules/PARTS_CATALOGUE_DRAFT.md`.) | confirmed |
 | P4 | **Analog, honest, not AI-looking:** real materials, real scale, small real imperfections, one light. See rendering guide sections 4–5. | confirmed |
-| P5 | **Faces must make room for the top bar:** the plate runs up to the top edge, the top 40 px stay clear, and the bar zone passes the contrast rule. See top-bar spec §6. | confirmed (follows from the bar) |
+| P5 | **Faces must make room for the top bar:** the plate runs up to the top edge, the bar zone (40 px per bar row) stays clear, and the bar zone passes the contrast rule. See top-bar spec §6. | confirmed (follows from the bar) |
 | P6 | **No preset controls inside a face.** Presets, A/B and bypass live only in the top bar. | proposed |
 | P7 | **State is readable without colour alone:** every on/off or mode state also changes shape, position, light or text. | proposed |
 | P8 | **One panel typeface system, shipped with every plugin:** Archivo Expanded for all functional print on faces, stepping to Archivo / Archivo Narrow only when space is tight; the top bar uses Archivo Narrow. Wordmarks, screens and readouts are free. See `PANEL_TYPOGRAPHY_SPEC.md`. Never a system font. | confirmed |

@@ -3,29 +3,270 @@
  "scale": 2,
  "presetData": {
   "factory": {
-   "Vocals": ["Lead Vocal - Gentle", "Lead Vocal - Silk", "Lead Vocal - Smooth", "Lead Vocal - Upfront", "Vocal Parallel - Thick", "Backing Vox - Wide", "Rap Vocal - Tight", "Vocal Bus - Glue"],
-   "Drums": ["Drum Bus - Glue", "Drums - Smash Parallel", "Kick - Punch", "Snare - Crack", "Room - Squash"],
-   "Bass": ["Bass - Growl", "Bass - Round", "808 - Hold"],
-   "Mix & Master": ["Mix Bus - Gentle Glue", "Mix Bus - Warm", "Master - Light Touch"]
+   "Vocals": [
+    "Lead Vocal - Gentle",
+    "Lead Vocal - Silk",
+    "Lead Vocal - Smooth",
+    "Lead Vocal - Upfront",
+    "Vocal Parallel - Thick",
+    "Backing Vox - Wide",
+    "Rap Vocal - Tight",
+    "Vocal Bus - Glue"
+   ],
+   "Drums": [
+    "Drum Bus - Glue",
+    "Drums - Smash Parallel",
+    "Kick - Punch",
+    "Snare - Crack",
+    "Room - Squash"
+   ],
+   "Bass": [
+    "Bass - Growl",
+    "Bass - Round",
+    "808 - Hold"
+   ],
+   "Mix & Master": [
+    "Mix Bus - Gentle Glue",
+    "Mix Bus - Warm",
+    "Master - Light Touch"
+   ]
   },
-  "categoryOrder": ["Vocals", "Drums", "Bass", "Mix & Master"],
-  "user": ["My Vox Chain", "Kick Squash 2"],
-  "favourites": ["Lead Vocal - Silk", "Drum Bus - Glue"],
+  "categoryOrder": [
+   "Vocals",
+   "Drums",
+   "Bass",
+   "Mix & Master"
+  ],
+  "user": [
+   "My Vox Chain",
+   "Kick Squash 2"
+  ],
+  "favourites": [
+   "Lead Vocal - Silk",
+   "Drum Bus - Glue"
+  ],
   "current": "Lead Vocal - Smooth"
  },
  "cases": [
-  {"id": "bar_1000", "w": 1000, "name": "ANBU", "preset": "Lead Vocal - Smooth", "plateBase": "#7a1c1c"},
-  {"id": "bar_states", "w": 1000, "name": "THUDI", "preset": "Kit Rhyno", "edited": true, "plateBase": "#1e1e1e", "on": ["b", "bypass"], "hover": "save", "pressed": "next", "focus": "preset", "disabled": []},
-  {"id": "bar_1600", "w": 1600, "name": "X", "preset": "Sub Floor", "plateBase": "#202020"},
-  {"id": "bar_940", "w": 940, "name": "ATELIER", "preset": "A Very Long Preset Name For Testing Overflow", "edited": true, "plateBase": "#2a2a2e"},
-  {"id": "bar_939", "w": 939, "name": "ATELIER", "preset": "A Very Long Preset Name For Testing Overflow", "edited": true, "plateBase": "#2a2a2e"},
-  {"id": "bar_580", "w": 580, "name": "CRY", "preset": "Lead Vocal - Smooth", "plateBase": "#3d55c9"},
-  {"id": "bar_dark", "w": 1000, "ink": "dark", "name": "KURAL", "preset": "Lead Vocal - Silk", "plate": "#e8edf1", "plateBase": "#e8edf1", "on": ["a"]},
-  {"id": "menu_1000", "w": 1000, "h": 480, "name": "ANBU", "preset": "Lead Vocal - Smooth", "plateBase": "#7a1c1c", "menu": {"selection": "Lead Vocal - Upfront"}},
-  {"id": "menu_580", "w": 580, "h": 240, "name": "CRY", "preset": "Lead Vocal - Smooth", "edited": true, "plateBase": "#3d55c9", "menu": {"selection": "Lead Vocal - Upfront", "edited": true}},
-  {"id": "menu_677", "w": 677, "h": 400, "name": "THUDI", "preset": "Kick - Punch", "plateBase": "#1e1e1e", "menu": {"category": "Drums", "loaded": "Kick - Punch"}},
-  {"id": "menu_search", "w": 1000, "h": 480, "name": "ANBU", "preset": "Lead Vocal - Smooth", "plateBase": "#7a1c1c", "menu": {"search": "bus", "selection": "Mix Bus - Warm"}},
-  {"id": "menu_dark", "w": 1000, "h": 600, "ink": "dark", "name": "KURAL", "preset": "Lead Vocal - Silk", "plate": "#e8edf1", "plateBase": "#e8edf1", "menu": {"loaded": "Lead Vocal - Silk", "selection": "Lead Vocal - Upfront"}},
-  {"id": "menu_1600", "w": 1600, "h": 1000, "name": "X", "preset": "Lead Vocal - Smooth", "plateBase": "#202020", "menu": {"edited": true}}
+  {
+   "id": "bar_1000",
+   "w": 1000,
+   "name": "ANBU",
+   "preset": "Lead Vocal - Smooth",
+   "plateBase": "#7a1c1c"
+  },
+  {
+   "id": "bar_states",
+   "w": 1000,
+   "name": "THUDI",
+   "preset": "Kit Rhyno",
+   "edited": true,
+   "plateBase": "#1e1e1e",
+   "on": [
+    "b",
+    "bypass"
+   ],
+   "hover": "save",
+   "pressed": "next",
+   "focus": "preset",
+   "disabled": []
+  },
+  {
+   "id": "bar_1600",
+   "w": 1600,
+   "name": "X",
+   "preset": "Sub Floor",
+   "plateBase": "#202020"
+  },
+  {
+   "id": "bar_940",
+   "w": 940,
+   "name": "ATELIER",
+   "preset": "A Very Long Preset Name For Testing Overflow",
+   "edited": true,
+   "plateBase": "#2a2a2e"
+  },
+  {
+   "id": "bar_939",
+   "w": 939,
+   "name": "ATELIER",
+   "preset": "A Very Long Preset Name For Testing Overflow",
+   "edited": true,
+   "plateBase": "#2a2a2e"
+  },
+  {
+   "id": "bar_580",
+   "w": 580,
+   "name": "CRY",
+   "preset": "Lead Vocal - Smooth",
+   "plateBase": "#3d55c9"
+  },
+  {
+   "id": "bar_dark",
+   "w": 1000,
+   "ink": "dark",
+   "name": "KURAL",
+   "preset": "Lead Vocal - Silk",
+   "plate": "#e8edf1",
+   "plateBase": "#e8edf1",
+   "on": [
+    "a"
+   ]
+  },
+  {
+   "id": "menu_1000",
+   "w": 1000,
+   "h": 480,
+   "name": "ANBU",
+   "preset": "Lead Vocal - Smooth",
+   "plateBase": "#7a1c1c",
+   "menu": {
+    "selection": "Lead Vocal - Upfront"
+   }
+  },
+  {
+   "id": "menu_677",
+   "w": 677,
+   "h": 400,
+   "name": "THUDI",
+   "preset": "Kick - Punch",
+   "plateBase": "#1e1e1e",
+   "menu": {
+    "category": "Drums",
+    "loaded": "Kick - Punch"
+   }
+  },
+  {
+   "id": "menu_search",
+   "w": 1000,
+   "h": 480,
+   "name": "ANBU",
+   "preset": "Lead Vocal - Smooth",
+   "plateBase": "#7a1c1c",
+   "menu": {
+    "search": "bus",
+    "selection": "Mix Bus - Warm"
+   }
+  },
+  {
+   "id": "menu_dark",
+   "w": 1000,
+   "h": 600,
+   "ink": "dark",
+   "name": "KURAL",
+   "preset": "Lead Vocal - Silk",
+   "plate": "#e8edf1",
+   "plateBase": "#e8edf1",
+   "menu": {
+    "loaded": "Lead Vocal - Silk",
+    "selection": "Lead Vocal - Upfront"
+   }
+  },
+  {
+   "id": "menu_1600",
+   "w": 1600,
+   "h": 1000,
+   "name": "X",
+   "preset": "Lead Vocal - Smooth",
+   "plateBase": "#202020",
+   "menu": {
+    "edited": true
+   }
+  },
+  {
+   "id": "bar_800",
+   "w": 800,
+   "name": "ATELIER",
+   "preset": "Lead Vocal - Smooth",
+   "edited": true,
+   "plateBase": "#2a2a2e",
+   "on": [
+    "a",
+    "bypass"
+   ]
+  },
+  {
+   "id": "bar_460",
+   "w": 460,
+   "name": "MQ-5",
+   "preset": "Air Lift",
+   "plateBase": "#1e1e1e"
+  },
+  {
+   "id": "bar_300",
+   "w": 300,
+   "name": "ATELIER",
+   "preset": "Lead Vocal - Smooth",
+   "plateBase": "#3d55c9",
+   "hover": "copy"
+  },
+  {
+   "id": "bar_200",
+   "w": 200,
+   "ink": "dark",
+   "name": "KURAL",
+   "preset": "Lead Vocal - Silk",
+   "plate": "#e8edf1",
+   "plateBase": "#e8edf1"
+  },
+  {
+   "id": "bar_120",
+   "w": 120,
+   "name": "X",
+   "preset": "Sub Floor",
+   "plateBase": "#202020",
+   "on": [
+    "b"
+   ]
+  },
+  {
+   "id": "menu_580",
+   "w": 580,
+   "h": 290,
+   "name": "CRY",
+   "preset": "Lead Vocal - Smooth",
+   "edited": true,
+   "plateBase": "#3d55c9",
+   "menu": {
+    "selection": "Lead Vocal - Upfront",
+    "edited": true
+   }
+  },
+  {
+   "id": "menu_300_cats",
+   "w": 300,
+   "h": 440,
+   "name": "CRY",
+   "preset": "Lead Vocal - Smooth",
+   "plateBase": "#3d55c9",
+   "menu": {
+    "level": "categories",
+    "selection": "Drums"
+   }
+  },
+  {
+   "id": "menu_240_search",
+   "w": 240,
+   "h": 480,
+   "name": "CRY",
+   "preset": "Lead Vocal - Smooth",
+   "plateBase": "#3d55c9",
+   "menu": {
+    "search": "bus"
+   }
+  },
+  {
+   "id": "menu_160_dark",
+   "w": 160,
+   "h": 610,
+   "ink": "dark",
+   "name": "KURAL",
+   "preset": "Lead Vocal - Silk",
+   "plate": "#e8edf1",
+   "plateBase": "#e8edf1",
+   "menu": {
+    "loaded": "Lead Vocal - Silk"
+   }
+  }
  ]
 }

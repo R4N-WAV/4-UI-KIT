@@ -24,7 +24,7 @@ const shot = async (p, q, file, clipH) => {
   for (const [n, col] of [['kural', '#e8edf1'], ['atelier', '#ece6d8']])
     for (const [s, extra] of [['default', ''], ['edited-b-on', '&edited=1&on=b'], ['bypassed', '&on=a,bypass'], ['focus-b', '&focus=b']])
       await shot(p2, `ink=dark&w=1000&name=${n.toUpperCase()}&preset=Default&plate=${encodeURIComponent(col)}&plateBase=${encodeURIComponent(col)}&h=40${extra}`, `dark_${n}_${s}.png`);
-  await shot(p2, `ink=dark&w=580&name=KURAL&preset=Default&plate=%23e8edf1&plateBase=%23e8edf1&h=40`, `dark_kural_compact.png`);
+  await shot(p2, `ink=dark&w=580&name=KURAL&preset=Default&plate=%23e8edf1&plateBase=%23e8edf1`, `dark_kural_580.png`);
   for (const sc of [1, 1.25, 1.5, 2]) {
     const p = await br.newPage({ deviceScaleFactor: sc, viewport: { width: 1100, height: 400 } });
     await shot(p, `w=1000&name=MQ-5&preset=Air%20Lift&plate=%23151515&plateBase=%23151515&h=40`, `scale_${sc * 100}.png`);

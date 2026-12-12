@@ -44,9 +44,13 @@ def check(t):
         errs.append("ink modes: light = #FFFFFF, dark = #000000 (owner decisions)")
     if "learn" in t["order"]:
         errs.append("Learn was removed from the bar (owner, 2026-12-12)")
-    for k in t["compactHidden"]:
-        if k not in t["order"]:
-            errs.append(f"compactHidden item {k} not in order")
+    flat = [k for grp in t["groups"] for k in grp]
+    if flat != [k for k in t["order"] if k not in ("separator", "spacer")]:
+        errs.append("groups must hold every bar item except separators and the spacer, once, in bar order")
+    if g["rowHeight"] != g["barHeight"]:
+        errs.append("rowHeight must equal barHeight (a wrapped row is a full bar row)")
+    if g["scaleBelowWidth"] < g["presetMinWidth"] + 2 * g["padX"]:
+        errs.append("scaleBelowWidth must leave room for the preset window at presetMinWidth")
     for pair in t["pairs"]:
         a, b = (t["order"].index(x) for x in pair)
         if b != a + 1:
@@ -110,7 +114,11 @@ def main():
         else:
             lines.append(f"inline constexpr float kFont{k[0].upper() + k[1:]} = {float(v)}f;")
     # structure: order, pairs, compact mode, labels (a C++ bar must use these, not its own copy)
-    lines += str_list("kOrder", t["order"]) + str_list("kCompactHidden", t["compactHidden"])
+    lines += str_list("kOrder", t["order"])
+    # wrapping groups: kGroupOf[i] is the group of kGroupItems[i]
+    lines += str_list("kGroupItems", [k for grp in t["groups"] for k in grp])
+    lines.append("inline constexpr int kGroupOf[] = { " + ", ".join(str(i) for i, grp in enumerate(t["groups"]) for _ in grp) + " };")
+    lines.append(f"inline constexpr int kGroupCount = {len(t['groups'])};")
     lines += str_list("kPairs", [x for p in t["pairs"] for x in p])
     lines += str_list("kLabelIds", list(t["labels"])) + str_list("kLabels", list(t["labels"].values()))
     for k, v in t["plate"].items():

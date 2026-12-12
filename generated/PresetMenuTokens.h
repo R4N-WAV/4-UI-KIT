@@ -1,14 +1,14 @@
 // GENERATED from tokens/preset_menu.tokens.json by tools/gen_preset_menu.py. Do not edit.
-// preset_menu Browser sheet v1.0.0. Units: logical px at 100% host scale.
+// preset_menu Browser sheet v1.1.0. Units: logical px at 100% host scale.
 #pragma once
 namespace four::ui::presetmenu {
-inline constexpr const char* kVersion = "1.0.0";
+inline constexpr const char* kVersion = "1.1.0";
 inline constexpr float kSheetInsetX = 10.0f;
 inline constexpr float kSheetGapBelowBar = 4.0f;
 inline constexpr float kSheetInsetBottom = 8.0f;
 inline constexpr float kSheetMaxWidth = 960.0f;
 inline constexpr float kSheetMaxHeight = 420.0f;
-inline constexpr float kSheetMinWindowWidth = 580.0f;
+inline constexpr float kSheetNarrowBelowWindowWidth = 580.0f;
 inline constexpr float kSheetMinWindowHeight = 240.0f;
 inline constexpr float kSheetMinVisibleRows = 3.0f;
 inline constexpr float kLayoutPadX = 10.0f;
@@ -60,6 +60,9 @@ inline constexpr unsigned kShadowArgb = 0x4C000000u;
 inline constexpr const char* kSearchFill = "rgba(255,255,255,0.55)";
 inline constexpr unsigned kSearchFillArgb = 0x8CFFFFFFu;
 }
+inline constexpr float kNarrowSearchMinWidth = 80.0f;
+inline constexpr float kNarrowExtraRowHeight = 28.0f;
+inline constexpr float kNarrowChevronSize = 10.0f;
 inline constexpr float kSurfacesBackdropBlur = 6.0f;
 inline constexpr const char* kLayoutTabs[] = { "All", "Factory", "User", "\342\230\205" };
 inline constexpr int kLayoutTabsCount = 4;

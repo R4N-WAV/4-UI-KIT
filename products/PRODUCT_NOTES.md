@@ -27,6 +27,12 @@ These are facts and the owner's confirmed preferences per product, collected dur
 - JUCE products (Anbu 8.0.8, Thudi 8.0.4, X 9.0.6, and the other JUCE repos) use the `four_ui` module (`juce/README.md`). It is tested only with JUCE 8.0.8 on Linux, so building it in each product is its first test with that product's JUCE version.
 - Cry (VSTGUI) and MQ-5 (Win32/GDI+) need a port of `four_ui` to their framework, checked against `reference/juce_compare/cases.json`.
 
+## Plugin width and the bar (kit 1.2.0)
+- Any width works, and the bar never hides a key. Narrower than about 840 px, the bar wraps onto two rows (80 px), so the face keeps the top 80 px clear.
+- **Cry** (580 × 240 today): two-row bar. Its preset menu needs a window at least 290 px tall, or Cry grows 50 px.
+- **Thudi** (677 wide): two-row bar.
+- Measure each product's rows with `TopBar::getHeightForWidth` or the reference page (`data-rows`), and put `barRows` in its face description.
+
 ## The owner's confirmed preferences
 | Product | Keep (owner's words) | Known issues / to decide in that product's session |
 |---|---|---|

@@ -43,9 +43,11 @@ def main():
         line = f"{cid:12s} bar {wb[0]:5.2f}px"
         if wb[0] > TOL: msgs.append(f"bar item '{wb[1]}' off by {wb[0]:.2f}px")
         if b["fits"] != j["fits"]: msgs.append("bar fit disagrees")
+        if b.get("rows") != j.get("rows"): msgs.append(f"rows {b.get('rows')} vs {j.get('rows')}")
+        line += f" ({b.get('rows')} row{'s' if b.get('rows', 1) > 1 else ''})"
         if "menu" in b:
             bm, jm = b["menu"], j.get("menu", [])
-            key = lambda x: (x["kind"], x["label"].upper() if x["kind"] in ("tab", "category", "preset", "action") else "")
+            key = lambda x: (x["kind"], x["label"].upper() if x["kind"] in ("tab", "category", "preset", "action", "head") else "")
             jd = {}
             for x in jm:
                 jd.setdefault(key(x), []).append(x["box"])

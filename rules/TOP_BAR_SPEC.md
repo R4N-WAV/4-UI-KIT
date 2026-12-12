@@ -1,8 +1,9 @@
-# 4 top bar — "Silkscreen" — build specification v1.1.1
+# 4 top bar — "Silkscreen" — build specification v1.2.0
 
 **Status:** approved 2026-12-12. The owner chose study T2 and said it must "always stay the exact same in every plugin."
 **v1.1.0 (same day, owner):** the power key is BYPASS; lighter plugins get a dark-ink version of the bar; Learn is removed.
-**Authoritative values:** `tokens/top_bar.tokens.json` (v1.1.1). This document explains them; it never overrides them.
+**v1.2.0 (owner):** any plugin width, and **nothing is ever hidden**: "I should be able to make plugins slimmer than 580px width" and "Nothing must lose its functionality. Everything must still be readable, and nothing should be hidden into the three dots; if possible though." The bar wraps onto more rows instead of hiding keys (§3). Compact mode is gone.
+**Authoritative values:** `tokens/top_bar.tokens.json` (v1.2.0). This document explains them; it never overrides them.
 **Reference implementation:** `reference/top_bar/index.html`. It reads only the generated tokens. If a plugin differs from the reference, the plugin is wrong.
 **Separate from the face rules (owner, 2026-12-12):** the bar is not part of the face. Face rules (rendering guide print rule, panel typography, face rendering) do not apply to it. It is built exactly as this spec says.
 
@@ -46,8 +47,8 @@ Every key, the preset window, the separators and the power LED are **parallelogr
 - One sits after the product name, one before A/B.
 
 ### 2.3 Preset window
-- Width = 25 % of the bar width, capped at 270 (`presetWidthFraction`, `presetMaxWidth`).
-- Compact mode: 22 % of the width, at least 120.
+- One-row bar: 25 % of the bar width, capped at 270 (`presetWidthFraction`, `presetMaxWidth`); it shrinks to `presetMinWidth` (150) before the bar wraps.
+- Wrapped bar: it fills the free width of its row.
 - Inner padding 16. The ▼ sits at the right edge at 9 px, 70 % opacity.
 - **A long preset name truncates with "…"** at the end. The edited mark " *" and the ▼ are never truncated (v1.1.1). `fitcheck.js` tests a long name at every width.
 
@@ -56,12 +57,14 @@ Every key, the preset window, the separators and the power LED are **parallelogr
 
 - Order comes from `tokens.order`. No plugin may add, remove or reorder items.
 - Product-specific functions go on the face or in the ⋯ menu, never in the bar.
-- **Compact mode** applies when the window is narrower than **940 px** (`compactBreakpoint`).
-  - Revert, Copy, Paste and settings move into ⋯. Everything else stays where it is.
-  - The preset window takes the space left, at least 84 px.
-  - The narrowest supported window is 580 px (`minWindowWidth`).
-  - `reference/top_bar/fitcheck.js` proves every product name fits in both ink modes at 580, 677, 939, 940, 1000 and 1600 px.
-  - 940 is measured: the full bar with the longest name (ATELIER) needs about 925 px.
+- **Nothing is ever hidden** (owner, v1.2.0). Every item is in the bar at every width; the ⋯ menu holds only the product's own functions.
+- **Narrow windows: the bar wraps onto more rows** (`tokens.wrap`, `groups`). Implemented once in `reference/top_bar/layout.js` and, step for step, in the JUCE module.
+  - The bar is **one row** while everything fits with the preset window at least `presetMinWidth` (150) wide. The bar stays one row down to 842 px with the longest name (ATELIER), and down to 786 px for X.
+  - Otherwise the items keep their order and fill **rows of 40 px** (`rowHeight`), in groups that never split: `4 NAME` · `◀ ▶ preset` · `save revert` · `A B` · `Copy Paste` · `settings ⋯` · `BYPASS`. (`◀ ▶ preset` splits only when it alone is wider than a row.)
+  - The bar uses the **fewest rows** that fit and splits them **as evenly as possible**, preferring breaks where a separator or the spacer already stands. The preset window fills its row. Groups after the spacer (settings, ⋯, BYPASS) stay right-aligned. A separator never starts a row. The bottom rule sits under the last row.
+  - Measured with ATELIER: one row at 940; two rows at 800, 677, 580 and 460; three at 380; five at 300 and 240; six to eight from 200 down to 170.
+  - **Below 170 px** (`scaleBelowWidth`, where the widest group no longer fits a row) the bar is laid out at 170 and drawn scaled. That is the only case where text gets smaller than 11.5 px. There is no minimum width.
+  - `reference/top_bar/fitcheck.js` checks every product name in both ink modes at 16 widths from 1600 down to 120 px: every item present, inside the padding, nothing overlapping, the preset text inside its window.
 - The power key reads **BYPASS** (owner, 2026-12-12). It is **on** (solid ink, LED lit) while the plugin is bypassed, and off while it's processing.
 - **Learn is not in the bar** (owner: "learn is useless"). MIDI learn, where a product has it, lives on the controls or in the ⋯ menu.
 
@@ -78,7 +81,7 @@ Every key, the preset window, the separators and the power LED are **parallelogr
 - **The white 4 (and the black crop used by the reference)** is made only by `tools/make_mark_variants.py`: colour change only. The master's alpha and proportions are copied exactly, and the script refuses to write a file if the alpha differs.
 - It's never redrawn, outlined, shadowed differently from the text, or replaced by a font glyph.
 - **Fonts ship with the plugin.** Both are under the SIL Open Font License; `tools/fetch_fonts.sh` fetches them. A system font is never acceptable.
-- **At 100 % scale, 11.5 px is the smallest text in the bar.** It is never reduced to make content fit. Compact mode exists for that.
+- **At 100 % scale, 11.5 px is the smallest text in the bar.** It is never reduced to make content fit: the bar wraps onto more rows instead. Only below 170 px window width is everything drawn smaller (§3).
 
 ## 5. States (identical in every plugin)
 | State | Look | Token |
@@ -99,13 +102,13 @@ Every key, the preset window, the separators and the power LED are **parallelogr
 The bar never changes to suit a face. The face has to suit the bar:
 
 1. **The plate reaches the top edge.**
-   - The faceplate (or the product's chosen background surface) fills the top 40 px of the window. No separate frame, gap or other colour sits behind the bar.
+   - The faceplate (or the product's chosen background surface) fills the **bar zone**: the top 40 px of the window, or rows × 40 px where the bar wraps (`TopBar::getHeightForWidth`, or `data-rows` of the reference page). No separate frame, gap or other colour sits behind the bar.
    - This changes Anbu, MQ-5 and Thudi, whose current faces have a dark frame along the top. Cry already complies.
 2. **Keep the bar zone clear.**
-   - Nothing else may be drawn in the top 40 px: no screws, labels, artwork, product wordmark or highlights stronger than the plate's own texture.
+   - Nothing else may be drawn in the bar zone: no screws, labels, artwork, product wordmark or highlights stronger than the plate's own texture.
    - Screws and the product wordmark go below the bar zone.
 3. **Contrast decides the ink.**
-   - Measured over the bar zone *with the shade applied*, at least 95 % of pixels must meet **4.5 : 1** with the ink.
+   - Measured over the whole bar zone *with the shade applied*, at least 95 % of pixels must meet **4.5 : 1** with the ink.
    - **Light ink (white):** plate luminance 0.183 or below.
    - **Dark ink (black):** plate luminance 0.175 or above.
    - The product uses whichever mode its plate passes. A plate that passes neither (mixed or mid-tone) must change; the bar never does.

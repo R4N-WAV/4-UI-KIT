@@ -2,8 +2,8 @@
   "$schema_note": "4 UI KIT top bar tokens. The ONLY source of values for the bar. Units: logical px at 100% host scale unless stated. Generated outputs: tools/gen_top_bar.py.",
   "component": "top_bar",
   "name": "Silkscreen",
-  "version": "1.1.1",
-  "status": "approved 2026-12-12 (T2). v1.1.0: BYPASS key, ink modes for light plates, Learn removed (owner, 2026-12-12); v1.1.1: long preset names truncate with an ellipsis (found in the preset-menu study)",
+  "version": "1.2.0",
+  "status": "approved 2026-12-12 (T2). v1.1.0: BYPASS key, ink modes for light plates, Learn removed (owner, 2026-12-12); v1.1.1: long preset names truncate with an ellipsis (found in the preset-menu study); v1.2.0: any plugin width (owner: \"I should be able to make plugins slimmer than 580px width ... Find a solution.\" then \"Nothing must lose its functionality. Everything must still be readable, and nothing should be hidden into the three dots; if possible though.\"): the bar wraps onto more rows instead of hiding keys; compact mode is gone",
   "geometry": {
     "barHeight": 40,
     "padX": 10,
@@ -27,12 +27,13 @@
     "presetWidthFraction": 0.25,
     "presetMaxWidth": 270,
     "presetPadX": 16,
-    "compactBreakpoint": 940,
-    "compactPresetMinWidth": 84,
     "ledWidth": 9,
     "ledHeight": 5,
     "focusOffset": 2,
-    "minWindowWidth": 580
+    "scaleBelowWidth": 170,
+    "presetMinWidth": 150,
+    "rowHeight": 40,
+    "breakPenalty": 24
   },
   "colour": {
     "led": "#FFB347",
@@ -117,12 +118,6 @@
       "paste"
     ]
   ],
-  "compactHidden": [
-    "revert",
-    "copy",
-    "paste",
-    "settings"
-  ],
   "labels": {
     "a": "A",
     "b": "B",
@@ -164,10 +159,6 @@
     "bypass": "host bypass parameter; key is ON (solid ink) and its LED is lit amber while the plugin is BYPASSED; off = processing",
     "learn": "not in the bar (removed 2026-12-12)"
   },
-  "compact": {
-    "preset": "fills the space left between the last key before it and the next item; never narrower than compactPresetMinWidth",
-    "spacer": "collapsed"
-  },
   "presetName": {
     "overflow": "ellipsis at the end of the name",
     "neverTruncated": [
@@ -175,5 +166,40 @@
       "▼ arrow"
     ],
     "check": "reference/top_bar/fitcheck.js tests a long name at every width"
+  },
+  "groups": [
+    [
+      "mark",
+      "name"
+    ],
+    [
+      "prev",
+      "next",
+      "preset"
+    ],
+    [
+      "save",
+      "revert"
+    ],
+    [
+      "a",
+      "b"
+    ],
+    [
+      "copy",
+      "paste"
+    ],
+    [
+      "settings",
+      "menu"
+    ],
+    [
+      "bypass"
+    ]
+  ],
+  "wrap": {
+    "rule": "Nothing is ever hidden. The bar is one row while everything fits with the preset window at least presetMinWidth wide. Otherwise the groups (never split, except prev/next/preset when that group alone is wider than a row) fill rows of rowHeight in order. The bar uses the fewest rows that fit, split as evenly as possible (the widest row as narrow as it can be), preferring breaks where a separator or the spacer stands (any other break costs breakPenalty px). The preset window fills the free space of its row; groups after the spacer are right-aligned on their row; a separator never starts a row. The bottom rule sits under the last row. Below scaleBelowWidth (where the widest group no longer fits a row) the bar is laid out at that width and drawn scaled: there is no minimum width.",
+    "singleRowPreset": "min(presetMaxWidth, width x presetWidthFraction), shrinking to presetMinWidth before the bar wraps",
+    "faceRule": "the bar zone is the bar's height for that width (rows x rowHeight): TopBar.heightFor(width)"
   }
 }

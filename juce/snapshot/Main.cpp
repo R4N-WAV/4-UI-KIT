@@ -58,13 +58,10 @@ int main (int argc, char** argv)
     for (auto& c : *cfg["cases"].getArray())
     {
         const juce::String id = c["id"];
-        const int W = c["w"], H = c.hasProperty ("h") ? (int) c["h"] : (int) topbar::kBarHeight + 30;
+        const int W = c["w"];
         const bool dark = c["ink"].toString() == "dark";
         const auto plateBase = css (c["plateBase"], juce::Colour (0xff202020));
 
-        Editor ed;
-        ed.plate = css (c["plate"], plateBase);
-        ed.setSize (W, H);
         TopBar bar;
         bar.setInkMode (dark ? InkMode::dark : InkMode::light);
         bar.setPlateBase (plateBase);
@@ -79,20 +76,26 @@ int main (int argc, char** argv)
         bar.setBypassed (on.contains ("bypass"));
         bar.setPasteEnabled (c.hasProperty ("disabled") && ! c["disabled"].getArray()->contains ("paste"));
         bar.setForcedState (c["hover"], c["pressed"], c["focus"]);
+        const int barH = bar.getHeightForWidth (W);
+        const float sc = W < topbar::kScaleBelowWidth ? (float) W / topbar::kScaleBelowWidth : 1.0f;
+        const int H = c.hasProperty ("h") ? (int) c["h"] : juce::roundToInt ((float) barH + 30.0f * sc);   // as the reference page
+        Editor ed;
+        ed.plate = css (c["plate"], plateBase);
+        ed.setSize (W, H);
         ed.addAndMakeVisible (bar);
-        bar.setBounds (0, 0, W, (int) topbar::kBarHeight);
+        bar.setBounds (0, 0, W, barH);
 
         auto* r = new juce::DynamicObject();
         juce::Array<juce::var> items;
         for (auto& it : bar.getItems())
         {
             auto* o = new juce::DynamicObject();
-            o->setProperty ("id", it.id); o->setProperty ("box", rect (it.bounds));
+            o->setProperty ("id", it.id); o->setProperty ("box", rect (it.bounds * bar.getScale()));
             items.add (juce::var (o));
         }
         r->setProperty ("items", items);
         r->setProperty ("fits", bar.fits());
-        r->setProperty ("compact", bar.isCompact());
+        r->setProperty ("rows", bar.getRows());
 
         std::unique_ptr<PresetMenu> menu;
         if (c.hasProperty ("menu"))
@@ -104,13 +107,14 @@ int main (int argc, char** argv)
             const juce::String loaded = m.hasProperty ("loaded") ? m["loaded"].toString() : pd["current"].toString();
             menu->setCurrent (loaded, (bool) m["edited"]);
             menu->showIn (ed);
-            menu->setView (m["search"], m.hasProperty ("category") ? m["category"].toString() : juce::String ("Vocals"), {}, m["selection"]);
+            menu->setView (m["search"], m.hasProperty ("category") ? m["category"].toString() : juce::String ("Vocals"), {}, m["selection"],
+                           m.hasProperty ("level") ? m["level"].toString() : juce::String ("presets"));
             juce::Array<juce::var> boxes;
             for (auto& b : menu->getBoxes())
             {
                 auto* o = new juce::DynamicObject();
-                o->setProperty ("kind", b.kind.upToFirstOccurrenceOf ("|", false, false)); o->setProperty ("label", b.label);
-                o->setProperty ("box", rect (b.bounds));
+                o->setProperty ("kind", b.kind); o->setProperty ("label", b.label);
+                o->setProperty ("box", rect (b.bounds * menu->getScale()));
                 boxes.add (juce::var (o));
             }
             r->setProperty ("menu", boxes);
@@ -129,7 +133,7 @@ int main (int argc, char** argv)
         os.setPosition (0); os.truncate();
         juce::PNGImageFormat().writeImageToStream (img, os);
         results->setProperty (id, juce::var (r));
-        std::printf ("%-12s fits=%d%s\n", id.toRawUTF8(), (int) bar.fits(),
+        std::printf ("%-14s rows=%d fits=%d%s\n", id.toRawUTF8(), bar.getRows(), (int) bar.fits(),
                      menu ? (juce::String (" menuFit=") + juce::String ((int) (bool) r->getProperty ("menuFit"))).toRawUTF8() : "");
         if (menu) menu->close();
     }

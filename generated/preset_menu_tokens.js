@@ -3,8 +3,8 @@ window.PRESETMENU = {
  "$schema_note": "4 UI KIT preset menu ('Browser sheet') tokens. Inherits ink, type, cut and states from tokens/top_bar.tokens.json. Units: logical px at 100 %. Explained in rules/PRESET_MENU_SPEC.md. Checked by tools/gen_preset_menu.py and reference/preset_menu/fitcheck.js.",
  "component": "preset_menu",
  "name": "Browser sheet",
- "version": "1.0.0",
- "status": "approved 2026-12-12: M2 chosen; always inside the plugin window and proportional to it; surface follows the bar's ink mode; actions Save as / Rename / Delete / Show folder; arrow keys load and keep the menu open, a single click loads and closes",
+ "version": "1.1.0",
+ "status": "approved 2026-12-12: M2 chosen; always inside the plugin window and proportional to it; surface follows the bar's ink mode; actions Save as / Rename / Delete / Show folder; arrow keys load and keep the menu open, a single click loads and closes; v1.1.0: any plugin width without hiding anything (owner, 2026-12-12): narrow layout below 580 px, wrapping header and footer, scaling with the bar below its scaleBelowWidth",
  "inherits": "tokens/top_bar.tokens.json",
  "sheet": {
   "rule": "always inside the plugin window, never past its edge",
@@ -13,9 +13,10 @@ window.PRESETMENU = {
   "insetBottom": 8,
   "maxWidth": 960,
   "maxHeight": 420,
-  "minWindowWidth": 580,
+  "narrowBelowWindowWidth": 580,
   "minWindowHeight": 240,
-  "minVisibleRows": 3
+  "minVisibleRows": 3,
+  "minWindowHeightRule": "minWindowHeight holds from narrowBelowWindowWidth up; narrower windows need more height for the wrapped bar, header and footer: reference/preset_menu/fitcheck.js lists the minimum height per width"
  },
  "layout": {
   "padX": 10,
@@ -89,5 +90,11 @@ window.PRESETMENU = {
   "escape": "closes the menu, keeping the loaded preset (proposed)",
   "clickOutside": "closes the menu (proposed)",
   "unsavedEdits": "kept reachable through the unsaved row until the menu closes (proposed)"
+ },
+ "narrow": {
+  "rule": "below sheet.narrowBelowWindowWidth: one column; the search field fills the first header row with the close key; the source tabs wrap onto the next header row(s); categories become rows of the list and a category opens in place, its head ('< VOCALS') going back; the footer actions wrap onto more rows, right-aligned. Nothing is hidden. Below the bar's scaleBelowWidth the menu is laid out at that width and scaled with the bar.",
+  "searchMinWidth": 80,
+  "extraRowHeight": 28,
+  "chevronSize": 10
  }
 };

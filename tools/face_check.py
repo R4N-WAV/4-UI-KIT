@@ -11,9 +11,9 @@ usage: python3 tools/face_check.py <face.png> <face.json>   -> report, exit 1 on
 
 Checks (rules: TOP_BAR_SPEC §6, RENDERING_GUIDE §5/§7/§9, PANEL_TYPOGRAPHY_SPEC):
   F1 bar-zone contrast for the declared ink mode (95 % of pixels, bar shade applied)
-  F2 bar zone clear of structures (no labels, screws or artwork in the top 40 px)
+  F2 bar zone clear of structures (no labels, screws or artwork in the bar zone: barRows x 40 px, from the top)
   F3 plate reaches the top edge (bar zone matches the declared plate colour, no separate frame)
-  F4 window at least the minimum size
+  F4 window tall enough (no minimum width; the bar wraps onto barRows rows in narrow windows)
   F5 every face text uses an allowed role, Archivo width, size and weight
   F6 every face text is print in the render or a display (never an overlay)
   F7 wear level declared (0, 1 or 2) and the render pipeline passed the light test panel
@@ -73,7 +73,8 @@ def check(img_path, desc):
     add = lambda k, ok, msg: out.append((k, ok, msg))
     im = np.asarray(Image.open(img_path).convert("RGB"), float)
     H, W = im.shape[:2]
-    zone_h = BAR["plate"]["zoneHeight"]
+    rows = int(desc.get("barRows", 1))   # TopBar::getRows() for this width, or data-rows of the reference page
+    zone_h = BAR["plate"]["zoneHeight"] * rows
     mode = desc.get("inkMode", "light")
     zone = im[:zone_h]
 
@@ -112,8 +113,9 @@ def check(img_path, desc):
         add("F3 plate reaches the top", False, "neither plateSample nor plateBase declared")
 
     # F4 window size
-    mw, mh = PM["sheet"]["minWindowWidth"], PM["sheet"]["minWindowHeight"]
-    add("F4 window size", W >= mw and H >= mh, f"{W} x {H} (min {mw} x {mh})")
+    mh = PM["sheet"]["minWindowHeight"] + (rows - 1) * BAR["geometry"]["rowHeight"]
+    add("F4 window size", W >= 1 and H >= mh, f"{W} x {H} (any width; with a {rows}-row bar at least {mh} tall"
+        + (f"; narrow windows need more for the preset menu: reference/preset_menu/fitcheck.js)" if W < PM["sheet"]["narrowBelowWindowWidth"] else ")"))
 
     # F5 / F6 texts
     roles = TY["roles"]; widths = [s["name"] for s in TY["widthLadder"]]
