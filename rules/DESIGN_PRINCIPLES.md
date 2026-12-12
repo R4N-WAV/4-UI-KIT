@@ -12,6 +12,7 @@ Product-specific preferences live in `products/PRODUCT_NOTES.md`, not here.
 | Brand, logo, names | `rules/BRAND.md` | confirmed |
 | Top bar (identical in every plugin) | `rules/TOP_BAR_SPEC.md` + `tokens/top_bar.tokens.json` | confirmed v1.1.1 |
 | Preset menu ("Browser sheet") | `rules/PRESET_MENU_SPEC.md` + `tokens/preset_menu.tokens.json` | confirmed v1.0.0 |
+| Panel typography | `rules/PANEL_TYPOGRAPHY_SPEC.md` + `tokens/typography.tokens.json` | confirmed v1.0.0 |
 | Rendering and lighting | `rules/RENDERING_GUIDE.md` + `tokens/render.tokens.json` | confirmed v1.0.0 |
 
 ## Principles
@@ -24,6 +25,6 @@ Product-specific preferences live in `products/PRODUCT_NOTES.md`, not here.
 | P5 | **Faces must make room for the top bar:** the plate runs up to the top edge, the top 40 px stay clear, and the bar zone passes the contrast rule. See top-bar spec §6. | confirmed (follows from the bar) |
 | P6 | **No preset controls inside a face.** Presets, A/B and bypass live only in the top bar. | proposed |
 | P7 | **State is readable without colour alone:** every on/off or mode state also changes shape, position, light or text. | proposed |
-| P8 | **One typeface system per product, always shipped with the plugin.** Never a system font. The top bar uses Archivo Narrow and IBM Plex Mono for every product. | proposed (bar part confirmed) |
+| P8 | **One panel typeface system, shipped with every plugin:** Archivo Expanded for all functional print on faces, stepping to Archivo / Archivo Narrow only when space is tight; the top bar uses Archivo Narrow. Wordmarks, screens and readouts are free. See `PANEL_TYPOGRAPHY_SPEC.md`. Never a system font. | confirmed |
 | P9 | **Dense tools** may follow MQ-5's proportions as a model: a header, one large display, a row of identical modules. | confirmed as a reference, not a template |
 | P10 | **Identity codes never change:** parameter IDs, ranges, defaults, saved state, manufacturer and plugin codes stay as they are through any redesign. | confirmed |

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>4 panel typography - reference</title>
+<!-- Reference implementation of rules/PANEL_TYPOGRAPHY_SPEC.md. All values from generated/typography_tokens.js.
+     window.fitLabel(text, role, maxWidth) returns the width-ladder step to use (or null if even the narrowest does not fit). -->
+<script src="../../generated/typography_tokens.js"></script>
+<style>
+@font-face{font-family:"Archivo Expanded";font-weight:500;src:url(fonts/ArchivoExp-500.woff2)}@font-face{font-family:"Archivo Expanded";font-weight:600;src:url(fonts/ArchivoExp-600.woff2)}@font-face{font-family:"Archivo Expanded";font-weight:700;src:url(fonts/ArchivoExp-700.woff2)}
+@font-face{font-family:"Archivo";font-weight:500;src:url(fonts/Archivo-500.woff2)}@font-face{font-family:"Archivo";font-weight:600;src:url(fonts/Archivo-600.woff2)}@font-face{font-family:"Archivo";font-weight:700;src:url(fonts/Archivo-700.woff2)}
+@font-face{font-family:"Archivo Narrow";font-weight:500;src:url(fonts/ArchivoNarrow-500.woff2)}@font-face{font-family:"Archivo Narrow";font-weight:600;src:url(fonts/ArchivoNarrow-600.woff2)}@font-face{font-family:"Archivo Narrow";font-weight:700;src:url(fonts/ArchivoNarrow-700.woff2)}
+body{margin:0;background:#18181a;color:#ddd;font-family:sans-serif}
+.face{display:inline-block;vertical-align:top;width:540px;height:270px;position:relative}
+.cap{font:bold 15px sans-serif;color:#fff;padding:16px 18px 8px}
+</style></head><body><div id="root"></div>
+<script>
+const TY = window.TYPOGRAPHY;
+const ctx = document.createElement('canvas').getContext('2d');
+function measure(text, role, step) {
+  const r = TY.roles[role]; ctx.font = `${r.weight} ${r.size}px "${step.name}"`;
+  const t = r.case === 'upper' || role !== 'rangeLabel' ? text.toUpperCase() : text;
+  return ctx.measureText(t).width + r.trackingEm * r.size * Math.max(0, t.length - 1);
+}
+window.fitLabel = (text, role, maxW) => TY.widthLadder.find(s => measure(text, role, s) <= maxW) || null;
+function print(parent, text, role, x, y, maxW, align = 'center', ink) {
+  const r = TY.roles[role], step = maxW ? window.fitLabel(text, role, maxW) : TY.widthLadder[0];
+  const d = document.createElement('div');
+  d.style.cssText = `position:absolute;left:${x}px;top:${y}px;${maxW ? `width:${maxW}px;` : ''}text-align:${align};white-space:nowrap;
+    font:${r.weight} ${r.size}px/1 "${(step || TY.widthLadder.at(-1)).name}";letter-spacing:${r.trackingEm}em;text-transform:${role === 'rangeLabel' ? 'none' : 'uppercase'};color:${ink}`;
+  d.textContent = text; d.dataset.step = step ? step.name : 'NONE'; parent.appendChild(d); return d;
+}
+async function build() {
+const PLATES = [['#7a1c1c', '#ffffff', '0 1px 1px rgba(0,0,0,.35)'], ['#3d55c9', '#ffffff', '0 1px 1px rgba(0,0,0,.35)'], ['#e8edf1', '#111111', '0 1px 0 rgba(255,255,255,.4)']];
+const root = document.getElementById('root');
+const cap = document.createElement('div'); cap.className = 'cap'; root.appendChild(cap);
+cap.textContent = `Panel typography v${TY.version}: ${TY.widthLadder[0].name}; labels in narrow slots step to ${TY.widthLadder[1].name} / ${TY.widthLadder[2].name}`;
+const row = document.createElement('div'); root.appendChild(row);
+for (const [plate, ink, ts] of PLATES) {
+  const f = document.createElement('div'); f.className = 'face'; f.style.cssText += `background:${plate};text-shadow:${ts}`; row.appendChild(f);
+  const h = print(f, 'Filter', 'sectionHeading', 0, 20, 540, 'center', ink);
+  const rule = (x, w) => { const l = document.createElement('div'); l.style.cssText = `position:absolute;left:${x}px;top:26px;width:${w}px;height:1px;background:${ink};opacity:.5`; f.appendChild(l); };
+  rule(24, 200); rule(316, 200);
+  // three controls: wide slot, medium slot, narrow slot -> the ladder picks Expanded / Archivo / Narrow as needed
+  // four controls in slots of 140 / 112 / 92 / 76 px: the ladder picks the widest width that fits each slot
+  [['Frequency', 24, 140, '20 Hz', '20 kHz'], ['Resonance', 180, 112, 'MIN', 'MAX'], ['Frequency', 308, 92, '20 Hz', '20 kHz'], ['Drive', 416, 92, '0', '10']].forEach(([lab, x, w, a, b]) => {
+    print(f, lab, 'controlLabel', x, 64, w, 'center', ink).title = 'slot ' + w + ' px';
+    const k = document.createElement('div'); k.style.cssText = `position:absolute;left:${x + w / 2 - 28}px;top:84px;width:57px;height:57px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#3a3a3e,#111 70%);box-shadow:2px 3px 4px rgba(0,0,0,.45)`; f.appendChild(k);
+    const slot = document.createElement('div'); slot.style.cssText = `position:absolute;left:${x}px;top:60px;width:${w}px;height:104px;outline:1px dashed ${ink};opacity:.18`; f.appendChild(slot);
+    print(f, a, 'rangeLabel', x + 4, 150, w / 2 - 4, 'left', ink); print(f, b, 'rangeLabel', x + w / 2, 150, w / 2 - 4, 'right', ink);
+  });
+  print(f, 'Hold · Follow', 'switchLabel', 24, 230, null, 'left', ink);
+  print(f, 'Oversampling 4×', 'note', 360, 232, 156, 'right', ink);
+  const tag = document.createElement('div'); tag.style.cssText = `position:absolute;left:24px;top:190px;font:11px monospace;color:${ink};opacity:.6`;
+  tag.textContent = [...f.querySelectorAll('[data-step]')].filter(e => e.title).map(e => `${e.title}: ${e.dataset.step}`).join('  ·  '); f.appendChild(tag);
+}
+}
+// measure only after every ladder width is loaded
+Promise.all(TY.widthLadder.flatMap(st => [500, 600, 700].map(w => document.fonts.load(`${w} 12px "${st.name}"`))))
+  .then(build).then(() => { document.body.dataset.ready = '1'; });
+</script></body></html>

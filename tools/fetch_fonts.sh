@@ -22,3 +22,11 @@ getttf() {
 getttf 'Barlow+Semi+Condensed:wght@500' BarlowSemiCondensed-500.ttf
 getttf 'Barlow+Semi+Condensed:wght@600' BarlowSemiCondensed-600.ttf
 getttf 'Barlow+Semi+Condensed:wght@700' BarlowSemiCondensed-700.ttf
+
+# Panel typography: Archivo in three widths (Expanded 125, normal 100, Narrow), weights 500-700
+OUT3=reference/typography/fonts; mkdir -p "$OUT3"
+for w in 500 600 700; do
+  OUT=$OUT3 get "Archivo:wdth,wght@125,$w" ArchivoExp-$w.woff2
+  OUT=$OUT3 get "Archivo:wght@$w" Archivo-$w.woff2
+  OUT=$OUT3 get "Archivo+Narrow:wght@$w" ArchivoNarrow-$w.woff2
+done

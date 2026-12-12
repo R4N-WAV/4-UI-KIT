@@ -66,6 +66,8 @@ Status values: confirmed · proposed · rejected · unresolved. Appearance and b
 
 | 2026-12-12 | Panel typography | (after comparing Soundtoys and UAD) "1. Soundtoys-style." | Functional print on every face (control labels, range labels, section headings) uses one shared typeface system; product wordmarks and display/screen text stay free per product. | Family | Appearance | confirmed (principle; typeface to choose) | Makes proposed P8 concrete |
 
+| 2026-12-12 | Panel typeface | "Idk. These plugins are supposed to feel like real pieces of hardware so maybe that may give you a point." | Delegated: Archivo Expanded for all panel print (engraved-hardware look, same family as the bar), with a width ladder Expanded → Archivo → Archivo Narrow when space is tight; units keep their real spelling ("20 kHz"). | Family | Appearance | confirmed (delegated) | P8 proposed → confirmed |
+
 ## Open items (see CLAUDE.md for the current list)
 - Bar style: in the faces' own language, or a neutral software strip (`round3b_bars.png`).
 - The family knob: Cry's alone, or Cry's body with Anbu's lit arc?
