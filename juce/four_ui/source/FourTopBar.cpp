@@ -88,6 +88,8 @@ public:
 
     void paintButton (juce::Graphics& g, bool over, bool down) override
     {
+        if (bar.capturing)
+            return;
         const auto inkC = bar.inkColour();
         const bool on = isOn();
         over = (over && isEnabled()) || bar.forcedHover == id;
@@ -506,7 +508,34 @@ void TopBar::paint (juce::Graphics& g)
     g.addTransform (juce::AffineTransform::scale (uiScale));
     const float W = (float) getWidth() / uiScale, H = (float) rows * topbar::kRowHeight;
     const bool light = ink == InkMode::light;
-    // the legibility shade (the bar has no surface of its own)
+    if (capturing)
+        return;
+    // smoked glass: the face behind, blurred, then the tint and the sheen
+    if (backdrop.isValid() && backdrop.getWidth() == getWidth() && backdrop.getHeight() == getHeight())
+    {
+        juce::Graphics::ScopedSaveState s (g);
+        g.addTransform (juce::AffineTransform::scale (1.0f / uiScale));
+        g.setOpacity (1.0f);
+        g.drawImageAt (backdrop, 0, 0);
+    }
+    else if (! backdropPending && getParentComponent() != nullptr)
+    {
+        backdropPending = true;   // not yet taken (or the size changed): take it after this paint
+        juce::MessageManager::callAsync ([sp = juce::Component::SafePointer<TopBar> (this)] { if (sp != nullptr) sp->refreshBackdrop(); });
+    }
+    g.setColour (Style::argb (light ? topbar::lightInk::kGlassFillArgb : topbar::darkInk::kGlassFillArgb));
+    g.fillRect (0.0f, 0.0f, W, H);
+    {
+        // the sheen: a CSS linear-gradient(<angle>deg, sheen, transparent <stop>) across the bar
+        const float a = juce::degreesToRadians (topbar::kGlassSheenAngleDeg);
+        const juce::Point<float> dir (std::sin (a), -std::cos (a));
+        const float len = std::abs (W * dir.x) + std::abs (H * dir.y);
+        const auto p0 = juce::Point<float> (W * 0.5f, H * 0.5f) - dir * (len * 0.5f);
+        const auto sheen = Style::argb (light ? topbar::lightInk::kGlassSheenArgb : topbar::darkInk::kGlassSheenArgb);
+        g.setGradientFill (juce::ColourGradient (sheen, p0, sheen.withAlpha (0.0f), p0 + dir * (len * topbar::kGlassSheenStop), false));
+        g.fillRect (0.0f, 0.0f, W, H);
+    }
+    // the legibility shade
     g.setGradientFill (juce::ColourGradient (Style::argb (light ? topbar::lightInk::kShadeTopArgb : topbar::darkInk::kShadeTopArgb), 0, 0,
                                              Style::argb (light ? topbar::lightInk::kShadeBottomArgb : topbar::darkInk::kShadeBottomArgb), 0, H, false));
     g.fillRect (0.0f, 0.0f, W, H);
@@ -545,8 +574,32 @@ void TopBar::paint (juce::Graphics& g)
     }
 }
 
+void TopBar::refreshBackdrop()
+{
+    backdropPending = false;
+    auto* parent = getParentComponent();
+    if (parent == nullptr || getWidth() <= 0 || getHeight() <= 0)
+    {
+        backdrop = {};
+        return;
+    }
+    // the face behind the bar, without the bar: the bar and its keys draw nothing while it is captured
+    const juce::ScopedValueSetter<bool> svs (capturing, true);
+    const auto face = parent->createComponentSnapshot (getBounds(), true, 1.0f);
+    backdrop = Style::blurred (face, topbar::kGlassBlur * uiScale);
+    repaint();
+}
+
+void TopBar::parentHierarchyChanged()
+{
+    backdrop = {};
+    repaint();
+}
+
 void TopBar::paintOverChildren (juce::Graphics& g)
 {
+    if (capturing)
+        return;
     g.addTransform (juce::AffineTransform::scale (uiScale));
     for (auto& k : keys)
     {
@@ -560,30 +613,41 @@ void TopBar::paintOverChildren (juce::Graphics& g)
     }
 }
 
-bool TopBar::chooseInkMode (const juce::Image& zone, InkMode& result)
+bool TopBar::chooseInkMode (const juce::Image& zoneIn, InkMode& result)
 {
     auto lum = [] (float c) { return c <= 0.04045f ? c / 12.92f : std::pow ((c + 0.055f) / 1.055f, 2.4f); };
-    const int h = juce::jmin (zone.getHeight(), (int) topbar::kPlateZoneHeight), w = zone.getWidth();
+    const int h = juce::jmin (zoneIn.getHeight(), (int) topbar::kPlateZoneHeight), w = zoneIn.getWidth();
     if (w <= 0 || h <= 0)
         return false;
+    // the whole glass, as the bar draws it: blur, tint, sheen, shade (composited like the browser, in sRGB values)
+    const auto zone = Style::blurred (zoneIn, topbar::kGlassBlur);
     const juce::Image::BitmapData px (zone, juce::Image::BitmapData::readOnly);
+    const float a = juce::degreesToRadians (topbar::kGlassSheenAngleDeg);
+    const juce::Point<float> dir (std::sin (a), -std::cos (a));
+    const float W = (float) w, H = topbar::kBarHeight, len = std::abs (W * dir.x) + std::abs (H * dir.y);
+    const auto p0 = juce::Point<float> (W * 0.5f, H * 0.5f) - dir * (len * 0.5f);
+    auto glassL = [&] (juce::Colour c, bool light, float x, float y)
+    {
+        float r = c.getFloatRed(), gg = c.getFloatGreen(), b = c.getFloatBlue();
+        auto over = [&] (juce::Colour l, float al) { r += (l.getFloatRed() - r) * al; gg += (l.getFloatGreen() - gg) * al; b += (l.getFloatBlue() - b) * al; };
+        const auto fill  = Style::argb (light ? topbar::lightInk::kGlassFillArgb : topbar::darkInk::kGlassFillArgb);
+        const auto sheen = Style::argb (light ? topbar::lightInk::kGlassSheenArgb : topbar::darkInk::kGlassSheenArgb);
+        const auto shade = Style::argb (light ? topbar::lightInk::kShadeTopArgb : topbar::darkInk::kShadeTopArgb);
+        over (fill, fill.getFloatAlpha());
+        const float t = juce::jlimit (0.0f, 1.0f, ((juce::Point<float> (x + 0.5f, y + 0.5f) - p0).getDotProduct (dir)) / (len * topbar::kGlassSheenStop));
+        over (sheen, sheen.getFloatAlpha() * (1.0f - t));
+        over (shade, shade.getFloatAlpha() * (1.0f - (y + 0.5f) / H));
+        return 0.2126f * lum (r) + 0.7152f * lum (gg) + 0.0722f * lum (b);
+    };
     double passLight = 0, passDark = 0, n = 0;
     for (int y = 0; y < h; ++y)
-    {
-        const float a = 0.10f * (1.0f - (float) y / topbar::kBarHeight);   // the shade, top to bottom
         for (int x = 0; x < w; ++x)
         {
             const auto c = px.getPixelColour (x, y);
-            auto L = [&] (float shadeTo)
-            {
-                const float r = c.getFloatRed() * (1 - a) + shadeTo * a, gg = c.getFloatGreen() * (1 - a) + shadeTo * a, b = c.getFloatBlue() * (1 - a) + shadeTo * a;
-                return 0.2126f * lum (r) + 0.7152f * lum (gg) + 0.0722f * lum (b);
-            };
-            passLight += (1.05f / (L (0.0f) + 0.05f)) >= topbar::kPlateMinContrastWithInk;
-            passDark  += ((L (1.0f) + 0.05f) / 0.05f) >= topbar::kPlateMinContrastWithInk;
+            passLight += (1.05f / (glassL (c, true, (float) x, (float) y) + 0.05f)) >= topbar::kPlateMinContrastWithInk;
+            passDark  += ((glassL (c, false, (float) x, (float) y) + 0.05f) / 0.05f) >= topbar::kPlateMinContrastWithInk;
             n += 1;
         }
-    }
     const bool l = passLight / n >= topbar::kPlateCoverage, d = passDark / n >= topbar::kPlateCoverage;
     if (! l && ! d)
         return false;

@@ -49,6 +49,9 @@ struct Style
     /** Moves a rectangle so its edges sit on device pixel boundaries (outlines then stay crisp). */
     static juce::Rectangle<float> snap (juce::Graphics& g, juce::Rectangle<float> r);
 
+    /** Gaussian blur with standard deviation sigma px, edges clamped (CSS backdrop-filter: blur(sigma)). */
+    static juce::Image blurred (const juce::Image& src, float sigma);
+
     // -- icons (14 x 14 viewbox, from the reference page) ----------------------------------------------------
     static void drawIcon (juce::Graphics&, const juce::String& name, juce::Rectangle<float> box, juce::Colour);
     static void drawGlyph (juce::Graphics&, juce::juce_wchar ch, juce::Rectangle<float> box, juce::Colour, float strokePx = 1.4f);

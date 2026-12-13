@@ -1,11 +1,17 @@
 # 4 UI KIT versions
 
-## 1.5.0 (2026-12-13) — PROPOSED, not yet approved by the owner (branch only: no tag, not merged)
+## 1.6.0 (2026-12-13) — PROPOSED, not yet approved by the owner (branch only: no tag, not merged)
 Owner, on testing Anbu 2.0.0-beta.1 (Anbu beta.2 brief, items 2 and 5): "A and B occupy separate buttons." -> "One A/B button toggles each accepted click, displays the active slot"; "Knobs are too sensitive." -> "Begin with 1.5× current full-scale travel".
 Both are family rules (the bar is identical in every plugin; drag speed is "never tuned per plugin"), so they change here, not in Anbu.
-- **Top bar 1.4.0: one A/B key.** `order`/`groups` hold `ab` instead of `a`, `b`; the A/B pair is gone from `pairs`. The key is two cells split at the 75° cut, each padded by `keyPadX` (no new tokens); the active half is solid ink with the letter in `plateBase`. One click = one switch; accessible name "Compare, A active, switch to B". JUCE: `onSelectSlot` now receives the other slot and the host confirms with `setActiveSlot`. Reference, fit check (all fit), JUCE compare (34 behaviour checks incl. one switch per click, Space, 100 clicks; 19 cases within 0.05 px) updated and passing.
+- **Top bar 1.5.0: one A/B key** (on top of the 1.4.0 smoked glass). `order`/`groups` hold `ab` instead of `a`, `b`; the A/B pair is gone from `pairs`. The key is two cells split at the 75° cut, each padded by `keyPadX` (no new tokens); the active half is solid ink with the letter in `plateBase`. One click = one switch; accessible name "Compare, A active, switch to B". JUCE: `onSelectSlot` now receives the other slot and the host confirms with `setActiveSlot`. Reference, fit check (all fit), JUCE compare (34 behaviour checks incl. one switch per click, Space, 100 clicks; 19 cases within 0.05 px) updated and passing.
 - **Control behaviour 1.1.0: 375 px drag** for the full range (was 250 px), the first retune foreseen by the spec's §9. Fine (Shift ×0.1), wheel, keys and detent unchanged. Behaviour test PASS.
-- First product on it: Anbu 2.0.0-beta.2. Other plugins pick it up when they move to 1.5.0.
+- First product on it: Anbu 2.0.0-beta.2. Other plugins pick it up when they move to 1.6.0.
+
+## 1.5.0 (2026-12-13)
+Owner: "The top bar needs to have this "smoked glass"/blur effect in its background."
+- **Top bar 1.4.0: smoked glass.** The bar zone is now a strip of glass over the face: the face behind is blurred (8 px), then a translucent tint (the preset menu's glass at about half strength, 50 % / 40 %: dark smoked on dark plates, light frosted on light plates), the menu's sheen and the existing shade. The plate still shows through. Reference (`backdrop-filter`) and the `four_ui` JUCE module (`TopBar::refreshBackdrop()`); `Style::blurred` is now shared by the bar and the menu.
+- **Contrast is measured through the glass** (TOP_BAR_SPEC §6.3): `tools/face_check.py` F1 and `TopBar::chooseInkMode`. Mid-tone plates now pass with white ink; near-white plates still need dark ink. Face-check self-test: 22 cases.
+- The blur, tint and sheen numbers are Claude's, chosen to match the menu; the owner hasn't judged them by eye yet.
 
 ## 1.4.0 (2026-12-12)
 Owner: "No allowed clipping of any element in any design. As well as proportionality being an important thing to understand when creating the layouts. Does everything sit and feel proportional to the rest of the plugin? Or does it just feel randomly placed? Proportionality is important."

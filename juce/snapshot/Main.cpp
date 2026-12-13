@@ -84,6 +84,7 @@ int main (int argc, char** argv)
         ed.setSize (W, H);
         ed.addAndMakeVisible (bar);
         bar.setBounds (0, 0, W, barH);
+        bar.refreshBackdrop();   // the glass: normally taken after the first paint
 
         auto* r = new juce::DynamicObject();
         juce::Array<juce::var> items;

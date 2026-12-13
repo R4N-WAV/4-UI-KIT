@@ -41,10 +41,11 @@ wrap.style.width = W + 'px';
 if (q.get('face')) { const i = new Image(); i.src = q.get('face'); i.style.width = W + 'px'; i.style.display = 'block'; plate.appendChild(i); }
 else { plate.style.cssText = `width:${W}px;height:${+(q.get('h') || G.barHeight + 30)}px;background:${q.get('plate') || plateBase}`; }   // h grows with the rows below
 
-// bar surface: no surface of its own, only the legibility shade and the bottom rule
+// bar surface: smoked glass over the face (blur of the face behind, tint, sheen, shade), then the bottom rule
 const bar = document.getElementById('bar');
 bar.style.cssText += `width:${LW}px;transform:scale(${S});transform-origin:0 0;height:${G.barHeight}px;color:${C.ink};
-  background:linear-gradient(180deg,${C.shadeTop},${C.shadeBottom});text-shadow:${C.textShadow};
+  background:linear-gradient(180deg,${C.shadeTop},${C.shadeBottom}),linear-gradient(${C.glassSheenAngleDeg}deg,${C.glassSheen},rgba(0,0,0,0) ${C.glassSheenStop * 100}%),${C.glassFill};
+  backdrop-filter:blur(${C.glassBlur}px);text-shadow:${C.textShadow};
   font:${Y.ui.weight} ${Y.ui.size}px/1 "${Y.ui.family}";letter-spacing:${Y.ui.trackingEm}em;text-transform:uppercase`;
 const rule = document.createElement('div');
 rule.style.cssText = `position:absolute;left:${G.ruleInsetX}px;right:${G.ruleInsetX}px;bottom:0;height:${G.ruleThickness}px;background:${C.ink};opacity:${C.ruleOpacity}`;

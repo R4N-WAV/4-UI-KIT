@@ -44,7 +44,8 @@ def case(name, img, desc, expect_fail):
     CASES.append((name, img, desc, expect_fail))
 
 case("good face passes everything", face(), GOOD, None)
-case("bright plate fails contrast for white ink", face(plate=(150, 160, 175)), dict(GOOD, plateBase="#96a0af"), "F1")
+case("near-white plate fails contrast for white ink", face(plate=(236, 238, 240)), dict(GOOD, plateBase="#eceef0"), "F1")
+case("mid-tone plate passes white ink through the bar's smoked glass", face(plate=(150, 160, 175)), dict(GOOD, plateBase="#96a0af"), None)
 case("light plate passes in dark-ink mode", face(plate=(226, 230, 233)), dict(GOOD, inkMode="dark", plateBase="#e2e6e9"), None)
 case("label in the bar zone fails 'clear'", face(extra=lambda d: d.text((20, 12), "SCREW + LABEL", fill=(240, 240, 240))), GOOD, "F2")
 case("screw in the bar zone fails 'clear'", face(extra=lambda d: d.ellipse([10, 10, 28, 28], fill=(200, 200, 200))), GOOD, "F2")

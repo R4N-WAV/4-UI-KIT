@@ -1,10 +1,11 @@
-# 4 top bar — "Silkscreen" — build specification v1.3.0
+# 4 top bar — "Silkscreen" — build specification v1.4.0
 
 **Status:** approved 2026-12-12. The owner chose study T2 and said it must "always stay the exact same in every plugin."
 **v1.1.0 (same day, owner):** the power key is BYPASS; lighter plugins get a dark-ink version of the bar; Learn is removed.
 **v1.2.0 (owner):** any plugin width, and **nothing is ever hidden**: "I should be able to make plugins slimmer than 580px width" and "Nothing must lose its functionality. Everything must still be readable, and nothing should be hidden into the three dots; if possible though." The bar wraps onto more rows instead of hiding keys (§3). Compact mode is gone.
 **v1.3.0 (owner):** "this looks horrible. how wide are usual strip plugins? make it so that 500 series type slim plugin width is the minimal." The narrowest window is **460 px**, and the bar has **at most two rows**.
-**Authoritative values:** `tokens/top_bar.tokens.json` (v1.3.0). This document explains them; it never overrides them.
+**v1.4.0 (owner, 2026-12-13):** "The top bar needs to have this "smoked glass"/blur effect in its background." The bar sits on smoked glass, the same glass as the preset menu but translucent (§1.1).
+**Authoritative values:** `tokens/top_bar.tokens.json` (v1.4.0). This document explains them; it never overrides them.
 **Reference implementation:** `reference/top_bar/index.html`. It reads only the generated tokens. If a plugin differs from the reference, the plugin is wrong.
 **Separate from the face rules (owner, 2026-12-12):** the bar is not part of the face. Face rules (rendering guide print rule, panel typography, face rendering) do not apply to it. It is built exactly as this spec says.
 
@@ -16,12 +17,29 @@ Units are logical px at 100 % host scale. Angles are measured from horizontal.
 ---
 
 ## 1. What it is
-The bar is **silkscreen printed onto the plugin's own faceplate**. It has no surface of its own. The faceplate runs under it, and the bar adds only:
-1. one ink colour for text, icons, the 4 and 1 px outlines: **white** on dark plates, **black** on light plates (§4)
-2. a faint legibility shade
-3. one bottom rule
+The bar is **silkscreen printed on a strip of smoked glass laid over the plugin's own faceplate** (v1.4.0). The faceplate runs under it and shows through, blurred, and the bar adds only:
+1. the **smoked glass** (§1.1)
+2. one ink colour for text, icons, the 4 and 1 px outlines: **white** on dark plates, **black** on light plates (§4)
+3. a faint legibility shade
+4. one bottom rule
 
-It is identical in every 4 plugin: same height, contents, order, type, ink, angles and behaviour. A product changes only its name, its preset name and the colour that shows *through* the bar (its own plate). The ink colour is not a choice: it follows from the plate's brightness (§6).
+It is identical in every 4 plugin: same height, contents, order, type, ink, angles and behaviour. A product changes only its name, its preset name and the colour that shows *through* the glass (its own plate). The ink colour is not a choice: it follows from the plate's brightness (§6).
+
+### 1.1 The smoked glass
+Bottom to top, over the whole bar zone (40 px, or 80 px with two rows):
+
+| Layer | Light ink (dark plates) | Dark ink (light plates) | Token |
+|---|---|---|---|
+| The face behind, **blurred** | Gaussian blur, 8 px | same | `colour.glassBlur` |
+| Glass tint | dark smoked glass `rgba(16,16,18,0.50)` | light frosted glass `rgba(238,236,232,0.40)` | `inkModes.*.glassFill` |
+| Sheen, lit from the upper left | white at 6 %, a 160° gradient fading out at 40 % of its length | white at 35 %, same gradient | `inkModes.*.glassSheen`, `colour.glassSheenAngleDeg`, `colour.glassSheenStop` |
+| Legibility shade | as before | as before | `inkModes.*.shadeTop`, `shadeBottom` |
+
+- The tint is the preset menu's glass colour at about half strength (the frosted one a little weaker, so a black plate still can't pass black ink), so the bar and its menu read as one material. The menu stays nearly opaque (it must hide the face); the bar stays translucent, so **the plate still shows through** and still decides the ink (§6.3).
+- The glass has no edge, no shadow and no outline of its own. The bottom rule marks its lower edge.
+- **Reference:** CSS `backdrop-filter: blur()` and the layered background in `reference/top_bar/index.html`.
+- **JUCE:** the module captures the face behind the bar zone (without the bar), blurs it once, and redraws from that image. It recaptures when the bar's size changes; a product calls `TopBar::refreshBackdrop()` when its plate under the bar changes. Nothing live may sit under the bar anyway (§6.2), so the capture never goes stale on its own.
+- Faces still keep the bar zone clear (§6.2): the glass softens the plate's texture, it isn't a licence to put artwork under the bar.
 
 ## 2. Geometry
 | Item | Value | Token |
@@ -110,11 +128,12 @@ The bar never changes to suit a face. The face has to suit the bar:
    - Nothing else may be drawn in the bar zone: no screws, labels, artwork, product wordmark or highlights stronger than the plate's own texture.
    - Screws and the product wordmark go below the bar zone.
 3. **Contrast decides the ink.**
-   - Measured over the whole bar zone *with the shade applied*, at least 95 % of pixels must meet **4.5 : 1** with the ink.
+   - Measured over the whole bar zone **through the glass** (blur, tint, sheen and shade applied, §1.1), at least 95 % of pixels must meet **4.5 : 1** with the ink. `tools/face_check.py` (F1) and `TopBar::chooseInkMode` both measure this way.
+   - Since v1.4.0 the smoked glass lets most mid-tone plates pass with white ink (a mid-grey `#96A0AF` plate now passes). Near-white plates still need dark ink. Where both modes pass, the mode with more passing pixels wins.
    - **Light ink (white):** plate luminance 0.183 or below.
    - **Dark ink (black):** plate luminance 0.175 or above.
    - The product uses whichever mode its plate passes. A plate that passes neither (mixed or mid-tone) must change; the bar never does.
-   - Measured on the study captures (without the shade):
+   - Measured on the study captures (without the shade or glass, before v1.4.0; re-measure through the glass when each product is redesigned):
 
      | Product | Contrast | Result |
      |---|---|---|
@@ -136,7 +155,7 @@ The bar never changes to suit a face. The face has to suit the bar:
 
 ## 8. Behaviour (same in every plugin)
 - **◀ ▶** step through presets in the current list order. **Preset window click** opens the preset menu. **Save** opens Save As. **Revert** reloads the stored preset and clears "*".
-- **A / B (v1.4.0, proposed in kit 1.5.0):** two complete states held in memory, shown on **one key** with one hit region and one accessible node. The key is two cells, "A" and "B", each padded by `keyPadX` and split by a line at the 75° cut. The active slot's cell is solid ink with its letter in `plateBase` (cut out of the stamp); the other cell is outlined. Each accepted click (or Space / Return) switches to the other slot, once. Its accessible name says the state and the action: "Compare, A active, switch to B". **Copy** copies the active slot; **Paste** pastes into it.
+- **A / B (v1.5.0, proposed in kit 1.6.0):** two complete states held in memory, shown on **one key** with one hit region and one accessible node. The key is two cells, "A" and "B", each padded by `keyPadX` and split by a line at the 75° cut. The active slot's cell is solid ink with its letter in `plateBase` (cut out of the stamp); the other cell is outlined. Each accepted click (or Space / Return) switches to the other slot, once. Its accessible name says the state and the action: "Compare, A active, switch to B". **Copy** copies the active slot; **Paste** pastes into it.
 - **BYPASS:** the host bypass parameter. A click toggles it, and the change is recorded as one automation gesture. Lit = bypassed.
 - **Keyboard:** Tab or Shift-Tab moves the focus in bar order; Space or Return activates; ◀ ▶ also respond to the arrow keys while the preset window has focus.
 - **Accessibility:** every key has an accessible name, such as "Previous preset", "Save preset", "Compare, A active, switch to B" or "Bypass plugin".
@@ -148,6 +167,9 @@ Decided on 2026-12-12 by the owner:
 1. The power key is **BYPASS**.
 2. Lighter plugins **change the bar's colour**: dark-ink mode.
 3. **Learn** is removed.
+
+Decided on 2026-12-13 by the owner:
+4. The bar sits on **smoked glass** (v1.4.0). The blur, tint and sheen values were chosen by Claude to match the preset menu; the owner hasn't seen them yet.
 
 Still open:
 - The final preset-menu design (not part of this bar spec).
