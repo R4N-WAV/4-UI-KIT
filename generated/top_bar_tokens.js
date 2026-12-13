@@ -3,8 +3,8 @@ window.TOPBAR = {
  "$schema_note": "4 UI KIT top bar tokens. The ONLY source of values for the bar. Units: logical px at 100% host scale unless stated. Generated outputs: tools/gen_top_bar.py.",
  "component": "top_bar",
  "name": "Silkscreen",
- "version": "1.3.0",
- "status": "approved 2026-12-12 (T2). v1.1.0: BYPASS key, ink modes for light plates, Learn removed (owner, 2026-12-12); v1.1.1: long preset names truncate with an ellipsis (found in the preset-menu study); v1.2.0: wraps instead of hiding keys (owner: \"nothing should be hidden into the three dots\"); v1.3.0: minimum width 460 px, the width of a 500-series strip (owner: \"make it so that 500 series type slim plugin width is the minimal\"): at most two rows",
+ "version": "1.4.0",
+ "status": "approved 2026-12-12 (T2). v1.1.0: BYPASS key, ink modes for light plates, Learn removed (owner, 2026-12-12); v1.1.1: long preset names truncate with an ellipsis (found in the preset-menu study); v1.2.0: wraps instead of hiding keys (owner: \"nothing should be hidden into the three dots\"); v1.3.0: minimum width 460 px, the width of a 500-series strip (owner: \"make it so that 500 series type slim plugin width is the minimal\"): at most two rows; v1.4.0 (proposed, kit 1.5.0): A/B is ONE key that toggles and shows the active slot (owner, Anbu beta.2 brief: \"A and B occupy separate buttons\" -> \"One A/B button toggles each accepted click, displays the active slot\")",
  "geometry": {
   "barHeight": 40,
   "padX": 10,
@@ -98,8 +98,7 @@ window.TOPBAR = {
   "save",
   "revert",
   "separator",
-  "a",
-  "b",
+  "ab",
   "copy",
   "paste",
   "spacer",
@@ -113,17 +112,12 @@ window.TOPBAR = {
    "next"
   ],
   [
-   "a",
-   "b"
-  ],
-  [
    "copy",
    "paste"
   ]
  ],
  "labels": {
-  "a": "A",
-  "b": "B",
+  "ab": "A|B",
   "copy": "Copy",
   "paste": "Paste",
   "prev": "icon:chevron-left",
@@ -160,7 +154,8 @@ window.TOPBAR = {
  },
  "behaviour": {
   "bypass": "host bypass parameter; key is ON (solid ink) and its LED is lit amber while the plugin is BYPASSED; off = processing",
-  "learn": "not in the bar (removed 2026-12-12)"
+  "learn": "not in the bar (removed 2026-12-12)",
+  "ab": "one key, one hit region, one accessible node: each accepted click (or Space / Return) switches to the other slot; the active letter's half is solid ink with the plate colour cut out (readable without colour), the other half is outlined; the halves are split by a line at the 75 degree cut and each is padded by keyPadX"
  },
  "presetName": {
   "overflow": "ellipsis at the end of the name",
@@ -185,8 +180,7 @@ window.TOPBAR = {
    "revert"
   ],
   [
-   "a",
-   "b"
+   "ab"
   ],
   [
    "copy",

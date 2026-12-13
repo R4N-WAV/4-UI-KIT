@@ -28,7 +28,7 @@ juce::String TopBar::accessibleName (const juce::String& id)
 {
     static const std::map<juce::String, juce::String> n {
         { "prev", "Previous preset" }, { "next", "Next preset" }, { "preset", "Preset menu" }, { "save", "Save preset" },
-        { "revert", "Revert preset" }, { "a", "Compare slot A" }, { "b", "Compare slot B" }, { "copy", "Copy slot" },
+        { "revert", "Revert preset" }, { "ab", "Compare A/B" }, { "copy", "Copy slot" },
         { "paste", "Paste slot" }, { "settings", "Settings" }, { "menu", "More" }, { "bypass", "Bypass plugin" } };
     auto it = n.find (id);
     return it != n.end() ? it->second : id;
@@ -46,10 +46,19 @@ public:
         setTriggeredOnMouseDown (false);
     }
 
+    // the A/B key: two cells ("A", "B"), each padded by keyPadX, split at the 75 degree cut
+    float abCellWidth (int i) const
+    {
+        const auto parts = juce::StringArray::fromTokens (labelFor ("ab"), "|", "");
+        return 2.0f * topbar::kKeyPadX + Style::uiText (parts[i]).width();
+    }
+
     float contentWidth() const
     {
         if (id == "preset")
             return 0.0f;
+        if (id == "ab")
+            return abCellWidth (0) + abCellWidth (1) - 2.0f * topbar::kKeyPadX;   // preferredWidth adds the padding back
         const auto label = labelFor (id);
         if (label.startsWith ("icon:"))
             return topbar::kIconSize;
@@ -63,7 +72,7 @@ public:
 
     bool isOn() const
     {
-        return (id == "a" && bar.activeSlot == 0) || (id == "b" && bar.activeSlot == 1) || (id == "bypass" && bar.bypassed);
+        return id == "bypass" && bar.bypassed;   // the A/B key shows its active half instead (paintAB)
     }
 
     using juce::Button::clicked;
@@ -99,6 +108,11 @@ public:
         if (id == "preset")
         {
             paintPreset (g, r, c);
+            return;
+        }
+        if (id == "ab")
+        {
+            paintAB (g, r, inkC);
             return;
         }
         const auto label = labelFor (id);
@@ -147,6 +161,36 @@ public:
         Style::drawGlyph (g, 0x25BC, box, c.withMultipliedAlpha (topbar::kFontPresetArrowOpacity));
     }
 
+    void paintAB (juce::Graphics& g, juce::Rectangle<float> r, juce::Colour inkC)
+    {
+        const auto parts = juce::StringArray::fromTokens (labelFor ("ab"), "|", "");
+        const float c = topbar::kCutOffset * r.getHeight() / topbar::kControlHeight;
+        const float xs = r.getX() + abCellWidth (0);              // the split: top at xs, bottom at xs + c (parallel to the cut)
+        const int act = bar.activeSlot == 1 ? 1 : 0;
+        juce::Path half;
+        if (act == 0) { half.startNewSubPath (r.getX(), r.getY()); half.lineTo (xs, r.getY()); half.lineTo (xs + c, r.getBottom()); half.lineTo (r.getX() + c, r.getBottom()); }
+        else          { half.startNewSubPath (xs, r.getY()); half.lineTo (r.getRight() - c, r.getY()); half.lineTo (r.getRight(), r.getBottom()); half.lineTo (xs + c, r.getBottom()); }
+        half.closeSubPath();
+        g.setColour (inkC);
+        g.fillPath (half);
+        g.drawLine (xs, r.getY(), xs + c, r.getBottom(), topbar::kStroke);
+        const float cy = r.getCentreY();
+        for (int i = 0; i < 2; ++i)
+        {
+            const auto t = Style::uiText (parts[i]);
+            const float cellX = i == 0 ? r.getX() : xs;
+            const float x = cellX + (abCellWidth (i) - t.width()) * 0.5f;
+            const bool on = i == act;
+            Style::drawInkPath (g, t.path (x, t.baselineFor (cy)), on ? bar.plateBase : inkC, bar.ink, ! on);
+        }
+    }
+
+    void updateAccessibleTitle()
+    {
+        if (id == "ab")
+            setTitle (bar.activeSlot == 1 ? "Compare, B active, switch to A" : "Compare, A active, switch to B");
+    }
+
     /** The exact (fractional) item box in layout px, relative to this component's origin divided by the bar's scale:
         the component itself sits on whole pixels. */
     juce::Rectangle<float> frame;
@@ -172,6 +216,7 @@ TopBar::TopBar()
     }
     keys["paste"]->setEnabled (false);
     keys["paste"]->setAlpha (topbar::kDisabledOpacity);
+    keys["ab"]->updateAccessibleTitle();
 }
 
 TopBar::~TopBar() = default;
@@ -181,7 +226,12 @@ void TopBar::setPlateBase (juce::Colour c)          { plateBase = c; repaint(); 
 void TopBar::setProductName (const juce::String& n) { productName = n; resized(); repaint(); }
 void TopBar::setMarkImages (juce::Image w, juce::Image b) { markWhite = w; markBlack = b; resized(); repaint(); }
 void TopBar::setPresetName (const juce::String& n, bool e) { presetName = n; presetEdited = e; keys["preset"]->repaint(); }
-void TopBar::setActiveSlot (int s)                  { activeSlot = s; keys["a"]->repaint(); keys["b"]->repaint(); }
+void TopBar::setActiveSlot (int s)
+{
+    activeSlot = s;
+    keys["ab"]->updateAccessibleTitle();
+    keys["ab"]->repaint();
+}
 void TopBar::setBypassed (bool b)                   { bypassed = b; keys["bypass"]->repaint(); }
 void TopBar::setPasteEnabled (bool e)
 {
@@ -214,10 +264,13 @@ void TopBar::keyClicked (const juce::String& id)
     else if (id == "paste") call (onPasteSlot);
     else if (id == "settings") call (onSettings);
     else if (id == "menu") call (onMenu);
-    else if (id == "a" || id == "b")
+    else if (id == "ab")
     {
-        setActiveSlot (id == "a" ? 0 : 1);
-        if (onSelectSlot) onSelectSlot (activeSlot);
+        // one accepted click (or Space / Return) = one switch to the other slot; the host's callback decides
+        // whether the recall succeeded and confirms the shown slot with setActiveSlot
+        const int target = activeSlot == 1 ? 0 : 1;
+        if (onSelectSlot) onSelectSlot (target);
+        else setActiveSlot (target);
     }
     else if (id == "bypass")
     {

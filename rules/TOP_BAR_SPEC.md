@@ -29,7 +29,7 @@ It is identical in every 4 plugin: same height, contents, order, type, ink, angl
 | Bar height | 40 | `geometry.barHeight` |
 | Side padding | 10 | `padX` |
 | Gap between items | 6 | `itemGap` |
-| Gap inside a pair (◀▶, A B, Copy Paste) | 3 | `pairGap` |
+| Gap inside a pair (◀▶, Copy Paste) | 3 | `pairGap` |
 | Control height / top | 26 / 7 (vertically centred) | `controlHeight`, `controlTop` |
 | Key padding / minimum width | 11 / 28 | `keyPadX`, `keyMinWidth` |
 | Icon box | 14 × 14 | `iconSize` |
@@ -54,7 +54,7 @@ Every key, the preset window, the separators and the power LED are **parallelogr
 - **A long preset name truncates with "…"** at the end. The edited mark " *" and the ▼ are never truncated (v1.1.1). `fitcheck.js` tests a long name at every width.
 
 ## 3. Contents and order (fixed)
-`4 · PRODUCT NAME │ ◀ ▶ · [preset name ▼] · save · revert │ A B · Copy Paste ……… settings · ⋯ · BYPASS`
+`4 · PRODUCT NAME │ ◀ ▶ · [preset name ▼] · save · revert │ [A|B] · Copy Paste ……… settings · ⋯ · BYPASS`
 
 - Order comes from `tokens.order`. No plugin may add, remove or reorder items.
 - Product-specific functions go on the face or in the ⋯ menu, never in the bar.
@@ -62,8 +62,8 @@ Every key, the preset window, the separators and the power LED are **parallelogr
 - **Narrowest window: 460 px** (`minWindowWidth`), the width of a 500-series strip: a module is 1.5 in (38.1 mm) wide, which at three times the kit's 4 px/mm is 457 px. It is also about where Pro Tools starts padding narrow plugin windows.
 - **One row or two, never more** (`maxRows`). Every key stays at full size, and nothing moves into ⋯.
   - **One row** while everything fits with the preset window at least `presetMinWidth` (150) wide: down to 842 px with the longest name (ATELIER), 786 px with X.
-  - **Two rows** below that, 80 px in all (`rowHeight` 40). Typically row 1 is `4 NAME │ ◀ ▶ [preset] save revert` and row 2 is `A B Copy Paste ……… settings ⋯ BYPASS`.
-  - The items keep their order in groups that never split: `4 NAME` · `◀ ▶ preset` · `save revert` · `A B` · `Copy Paste` · `settings ⋯` · `BYPASS`. The split is as even as possible, preferring breaks where a separator or the spacer stands. The preset window fills its row, groups after the spacer stay right-aligned, a separator never starts a row, and the bottom rule sits under the last row. The rule is one function, `reference/top_bar/layout.js`, and the JUCE module follows it step for step.
+  - **Two rows** below that, 80 px in all (`rowHeight` 40). Typically row 1 is `4 NAME │ ◀ ▶ [preset] save revert` and row 2 is `[A|B] Copy Paste ……… settings ⋯ BYPASS`.
+  - The items keep their order in groups that never split: `4 NAME` · `◀ ▶ preset` · `save revert` · `[A|B]` · `Copy Paste` · `settings ⋯` · `BYPASS`. The split is as even as possible, preferring breaks where a separator or the spacer stands. The preset window fills its row, groups after the spacer stay right-aligned, a separator never starts a row, and the bottom rule sits under the last row. The rule is one function, `reference/top_bar/layout.js`, and the JUCE module follows it step for step.
   - At 460 px with ATELIER, the tightest case, the preset window shows about 12 characters; shorter names leave it more.
   - If a host forces a window narrower than 460 px anyway, the bar is laid out at 460 and drawn scaled (`scaleBelowWidth`), so it never breaks. That is a safety net, not a supported size.
   - `reference/top_bar/fitcheck.js` checks every product name in both ink modes at 12 widths from 1600 down to 460 (and 400, scaled): every item present, inside the padding, nothing overlapping, the preset text inside its window, at most two rows.
@@ -91,13 +91,13 @@ Every key, the preset window, the separators and the power LED are **parallelogr
 | Default | 1 px ink outline, no fill | – |
 | Hover | outline + ink fill at 12 % | `hoverFillOpacity` |
 | Pressed | outline + ink fill at 24 % | `pressedFillOpacity` |
-| On (A or B selected; BYPASS while bypassed) | solid ink fill. The label takes the product's plate colour (`plateBase`), so it reads as cut out of the stamp | – |
+| On (BYPASS while bypassed; the active half of the A/B key) | solid ink fill. The label takes the product's plate colour (`plateBase`), so it reads as cut out of the stamp | – |
 | Keyboard focus | a second 75° outline 2 px outside the key, ink at 70 % | `focusOffset`, `focusOpacity` |
 | Disabled (e.g. Paste with nothing copied) | whole key at 42 % opacity, no hover | `disabledOpacity` |
 | Preset window | outline + fill: black at 45 % (light mode) or white at 45 % (dark mode) | `inkModes.*.presetFill` |
 | BYPASS LED | 9 × 5 px parallelogram (75°). **Amber #FFB347 with a 5 px glow while bypassed** (a warning, in both modes); otherwise black at 45 % (light mode) or 25 % (dark mode) | `led`, `inkModes.*.ledOff` |
 
-- Only A/B and BYPASS have an "on" state.
+- Only the A/B key (its active half) and BYPASS have an "on" state.
 - Copy, Paste and settings act once, or open something; they never stay lit.
 
 ## 6. What the faceplate must provide (rules for every product's face)
@@ -136,10 +136,10 @@ The bar never changes to suit a face. The face has to suit the bar:
 
 ## 8. Behaviour (same in every plugin)
 - **◀ ▶** step through presets in the current list order. **Preset window click** opens the preset menu. **Save** opens Save As. **Revert** reloads the stored preset and clears "*".
-- **A / B:** two complete states held in memory. Clicking the other letter switches. **Copy** copies the active slot; **Paste** pastes into it.
+- **A / B (v1.4.0, proposed in kit 1.5.0):** two complete states held in memory, shown on **one key** with one hit region and one accessible node. The key is two cells, "A" and "B", each padded by `keyPadX` and split by a line at the 75° cut. The active slot's cell is solid ink with its letter in `plateBase` (cut out of the stamp); the other cell is outlined. Each accepted click (or Space / Return) switches to the other slot, once. Its accessible name says the state and the action: "Compare, A active, switch to B". **Copy** copies the active slot; **Paste** pastes into it.
 - **BYPASS:** the host bypass parameter. A click toggles it, and the change is recorded as one automation gesture. Lit = bypassed.
 - **Keyboard:** Tab or Shift-Tab moves the focus in bar order; Space or Return activates; ◀ ▶ also respond to the arrow keys while the preset window has focus.
-- **Accessibility:** every key has an accessible name, such as "Previous preset", "Save preset", "Compare slot A" or "Bypass plugin".
+- **Accessibility:** every key has an accessible name, such as "Previous preset", "Save preset", "Compare, A active, switch to B" or "Bypass plugin".
 
 *To be verified in a working build: drag-free clicks, FL Studio host shortcuts, automation recording of BYPASS.*
 

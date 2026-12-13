@@ -1,11 +1,11 @@
 {
   "$schema_note": "4 UI KIT control behaviour tokens: how every knob, slider, selector and button responds to mouse, wheel and keyboard. Explained in rules/CONTROL_BEHAVIOUR_SPEC.md. Tested by reference/controls/behaviour_test.js. Distances in logical px at 100 % (they scale with the host scale).",
   "component": "controls",
-  "version": "1.0.1",
-  "status": "approved 2026-12-12 by delegation: the owner said \"i honestly dont know\", so Claude's recommended values were adopted (250 px drag, double-click and Ctrl+click reset, typed entry on the readout, centre detent on bipolar parameters). Retune after the first test in FL Studio on Windows; the owner may override any value.",
+  "version": "1.1.0",
+  "status": "approved 2026-12-12 by delegation: the owner said \"i honestly dont know\", so Claude's recommended values were adopted (250 px drag, double-click and Ctrl+click reset, typed entry on the readout, centre detent on bipolar parameters). Retune after the first test in FL Studio on Windows; the owner may override any value.; v1.1.0 (proposed, kit 1.5.0): first hands-on retune per section 9: full-range drag 250 -> 375 px (1.5x, about one third less change for the same motion). Owner, Anbu 2.0.0-beta.2 brief: \"Knobs are too sensitive.\" -> \"Begin with 1.5x current full-scale travel\".",
   "continuous": {
     "dragAxes": "both: up or right increases, down or left decreases",
-    "dragFullTravelPx": 250,
+    "dragFullTravelPx": 375,
     "dragCurve": "linear, no acceleration, no velocity mode",
     "fineModifier": "Shift",
     "fineFactor": 0.1,

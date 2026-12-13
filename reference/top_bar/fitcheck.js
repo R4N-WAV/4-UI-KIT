@@ -4,7 +4,7 @@
 const { chromium } = require('playwright'); const path = require('path');
 const base = 'file://' + path.join(__dirname, 'index.html');
 const window_maxRows = 2;
-const window_ids = ['mark','name','prev','next','preset','save','revert','a','b','copy','paste','settings','menu','bypass'];
+const window_ids = ['mark','name','prev','next','preset','save','revert','ab','copy','paste','settings','menu','bypass'];
 const names = ['ANBU','ATELIER','CRY','IH1','ISAI','KURAL','MQ-5','NEETHI','THUDI','X'];
 const widths = [1600, 1000, 940, 939, 842, 841, 800, 677, 580, 500, 460, 400];
 (async () => { const b = await chromium.launch(); const p = await b.newPage(); let bad = 0; const steps = {};

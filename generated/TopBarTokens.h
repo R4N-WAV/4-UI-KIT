@@ -1,8 +1,8 @@
 // GENERATED from tokens/top_bar.tokens.json by tools/gen_top_bar.py. Do not edit.
-// top_bar Silkscreen v1.3.0. Units: logical px at 100% host scale.
+// top_bar Silkscreen v1.4.0. Units: logical px at 100% host scale.
 #pragma once
 namespace four::ui::topbar {
-inline constexpr const char* kVersion = "1.3.0";
+inline constexpr const char* kVersion = "1.4.0";
 inline constexpr float kBarHeight = 40.0f;
 inline constexpr float kPadX = 10.0f;
 inline constexpr float kItemGap = 6.0f;
@@ -95,18 +95,18 @@ inline constexpr float kFontPresetTrackingEm = 0.0f;
 inline constexpr bool kFontPresetUpper = false;
 inline constexpr float kFontPresetArrowSize = 9.0f;
 inline constexpr float kFontPresetArrowOpacity = 0.7f;
-inline constexpr const char* kOrder[] = { "mark", "name", "separator", "prev", "next", "preset", "save", "revert", "separator", "a", "b", "copy", "paste", "spacer", "settings", "menu", "bypass" };
-inline constexpr int kOrderCount = 17;
-inline constexpr const char* kGroupItems[] = { "mark", "name", "prev", "next", "preset", "save", "revert", "a", "b", "copy", "paste", "settings", "menu", "bypass" };
-inline constexpr int kGroupItemsCount = 14;
-inline constexpr int kGroupOf[] = { 0, 0, 1, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6 };
+inline constexpr const char* kOrder[] = { "mark", "name", "separator", "prev", "next", "preset", "save", "revert", "separator", "ab", "copy", "paste", "spacer", "settings", "menu", "bypass" };
+inline constexpr int kOrderCount = 16;
+inline constexpr const char* kGroupItems[] = { "mark", "name", "prev", "next", "preset", "save", "revert", "ab", "copy", "paste", "settings", "menu", "bypass" };
+inline constexpr int kGroupItemsCount = 13;
+inline constexpr int kGroupOf[] = { 0, 0, 1, 1, 1, 2, 2, 3, 4, 4, 5, 5, 6 };
 inline constexpr int kGroupCount = 7;
-inline constexpr const char* kPairs[] = { "prev", "next", "a", "b", "copy", "paste" };
-inline constexpr int kPairsCount = 6;
-inline constexpr const char* kLabelIds[] = { "a", "b", "copy", "paste", "prev", "next", "save", "revert", "settings", "menu", "presetArrow", "presetEdited", "bypass" };
-inline constexpr int kLabelIdsCount = 13;
-inline constexpr const char* kLabels[] = { "A", "B", "Copy", "Paste", "icon:chevron-left", "icon:chevron-right", "icon:disk", "icon:revert", "icon:gear", "icon:dots", "\342\226\274", " *", "Bypass" };
-inline constexpr int kLabelsCount = 13;
+inline constexpr const char* kPairs[] = { "prev", "next", "copy", "paste" };
+inline constexpr int kPairsCount = 4;
+inline constexpr const char* kLabelIds[] = { "ab", "copy", "paste", "prev", "next", "save", "revert", "settings", "menu", "presetArrow", "presetEdited", "bypass" };
+inline constexpr int kLabelIdsCount = 12;
+inline constexpr const char* kLabels[] = { "A|B", "Copy", "Paste", "icon:chevron-left", "icon:chevron-right", "icon:disk", "icon:revert", "icon:gear", "icon:dots", "\342\226\274", " *", "Bypass" };
+inline constexpr int kLabelsCount = 12;
 inline constexpr float kPlateZoneHeight = 40.0f;
 inline constexpr float kPlateMinContrastWithInk = 4.5f;
 inline constexpr float kPlateCoverage = 0.95f;

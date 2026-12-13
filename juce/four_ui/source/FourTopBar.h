@@ -33,7 +33,7 @@ public:
 
     // -- what the bar asks the product to do (all on the message thread) -----------------------------------------
     std::function<void()> onPrevPreset, onNextPreset, onOpenPresetMenu, onSavePreset, onRevertPreset;
-    std::function<void (int slot)> onSelectSlot;
+    std::function<void (int slot)> onSelectSlot;   // the A/B key asks for the other slot; confirm with setActiveSlot
     std::function<void()> onCopySlot, onPasteSlot, onSettings, onMenu;
     std::function<void (bool bypassed)> onBypassChanged;   // only used when no parameter is attached
 

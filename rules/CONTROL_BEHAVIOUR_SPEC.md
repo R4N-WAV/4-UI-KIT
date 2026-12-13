@@ -22,14 +22,14 @@
 ## 1. Continuous controls (knobs, sliders, faders)
 | Action | Result |
 |---|---|
-| **Drag** | up **or** right increases; down or left decreases. **250 px** of drag = the full range, linear, no acceleration |
+| **Drag** | up **or** right increases; down or left decreases. **375 px** of drag = the full range (v1.1.0, proposed in kit 1.5.0; was 250 px), linear, no acceleration |
 | **Shift + drag** | 10× finer (0.1×) |
 | **Double-click** or **Ctrl+click** (Cmd on macOS) | back to the default |
 | **Wheel** | 1 % of the range per notch; Shift 0.1 % |
 | **Right-click** | the host's parameter menu, always (FL Studio: automation clip, link to controller, type in value). Never replaced |
 | **Bipolar parameters** (default in the middle, e.g. ±18 dB) | a 6 px "detent" holds the default while dragging through it. Shift-drag ignores the detent |
 
-- Distances scale with the host scale (250 px at 100 % = 500 physical px at 200 %).
+- Distances scale with the host scale (375 px at 100 % = 750 physical px at 200 %).
 - Frequency-like parameters move along their own curve (log for Hz); the drag distance still covers the whole range.
 
 ## 2. Stepped controls (selectors, mode switches)
@@ -99,6 +99,7 @@ Adopted on the owner's delegation (2026-12-12):
 | Question | Decision | Why |
 |---|---|---|
 | Drag speed | 250 px for the full range | between today's fastest (220 px) and Anbu's 320 px; MQ-5's 600 px felt slow |
+| Drag speed, first retune (proposed, kit 1.5.0) | **375 px** for the full range (1.5 ×) | owner, on Anbu 2.0.0-beta.1: "Knobs are too sensitive." The brief asks for 1.5 × the full-scale travel (about one third less change for the same motion). Per the tuning rule it applies to every plugin. |
 | Reset | double-click **and** Ctrl+click | double-click is what 7 of the 10 plugins already do; Ctrl+click is MQ-5's and a common habit |
 | Typed entry | double-click the readout; double-clicking the knob resets | the two gestures never collide |
 | Centre detent | yes, 6 px, on bipolar parameters only | makes 0 dB / centre easy to find; Shift-drag skips it |

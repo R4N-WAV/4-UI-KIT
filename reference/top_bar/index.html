@@ -30,7 +30,7 @@ const W = +(q.get('w') || 1000);
 // below scaleBelowWidth the bar is laid out at that width and drawn scaled (no minimum width); nothing is ever hidden
 const S = W < G.scaleBelowWidth ? W / G.scaleBelowWidth : 1, LW = W / S;
 const list = s => (q.get(s) || '').split(',').filter(Boolean);
-const on = new Set(list('on').length ? list('on') : ['a']);  // bypass is ON only when the plugin is bypassed
+const on = new Set(list('on').length ? list('on') : ['a']);  // a or b = the active slot of the A/B key; bypass is ON only when the plugin is bypassed
 const hover = q.get('hover'), pressed = q.get('pressed'), focus = q.get('focus');
 const disabled = new Set(list('disabled').length ? list('disabled') : ['paste']);
 const plateBase = q.get('plateBase') || '#202020';
@@ -67,8 +67,17 @@ function frame(el, id, kind) {
   if (kind === 'preset') fill = C.presetFill;
   if (hover === id) { fill = C.ink; fo = C.hoverFillOpacity; }
   if (pressed === id) { fill = C.ink; fo = C.pressedFillOpacity; }
-  if (on.has(id)) { fill = C.ink; fo = 1; el.querySelector('.lab').style.color = plateBase; el.style.textShadow = 'none'; }
+  if (on.has(id) && id !== 'ab') { fill = C.ink; fo = 1; el.querySelector('.lab').style.color = plateBase; el.style.textShadow = 'none'; }
   let svg = `<svg class="frame" width="${w}" height="${h}"><polygon points="${cutPts(w, h, half)}" fill="${fill}" fill-opacity="${fo}" stroke="${C.ink}" stroke-width="${G.stroke}"/>`;
+  if (id === 'ab') {   // one key, two halves split at the 75 degree cut; the active slot's half is solid ink
+    const c = G.cutOffset * h / G.controlHeight, xs = el.querySelector('.cellA').getBoundingClientRect().width / S;
+    const act = on.has('b') ? 1 : 0;
+    const poly = act ? `${xs},${half} ${w - c - half},${half} ${w - half},${h - half} ${xs + c},${h - half}`
+                     : `${half},${half} ${xs},${half} ${xs + c},${h - half} ${c + half},${h - half}`;
+    svg += `<polygon points="${poly}" fill="${C.ink}"/><line x1="${xs}" y1="${half}" x2="${xs + c}" y2="${h - half}" stroke="${C.ink}" stroke-width="${G.stroke}"/>`;
+    el.querySelector(act ? '.cellB' : '.cellA').style.color = plateBase;
+    if (act || on.has('a')) el.style.textShadow = 'none';
+  }
   if (focus === id) { const o = G.focusOffset;
     svg += `<polygon transform="translate(${-o},${-o})" points="${cutPts(w + 2 * o, h + 2 * o, half)}" fill="none" stroke="${C.ink}" stroke-opacity="${C.focusOpacity}" stroke-width="${G.stroke}"/>`; }
   el.insertAdjacentHTML('afterbegin', svg + '</svg>');
@@ -86,6 +95,11 @@ function key(id) {
       ${lit ? `filter:drop-shadow(0 0 ${C.ledGlowBlur}px ${C.led})` : ''}`;
     lab.appendChild(led); }
   if (L.startsWith('icon:')) lab.innerHTML += `<svg width="${G.iconSize}" height="${G.iconSize}" viewBox="0 0 14 14">${ICON[L.slice(5)]}</svg>`;
+  else if (id === 'ab') {   // two cells, each padded by keyPadX (the key's own padding is taken by the cells)
+    el.style.padding = '0'; lab.style.gap = '0';
+    const [a, b] = L.split('|');
+    lab.innerHTML = `<span class="cellA" style="padding:0 ${G.keyPadX}px">${a}</span><span class="cellB" style="padding:0 ${G.keyPadX}px">${b}</span>`;
+  }
   else lab.append(L);
   if (disabled.has(id)) el.style.opacity = C.disabledOpacity;
   el.appendChild(lab); return el;

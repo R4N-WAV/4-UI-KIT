@@ -82,12 +82,20 @@ int runBehaviour()
         bar.setBounds (0, 0, 1000, 40);
         int slot = -1, prev = 0, menuOpen = 0;
         bool bypassed = false;
-        bar.onSelectSlot = [&] (int s) { slot = s; };
+        int slotCalls = 0;
+        bar.onSelectSlot = [&] (int s) { slot = s; ++slotCalls; bar.setActiveSlot (s); };   // the host confirms
         bar.onPrevPreset = [&] { ++prev; };
         bar.onOpenPresetMenu = [&] { ++menuOpen; };
         bar.onBypassChanged = [&] (bool b) { bypassed = b; };
-        click (key (bar, "b"));
-        check (slot == 1, "bar: clicking B selects slot B");
+        check (key (bar, "ab")->getTitle() == "Compare, A active, switch to B", "bar: the A/B key names the active slot and the action");
+        click (key (bar, "ab"));
+        check (slot == 1 && slotCalls == 1, "bar: one click on the A/B key switches to B, once");
+        check (key (bar, "ab")->getTitle() == "Compare, B active, switch to A", "bar: the A/B key's accessible name follows the slot");
+        static_cast<juce::Component*> (key (bar, "ab"))->keyPressed (juce::KeyPress (juce::KeyPress::spaceKey));
+        juce::MessageManager::getInstance()->runDispatchLoopUntil (30);   // triggerClick is delivered asynchronously
+        check (slot == 0 && slotCalls == 2, "bar: Space on the A/B key switches back to A, once");
+        for (int i = 0; i < 100; ++i) click (key (bar, "ab"));
+        check (slot == 0 && slotCalls == 102, "bar: 100 clicks are 100 switches and end on the slot they started from");
         click (key (bar, "prev"));
         check (prev == 1, "bar: the left chevron steps to the previous preset");
         click (key (bar, "preset"));
@@ -97,7 +105,7 @@ int runBehaviour()
         click (key (bar, "bypass"));
         check (bypassed, "bar: BYPASS toggles (no parameter attached)");
         check (! key (bar, "paste")->isEnabled(), "bar: Paste starts disabled (nothing copied)");
-        const juce::StringArray all { "prev", "next", "preset", "save", "revert", "a", "b", "copy", "paste", "settings", "menu", "bypass" };
+        const juce::StringArray all { "prev", "next", "preset", "save", "revert", "ab", "copy", "paste", "settings", "menu", "bypass" };
         auto allShown = [&] { for (auto& id : all) if (key (bar, id) == nullptr || ! key (bar, id)->isVisible()) return false; return true; };
         check (bar.getRows() == 1 && allShown(), "bar: 1000 px is one row with every key");
         bool ok = true;

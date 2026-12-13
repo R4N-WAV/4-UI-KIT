@@ -1,5 +1,12 @@
 # 4 UI KIT versions
 
+## 1.5.0 (2026-12-13) — PROPOSED, not yet approved by the owner (branch only: no tag, not merged)
+Owner, on testing Anbu 2.0.0-beta.1 (Anbu beta.2 brief, items 2 and 5): "A and B occupy separate buttons." -> "One A/B button toggles each accepted click, displays the active slot"; "Knobs are too sensitive." -> "Begin with 1.5× current full-scale travel".
+Both are family rules (the bar is identical in every plugin; drag speed is "never tuned per plugin"), so they change here, not in Anbu.
+- **Top bar 1.4.0: one A/B key.** `order`/`groups` hold `ab` instead of `a`, `b`; the A/B pair is gone from `pairs`. The key is two cells split at the 75° cut, each padded by `keyPadX` (no new tokens); the active half is solid ink with the letter in `plateBase`. One click = one switch; accessible name "Compare, A active, switch to B". JUCE: `onSelectSlot` now receives the other slot and the host confirms with `setActiveSlot`. Reference, fit check (all fit), JUCE compare (34 behaviour checks incl. one switch per click, Space, 100 clicks; 19 cases within 0.05 px) updated and passing.
+- **Control behaviour 1.1.0: 375 px drag** for the full range (was 250 px), the first retune foreseen by the spec's §9. Fine (Shift ×0.1), wheel, keys and detent unchanged. Behaviour test PASS.
+- First product on it: Anbu 2.0.0-beta.2. Other plugins pick it up when they move to 1.5.0.
+
 ## 1.4.0 (2026-12-12)
 Owner: "No allowed clipping of any element in any design. As well as proportionality being an important thing to understand when creating the layouts. Does everything sit and feel proportional to the rest of the plugin? Or does it just feel randomly placed? Proportionality is important."
 - **P11 No clipping** and **P12 Proportion** are family principles. New `rules/LAYOUT_SPEC.md` and `tokens/layout.tokens.json`.

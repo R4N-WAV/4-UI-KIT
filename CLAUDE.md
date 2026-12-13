@@ -1,6 +1,6 @@
 # 4 UI KIT — start here
 
-**Kit version 1.4.0** (2026-12-12; see `CHANGELOG.md` and the `VERSION` file). Every plugin redesign follows this version.
+**Kit version 1.5.0 — proposed** (2026-12-13, branch only; 1.4.0 of 2026-12-12 is the last approved version; see `CHANGELOG.md` and the `VERSION` file). Every plugin redesign follows the approved version.
 
 This repo holds the **design system for every plugin made under the 4** (R4N's blackletter 4; working company name "4 Audio", provisional). Future sessions use it while redesigning the plugins **one at a time**.
 
@@ -10,9 +10,9 @@ This repo holds the **design system for every plugin made under the 4** (R4N's b
 | Family principles (incl. P11 **no clipping** and P12 **proportion**) | `rules/DESIGN_PRINCIPLES.md` | confirmed / proposed per line |
 | **Face layout: no clipping, proportion** | `rules/LAYOUT_SPEC.md`; values in `tokens/layout.tokens.json` | confirmed v1.0.0 (numbers by delegation) |
 | Brand, logo, names (the 4 is in the bar only, never stamped on the face) | `rules/BRAND.md` | confirmed |
-| **Top bar** (identical in every plugin) | `rules/TOP_BAR_SPEC.md`; values in `tokens/top_bar.tokens.json` | confirmed v1.3.0 (min 460 px; one or two rows, never hides) |
+| **Top bar** (identical in every plugin) | `rules/TOP_BAR_SPEC.md`; values in `tokens/top_bar.tokens.json` | confirmed v1.3.0 (min 460 px; one or two rows, never hides); v1.4.0 one A/B key **proposed** |
 | **Preset menu** ("Browser sheet", opens from the bar) | `rules/PRESET_MENU_SPEC.md`; values in `tokens/preset_menu.tokens.json` | confirmed v1.3.0 (two small items proposed) |
-| Control behaviour (drag, fine, reset, wheel, keys, typed entry) | `rules/CONTROL_BEHAVIOUR_SPEC.md`; values in `tokens/controls.tokens.json` | confirmed v1.0.1 (by delegation; retune after first FL test) |
+| Control behaviour (drag, fine, reset, wheel, keys, typed entry) | `rules/CONTROL_BEHAVIOUR_SPEC.md`; values in `tokens/controls.tokens.json` | confirmed v1.0.1 (by delegation); v1.1.0 first retune, 375 px drag, **proposed** |
 | Readouts | `rules/READOUT_SPEC.md` | **not a family rule**: each product decides; optional formatter and style ideas |
 | **Panel typography** (all functional print on faces) | `rules/PANEL_TYPOGRAPHY_SPEC.md`; values in `tokens/typography.tokens.json` | confirmed v1.0.0 (typeface by delegation) |
 | **Rendering and lighting** ("4 Studio", rig L1), incl. **all face text is print in the render** (faces only; not the bar or menu) | `rules/RENDERING_GUIDE.md`; values in `tokens/render.tokens.json` | confirmed v1.1.1 |
@@ -161,6 +161,7 @@ Requirements: python3 with numpy, scipy and pillow; g++ (C++17); node with Playw
 7. **Verify** at 100/125/150/200 % and in FL Studio on Windows when possible, and log what was and wasn't tested.
 
 ## Open items (owner has not decided)
+- Kit 1.5.0 (proposed 2026-12-13 from the Anbu beta.2 brief): the one-key A/B and the 375 px drag. Approve to tag and merge, or say what to change.
 - IH1's DAW category (`products/METADATA.md`).
 - Preset menu: the proposed unsaved-edits row and Esc / click-outside behaviour (`PRESET_MENU_SPEC.md` §8).
 - Proposed principles P6–P7.
