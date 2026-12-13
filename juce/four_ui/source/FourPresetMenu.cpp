@@ -15,55 +15,6 @@ namespace
         const float em = ch == 0x2605 ? 1.045f : 0.839f;
         return (em + topbar::kFontUiTrackingEm) * topbar::kFontUiSize;
     }
-
-    juce::Image blurred (const juce::Image& src, float sigma)
-    {
-        // separable gaussian (CSS backdrop-filter: blur(sigma))
-        if (! src.isValid() || sigma <= 0.0f)
-            return src;
-        const int r = (int) std::ceil (sigma * 3.0f), w = src.getWidth(), h = src.getHeight();
-        std::vector<float> k ((size_t) (2 * r + 1));
-        float sum = 0;
-        for (int i = -r; i <= r; ++i) sum += k[(size_t) (i + r)] = std::exp (-(float) (i * i) / (2 * sigma * sigma));
-        for (auto& v : k) v /= sum;
-        std::vector<float> a ((size_t) (w * h * 4)), b (a.size());
-        {
-            const juce::Image::BitmapData d (src, juce::Image::BitmapData::readOnly);
-            for (int y = 0; y < h; ++y)
-                for (int x = 0; x < w; ++x)
-                {
-                    const auto c = d.getPixelColour (x, y);
-                    float* p = &a[(size_t) ((y * w + x) * 4)];
-                    p[0] = c.getFloatRed(); p[1] = c.getFloatGreen(); p[2] = c.getFloatBlue(); p[3] = c.getFloatAlpha();
-                }
-        }
-        auto pass = [&] (const std::vector<float>& in, std::vector<float>& out, bool horiz)
-        {
-            for (int y = 0; y < h; ++y)
-                for (int x = 0; x < w; ++x)
-                    for (int ch = 0; ch < 4; ++ch)
-                    {
-                        float s = 0;
-                        for (int i = -r; i <= r; ++i)
-                        {
-                            const int xx = horiz ? juce::jlimit (0, w - 1, x + i) : x, yy = horiz ? y : juce::jlimit (0, h - 1, y + i);
-                            s += in[(size_t) ((yy * w + xx) * 4 + ch)] * k[(size_t) (i + r)];
-                        }
-                        out[(size_t) ((y * w + x) * 4 + ch)] = s;
-                    }
-        };
-        pass (a, b, true);
-        pass (b, a, false);
-        juce::Image out (juce::Image::ARGB, w, h, false);
-        juce::Image::BitmapData d (out, juce::Image::BitmapData::writeOnly);
-        for (int y = 0; y < h; ++y)
-            for (int x = 0; x < w; ++x)
-            {
-                const float* p = &a[(size_t) ((y * w + x) * 4)];
-                d.setPixelColour (x, y, juce::Colour::fromFloatRGBA (p[0], p[1], p[2], p[3]));
-            }
-        return out;
-    }
 }
 
 PresetMenu::PresetMenu()
@@ -189,7 +140,7 @@ void PresetMenu::captureBackdrop (juce::Component& editor)
     const auto s = sheetBoundsFor ((float) editor.getWidth(), (float) editor.getHeight(), barHeightIn (editor)).getSmallestIntegerContainer();
     const bool wasVisible = isVisible();
     setVisible (false);
-    backdrop = blurred (editor.createComponentSnapshot (s, true, 1.0f), pm::kSurfacesBackdropBlur * scaleFor ((float) editor.getWidth()));
+    backdrop = Style::blurred (editor.createComponentSnapshot (s, true, 1.0f), pm::kSurfacesBackdropBlur * scaleFor ((float) editor.getWidth()));
     setVisible (wasVisible);
 }
 

@@ -1,8 +1,8 @@
 // GENERATED from tokens/top_bar.tokens.json by tools/gen_top_bar.py. Do not edit.
-// top_bar Silkscreen v1.3.0. Units: logical px at 100% host scale.
+// top_bar Silkscreen v1.4.0. Units: logical px at 100% host scale.
 #pragma once
 namespace four::ui::topbar {
-inline constexpr const char* kVersion = "1.3.0";
+inline constexpr const char* kVersion = "1.4.0";
 inline constexpr float kBarHeight = 40.0f;
 inline constexpr float kPadX = 10.0f;
 inline constexpr float kItemGap = 6.0f;
@@ -42,6 +42,10 @@ inline constexpr const char* kLedOff = "rgba(0,0,0,0.45)";
 inline constexpr unsigned kLedOffArgb = 0x73000000u;
 inline constexpr const char* kPresetFill = "rgba(0,0,0,0.45)";
 inline constexpr unsigned kPresetFillArgb = 0x73000000u;
+inline constexpr const char* kGlassFill = "rgba(16,16,18,0.50)";
+inline constexpr unsigned kGlassFillArgb = 0x80101012u;
+inline constexpr const char* kGlassSheen = "rgba(255,255,255,0.06)";
+inline constexpr unsigned kGlassSheenArgb = 0x0FFFFFFFu;
 inline constexpr const char* kShadeTop = "rgba(0,0,0,0.10)";
 inline constexpr unsigned kShadeTopArgb = 0x1A000000u;
 inline constexpr const char* kShadeBottom = "rgba(0,0,0,0)";
@@ -60,6 +64,10 @@ inline constexpr const char* kLedOff = "rgba(0,0,0,0.25)";
 inline constexpr unsigned kLedOffArgb = 0x40000000u;
 inline constexpr const char* kPresetFill = "rgba(255,255,255,0.45)";
 inline constexpr unsigned kPresetFillArgb = 0x73FFFFFFu;
+inline constexpr const char* kGlassFill = "rgba(238,236,232,0.40)";
+inline constexpr unsigned kGlassFillArgb = 0x66EEECE8u;
+inline constexpr const char* kGlassSheen = "rgba(255,255,255,0.35)";
+inline constexpr unsigned kGlassSheenArgb = 0x59FFFFFFu;
 inline constexpr const char* kShadeTop = "rgba(255,255,255,0.10)";
 inline constexpr unsigned kShadeTopArgb = 0x1AFFFFFFu;
 inline constexpr const char* kShadeBottom = "rgba(255,255,255,0)";
@@ -78,6 +86,9 @@ inline constexpr float kDisabledOpacity = 0.42f;
 inline constexpr float kHoverFillOpacity = 0.12f;
 inline constexpr float kPressedFillOpacity = 0.24f;
 inline constexpr float kFocusOpacity = 0.7f;
+inline constexpr float kGlassBlur = 8.0f;
+inline constexpr float kGlassSheenAngleDeg = 160.0f;
+inline constexpr float kGlassSheenStop = 0.4f;
 inline constexpr const char* kFontUiFamily = "Archivo Narrow";
 inline constexpr int kFontUiWeight = 600;
 inline constexpr float kFontUiSize = 11.5f;

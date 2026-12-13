@@ -4,8 +4,8 @@ namespace four::ui
 {
 /** The 4 top bar, "Silkscreen" (rules/TOP_BAR_SPEC.md). Identical in every 4 plugin.
 
-    Put it at the top of the editor, full width, kBarHeight tall, over the product's own plate (the bar has no
-    surface of its own). The product supplies its name, preset name, plate colour, ink mode and the two 4 images
+    Put it at the top of the editor, full width, kBarHeight tall, over the product's own plate. The bar sits on
+    smoked glass: a blur of the face behind it under a translucent tint (TOP_BAR_SPEC section 1). The product supplies its name, preset name, plate colour, ink mode and the two 4 images
     made by tools/make_mark_variants.py; everything else is fixed.
 */
 class TopBar : public juce::Component
@@ -54,15 +54,20 @@ public:
     /** True when everything fits inside the padding and the preset window does not collide (the fit check). */
     bool fits() const;
 
+    /** Takes the blur of the face behind the bar again. The bar does this itself when it is laid out; call it after
+        the face under the bar zone changes (a new skin, a plate colour change). Live parts never sit there. */
+    void refreshBackdrop();
+
     /** Reference snapshots only: show an item hovered, pressed or focused without a mouse. */
     void setForcedState (const juce::String& hoverId, const juce::String& pressedId, const juce::String& focusId);
 
-    /** TOP_BAR_SPEC §6.3: which ink the top 40 px of a face allows (shade applied, 95 % of pixels at 4.5:1).
+    /** TOP_BAR_SPEC §6.3: which ink the bar zone of a face allows (the whole glass applied, 95 % of pixels at 4.5:1).
         Returns false when neither passes: the plate must change, never the bar. */
     static bool chooseInkMode (const juce::Image& barZone, InkMode& result);
 
     void paint (juce::Graphics&) override;
     void paintOverChildren (juce::Graphics&) override;
+    void parentHierarchyChanged() override;
     void resized() override;
 
 private:
@@ -80,6 +85,9 @@ private:
     std::map<juce::String, std::unique_ptr<Key>> keys;   // every key, always shown
     juce::String forcedHover, forcedPressed, forcedFocus;
     std::unique_ptr<juce::ParameterAttachment> bypassAttachment;
+    juce::Image backdrop;          // the face behind the bar zone, blurred (TOP_BAR_SPEC section 1)
+    bool capturing = false;        // true while the face behind is being captured: the bar draws nothing
+    bool backdropPending = false;
 
     void layoutItems();
     int layoutFor (float windowWidth, std::vector<Item>& out, float& scale) const;

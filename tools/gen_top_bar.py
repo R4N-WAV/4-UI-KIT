@@ -42,6 +42,14 @@ def check(t):
         errs.append("ink modes must define the same keys")
     if t["inkModes"]["light"]["ink"].upper() != "#FFFFFF" or t["inkModes"]["dark"]["ink"].upper() != "#000000":
         errs.append("ink modes: light = #FFFFFF, dark = #000000 (owner decisions)")
+    import re
+    for m in ("light", "dark"):
+        gf = t["inkModes"][m].get("glassFill", "")
+        a = re.findall(r"[\d.]+", gf)
+        if len(a) != 4 or not 0.2 <= float(a[3]) <= 0.8:
+            errs.append(f"inkModes.{m}.glassFill must be a translucent rgba (alpha 0.2-0.8): the plate shows through the glass")
+    if not 0 < t["colour"].get("glassBlur", 0) <= 16:
+        errs.append("colour.glassBlur must be 1-16 px (the bar sits on smoked glass, kit 1.5.0)")
     if "learn" in t["order"]:
         errs.append("Learn was removed from the bar (owner, 2026-12-12)")
     flat = [k for grp in t["groups"] for k in grp]

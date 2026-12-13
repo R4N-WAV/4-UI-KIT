@@ -1,5 +1,11 @@
 # 4 UI KIT versions
 
+## 1.5.0 (2026-12-13)
+Owner: "The top bar needs to have this "smoked glass"/blur effect in its background."
+- **Top bar 1.4.0: smoked glass.** The bar zone is now a strip of glass over the face: the face behind is blurred (8 px), then a translucent tint (the preset menu's glass at about half strength, 50 % / 40 %: dark smoked on dark plates, light frosted on light plates), the menu's sheen and the existing shade. The plate still shows through. Reference (`backdrop-filter`) and the `four_ui` JUCE module (`TopBar::refreshBackdrop()`); `Style::blurred` is now shared by the bar and the menu.
+- **Contrast is measured through the glass** (TOP_BAR_SPEC §6.3): `tools/face_check.py` F1 and `TopBar::chooseInkMode`. Mid-tone plates now pass with white ink; near-white plates still need dark ink. Face-check self-test: 22 cases.
+- The blur, tint and sheen numbers are Claude's, chosen to match the menu; the owner hasn't judged them by eye yet.
+
 ## 1.4.0 (2026-12-12)
 Owner: "No allowed clipping of any element in any design. As well as proportionality being an important thing to understand when creating the layouts. Does everything sit and feel proportional to the rest of the plugin? Or does it just feel randomly placed? Proportionality is important."
 - **P11 No clipping** and **P12 Proportion** are family principles. New `rules/LAYOUT_SPEC.md` and `tokens/layout.tokens.json`.

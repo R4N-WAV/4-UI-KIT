@@ -10,7 +10,7 @@ usage: python3 tools/face_check.py <face.png> <face.json>   -> report, exit 1 on
     "texts": [ {"text": "PITCH", "role": "controlLabel", "family": "Archivo Expanded", "size": 11.5, "weight": 600, "kind": "print"} ] }
 
 Checks (rules: TOP_BAR_SPEC §6, RENDERING_GUIDE §5/§7/§9, PANEL_TYPOGRAPHY_SPEC):
-  F1 bar-zone contrast for the declared ink mode (95 % of pixels, bar shade applied)
+  F1 bar-zone contrast for the declared ink mode (95 % of pixels, through the bar's glass: blur, tint, sheen, shade)
   F2 bar zone clear of structures (no labels, screws or artwork in the bar zone: barRows x 40 px, from the top)
   F3 plate reaches the top edge (bar zone matches the declared plate colour, no separate frame)
   F4 window size: at least 460 px wide (a 500-series strip); tall enough for the preset menu under a 1- or 2-row bar
@@ -62,13 +62,31 @@ def hexrgb(h):
     h = h.lstrip("#"); return [int(h[i:i + 2], 16) for i in (0, 2, 4)]
 
 
-def shade_alpha(mode, H):
-    """the bar's legibility shade: a vertical gradient from shadeTop to transparent, as (rgb, alpha) per row"""
+def rgba(css):
     import re
-    s = BAR["inkModes"][mode]["shadeTop"]
-    r, g, b, a = [float(x) for x in re.findall(r"[\d.]+", s)]
-    rows = np.linspace(a, 0, H)
-    return np.array([r, g, b]) / 255.0, rows
+    r, g, b, a = [float(x) for x in re.findall(r"[\d.]+", css)]
+    return np.array([r, g, b]), a
+
+
+def glass(zone, mode, bar_h):
+    """the bar zone as the bar shows it (TOP_BAR_SPEC section 1): the face blurred by glassBlur, then the glass tint,
+    the sheen and the legibility shade, composited like the browser (in sRGB values)"""
+    from scipy.ndimage import gaussian_filter
+    C, M = BAR["colour"], BAR["inkModes"][mode]
+    out = np.stack([gaussian_filter(zone[..., k], C["glassBlur"], mode="nearest") for k in range(3)], -1)
+    H, W = out.shape[:2]
+    over = lambda img, col, a: img + (col[None, None, :] - img) * a[..., None]
+    col, a = rgba(M["glassFill"])
+    out = over(out, col, np.full((H, W), a))
+    col, a = rgba(M["glassSheen"])
+    ang = np.radians(C["glassSheenAngleDeg"]); d = np.array([np.sin(ang), -np.cos(ang)])
+    ln = abs(W * d[0]) + abs(bar_h * d[1]); p0 = np.array([W / 2, bar_h / 2]) - d * ln / 2
+    yy, xx = np.mgrid[0:H, 0:W] + 0.5
+    t = np.clip(((xx - p0[0]) * d[0] + (yy - p0[1]) * d[1]) / (ln * C["glassSheenStop"]), 0, 1)
+    out = over(out, col, a * (1 - t))
+    col, a = rgba(M["shadeTop"])
+    out = over(out, col, a * np.clip(1 - yy / bar_h, 0, 1))
+    return out
 
 
 def check(img_path, desc):
@@ -81,10 +99,8 @@ def check(img_path, desc):
     mode = desc.get("inkMode", "light")
     zone = im[:zone_h]
 
-    # F1 contrast with the shade applied
-    col, alpha = shade_alpha(mode, zone_h)
-    zl = lin(zone)
-    shaded = zl * (1 - alpha[:, None, None]) + lin(col * 255)[None, None, :] * alpha[:, None, None]
+    # F1 contrast through the bar's glass (blur, tint, sheen, shade)
+    shaded = lin(glass(zone, mode, zone_h))
     L = lum(shaded).ravel()
     cov = BAR["plate"]["coverage"]
     if mode == "light":
