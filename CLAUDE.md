@@ -1,6 +1,6 @@
 # 4 UI KIT — start here
 
-**Kit version 1.5.0** (2026-12-13; see `CHANGELOG.md` and the `VERSION` file). Every plugin redesign follows this version.
+**Kit version 1.5.1** (2026-12-14; see `CHANGELOG.md` and the `VERSION` file). Every plugin redesign follows this version.
 
 This repo holds the **design system for every plugin made under the 4** (R4N's blackletter 4; working company name "4 Audio", provisional). Future sessions use it while redesigning the plugins **one at a time**.
 
@@ -34,9 +34,9 @@ This repo holds the **design system for every plugin made under the 4** (R4N's b
 6. **Private material stays out of git:**
    - product screenshots: `review/originals`, `review/baseline`, `review/project_captures`
    - third-party references: `review/research/supplied`
-   - the logo master: `assets/private/`
 
    These folders are gitignored because the repo is public.
+7. **The 4 is in the repo:** `assets/brand/4_master.png` (as supplied) and `4_white.png` / `4_black.png` (owner, 2026-12-14). Never ask the owner to upload it again.
 
 ## Commands
 ```bash
@@ -119,9 +119,9 @@ node reference/top_bar/render.js
 Renders the bar's states, ink modes and scales to `reference/top_bar/out/`. The product shots need private captures.
 
 ```bash
-python3 -I tools/make_mark_variants.py assets/private/4_master.png reference/top_bar/private
+python3 -I tools/make_mark_variants.py
 ```
-Makes the white and black versions of the 4 (colour only, alpha verified).
+Remakes `assets/brand/4_white.png` and `4_black.png` from `assets/brand/4_master.png` (colour only, alpha verified).
 
 ```bash
 tools/light_panel/run.sh

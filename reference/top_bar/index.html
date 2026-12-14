@@ -108,7 +108,7 @@ const frames = [], els = {};
 for (const id of T.order) {
   if (id === 'separator' || id === 'spacer') continue;   // placed by the layout
   let el;
-  if (id === 'mark') { el = document.createElement('img'); el.src = MODE === 'dark' ? 'private/4_black.png' : 'private/4_white.png';
+  if (id === 'mark') { el = document.createElement('img'); el.src = MODE === 'dark' ? '../../assets/brand/4_black.png' : '../../assets/brand/4_white.png';
     el.style.cssText = `height:${G.markHeight}px;display:block`; }
   else if (id === 'name') { el = document.createElement('span'); el.textContent = q.get('name') || 'PRODUCT';
     el.style.cssText = `font:${Y.name.weight} ${Y.name.size}px/1 "${Y.name.family}";letter-spacing:${Y.name.trackingEm}em;display:block`; }

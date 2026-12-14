@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Make the approved colour versions of the 4 from the master artwork. Colour change only.
 
-usage: python3 -I tools/make_mark_variants.py <master.png> <out_dir>
+usage: python3 -I tools/make_mark_variants.py [<master.png> <out_dir>]   (default: assets/brand/4_master.png -> assets/brand/)
 The master is never modified. Every output keeps the master's exact alpha channel and size
 (cropped to the glyph's alpha bounding box); only RGB is replaced. The script verifies that.
 Approved versions: white (top bar, light ink) and black (= the master's own colour, dark ink), 2026-12-12.
@@ -32,6 +32,9 @@ def main(master, out):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
+    if len(sys.argv) == 1:
+        main(os.path.join(ROOT, "assets", "brand", "4_master.png"), os.path.join(ROOT, "assets", "brand"))
+    elif len(sys.argv) == 3:
+        main(sys.argv[1], sys.argv[2])
+    else:
         sys.exit(__doc__)
-    main(sys.argv[1], sys.argv[2])

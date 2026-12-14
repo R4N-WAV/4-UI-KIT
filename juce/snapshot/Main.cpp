@@ -38,9 +38,9 @@ int main (int argc, char** argv)
     out.createDirectory();
     const auto cfg = juce::JSON::parse (root.getChildFile ("reference/juce_compare/cases.json"));
     const float scale = (float) cfg["scale"];
-    const auto white = juce::ImageFileFormat::loadFrom (root.getChildFile ("reference/top_bar/private/4_white.png"));
-    const auto black = juce::ImageFileFormat::loadFrom (root.getChildFile ("reference/top_bar/private/4_black.png"));
-    if (! white.isValid()) std::printf ("note: no private 4 images; the bar is laid out without the mark\n");
+    const auto white = juce::ImageFileFormat::loadFrom (root.getChildFile ("assets/brand/4_white.png"));
+    const auto black = juce::ImageFileFormat::loadFrom (root.getChildFile ("assets/brand/4_black.png"));
+    if (! white.isValid()) std::printf ("note: assets/brand/4_white.png or 4_black.png missing; the bar is laid out without the mark\n");
 
     // the menu.js sample data
     const auto pd = cfg["presetData"];

@@ -1,8 +1,8 @@
-# 4 UI KIT — version 1.5.0
+# 4 UI KIT — version 1.5.1
 
 The design system for every plugin carrying R4N's blackletter **4** (vendor: **4 Audio**). It makes ten very different instruments and effects look and behave like they come from one maker, while each keeps its own personality.
 
-**Version 1.5.0** (2026-12-13, the `VERSION` file) is the current kit. Every plugin redesign follows it. What's in it, and what's still open: `CHANGELOG.md`.
+**Version 1.5.1** (2026-12-14, the `VERSION` file) is the current kit. Every plugin redesign follows it. What's in it, and what's still open: `CHANGELOG.md`.
 
 ## For a session redesigning a plugin
 1. Read `CLAUDE.md`: the authoritative files, the commands, and the step-by-step redesign checklist.

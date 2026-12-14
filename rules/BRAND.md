@@ -23,11 +23,13 @@
   - diagonal stroke at about **54°**
   - thick-to-thin contrast about **3.6 : 1** (a broad-nib pen)
 
-**Where the master lives:** it is not committed, because publishing the artwork in this public repo is the owner's call. Place it at `assets/private/4_master.png` (gitignored), then run:
+**Where the master lives:** `assets/brand/4_master.png`, committed, byte-for-byte as supplied (owner, 2026-12-14: published in this public repo so every session and plugin build has it). Its white and black versions sit beside it, `assets/brand/4_white.png` and `4_black.png`, made only by:
 
 ```bash
-python3 -I tools/make_mark_variants.py assets/private/4_master.png reference/top_bar/private
+python3 -I tools/make_mark_variants.py
 ```
+
+Plugins embed those two files (e.g. as JUCE BinaryData) and pass them to `TopBar::setMarkImages`. Never ask the owner to upload the 4 again.
 
 ## Names
 | # | Rule | Status |

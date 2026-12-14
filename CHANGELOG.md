@@ -1,5 +1,9 @@
 # 4 UI KIT versions
 
+## 1.5.1 (2026-12-14)
+Owner: "I don't know why you haven't made the 4 asset in the repo available for use by other sessions and stuff? I always have to keep on uploading it." Then, asked where it should live: "Public kit repo".
+- **The 4 lives in the repo** (the file itself is added once the owner supplies it to a session): `assets/brand/4_master.png` (as supplied) with `4_white.png` and `4_black.png` beside it, made by `tools/make_mark_variants.py` (now its default paths). The reference bar, the JUCE snapshot app and the docs point there; `assets/private/` and `reference/top_bar/private/` are gone. Nothing a plugin shows changes.
+
 ## 1.5.0 (2026-12-13)
 Owner: "The top bar needs to have this "smoked glass"/blur effect in its background."
 - **Top bar 1.4.0: smoked glass.** The bar zone is now a strip of glass over the face: the face behind is blurred (8 px), then a translucent tint (the preset menu's glass at about half strength, 50 % / 40 %: dark smoked on dark plates, light frosted on light plates), the menu's sheen and the existing shade. The plate still shows through. Reference (`backdrop-filter`) and the `four_ui` JUCE module (`TopBar::refreshBackdrop()`); `Style::blurred` is now shared by the bar and the menu.

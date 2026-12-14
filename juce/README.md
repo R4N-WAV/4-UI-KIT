@@ -27,7 +27,7 @@ struct Editor : juce::AudioProcessorEditor
         bar.setInkMode (four::ui::InkMode::light);          // measured: TopBar::chooseInkMode on the face's bar zone
         bar.setPlateBase (juce::Colour (0xff7a1c1c));       // the product's plateBase
         bar.setProductName ("ANBU");
-        bar.setMarkImages (white4, black4);                 // from tools/make_mark_variants.py, never redrawn
+        bar.setMarkImages (white4, black4);                 // assets/brand/4_white.png, 4_black.png (tools/make_mark_variants.py), never redrawn
         bar.attachBypassParameter (*p.bypassParam);         // BYPASS = the host bypass parameter, one gesture per click
         bar.onPrevPreset = [&] { /* product's preset system */ };
         bar.onOpenPresetMenu = [&] { presetMenu.showIn (*this); };
