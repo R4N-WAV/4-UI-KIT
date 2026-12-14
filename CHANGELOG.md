@@ -2,7 +2,8 @@
 
 ## 1.5.1 (2026-12-14)
 Owner: "I don't know why you haven't made the 4 asset in the repo available for use by other sessions and stuff? I always have to keep on uploading it." Then, asked where it should live: "Public kit repo".
-- **The 4 lives in the repo** (the file itself is added once the owner supplies it to a session): `assets/brand/4_master.png` (as supplied) with `4_white.png` and `4_black.png` beside it, made by `tools/make_mark_variants.py` (now its default paths). The reference bar, the JUCE snapshot app and the docs point there; `assets/private/` and `reference/top_bar/private/` are gone. Nothing a plugin shows changes.
+- **The 4 is committed:** `assets/brand/4_master.png` (byte-for-byte as supplied, 1254 × 1254 RGBA) (as supplied) with `4_white.png` and `4_black.png` beside it, made by `tools/make_mark_variants.py` (now its default paths). The reference bar, the JUCE snapshot app and the docs point there; `assets/private/` and `reference/top_bar/private/` are gone. Nothing a plugin shows changes.
+- With the 4 present, `reference/juce_compare/run.sh` passes in full here (bar within 0.05 px of the browser, glass included).
 
 ## 1.5.0 (2026-12-13)
 Owner: "The top bar needs to have this "smoked glass"/blur effect in its background."
